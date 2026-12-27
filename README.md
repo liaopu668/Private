@@ -54,3 +54,31 @@ No real historical dataset has been imported into this repository yet. OpenFootb
 The feature builder uses prior completed matches and excludes all same-day results when exact kickoff ordering is unavailable. It is a baseline feature builder, not a trained model. No accuracy, ROI, profitability or model improvement is claimed.
 
 Use chronological train/validation/test splits, reserve a final untouched test period, and report 1X2 accuracy, Log Loss, Brier score, calibration error, scoreline Top-1/Top-3 and market-specific metrics. Fit blend weights and calibration parameters only on training/validation windows.
+
+## V48.0 SQLite data warehouse
+
+V48 adds an append-only SQLite store for normalized match records and bookmaker odds snapshots, plus a candidate catalog for five European top-flight leagues. The catalog lists likely OpenFootball paths; it is not a guarantee that every league-season file exists. Verify each URL and record import counts before treating coverage as complete.
+
+Build the match store from the normalized CSV produced by the OpenFootball importer:
+
+```bash
+PYTHONPATH=. python scripts/build_data_store.py \
+  --db data/football.sqlite \
+  --matches data/england_premier_league_2025_26.csv
+```
+
+Import odds only after the source licence has been reviewed and explicitly cleared for the intended use:
+
+```bash
+PYTHONPATH=. python scripts/build_data_store.py \
+  --db data/football.sqlite \
+  --matches data/england_premier_league_2025_26.csv \
+  --odds data/odds_normalized.csv \
+  --odds-source-id licensed_provider_x \
+  --confirm-odds-license-cleared
+```
+
+The odds store is idempotent for repeated imports, retains snapshot capture times and phase labels, separates each selection into its own row, rejects unknown match IDs, and enforces pre-kickoff capture when kickoff is known. The licence flag is an operator attestation, not an automated legal determination. Do not set it without documented permission.
+
+No odds have been downloaded or imported as part of this code change. The database file is created locally by the user when running the command; no fabricated sample history is included.
+
