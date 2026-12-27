@@ -1,0 +1,10 @@
+[
+  {
+    "match_id": "example-match",
+    "team": "Example FC",
+    "published_at_utc": "2026-01-01T12:00:00Z",
+    "formation": "4-3-3",
+    "players": [{"player_id": "p1", "position": "FW"}],
+    "absent": [{"player_id": "p2", "position": "MF"}]
+  }
+]
