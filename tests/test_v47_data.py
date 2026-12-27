@@ -1,0 +1,38 @@
+from football_agi.openfootball_ingest import parse_openfootball_payload
+from football_agi.data_quality import audit_match_rows, audit_odds_rows
+from football_agi.training_dataset import build_1x2_training_rows
+
+
+def test_openfootball_import_does_not_invent_kickoff():
+    payload = {"matches": [{"date": "2026-08-01", "team1": "A", "team2": "B",
+                            "score": {"ft": [2, 1]}}]}
+    rows = parse_openfootball_payload(payload, "en.1", "2026-27")
+    assert rows[0]["status"] == "finished"
+    assert rows[0]["kickoff_utc"] == ""
+    assert rows[0]["kickoff_time_known"] == "false"
+
+
+def test_match_quality_audit():
+    rows = [{"match_id": "m1", "home_team": "A", "away_team": "B",
+             "status": "finished", "home_goals": 1, "away_goals": 0}]
+    assert audit_match_rows(rows)["passed"]
+
+
+def test_odds_audit_rejects_invalid_price():
+    rows = [{"match_id": "m1", "market": "1x2", "captured_at_utc": "2026-01-01T10:00:00Z",
+             "bookmaker": "X", "selection": "H", "decimal_odds": "1.0"}]
+    assert not audit_odds_rows(rows)["passed"]
+
+
+def test_training_features_use_only_prior_matches():
+    matches = []
+    for i in range(4):
+        matches.append({"match_id": f"m{i}", "match_date": f"2026-01-0{i+1}",
+                        "home_team": "A", "away_team": f"B{i}", "home_goals": 2,
+                        "away_goals": 0, "status": "finished"})
+    matches.append({"match_id": "target", "match_date": "2026-01-05",
+                    "home_team": "A", "away_team": "B0", "home_goals": 0,
+                    "away_goals": 1, "status": "finished"})
+    rows = build_1x2_training_rows(matches, min_prior_matches=3)
+    assert rows
+    assert rows[-1]["home_prior_games"] == 4
