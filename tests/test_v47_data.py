@@ -36,3 +36,22 @@ def test_training_features_use_only_prior_matches():
     rows = build_1x2_training_rows(matches, min_prior_matches=3)
     assert rows
     assert rows[-1]["home_prior_games"] == 4
+
+
+def test_training_features_exclude_same_day_results():
+    matches = [
+        {"match_id": "a1", "match_date": "2026-01-01", "home_team": "A", "away_team": "X",
+         "home_goals": 2, "away_goals": 0, "status": "finished"},
+        {"match_id": "a2", "match_date": "2026-01-02", "home_team": "A", "away_team": "Y",
+         "home_goals": 1, "away_goals": 0, "status": "finished"},
+        {"match_id": "a3", "match_date": "2026-01-03", "home_team": "A", "away_team": "Z",
+         "home_goals": 3, "away_goals": 0, "status": "finished"},
+        {"match_id": "same-day-1", "match_date": "2026-01-04", "home_team": "A", "away_team": "Q",
+         "home_goals": 5, "away_goals": 0, "status": "finished"},
+        {"match_id": "same-day-2", "match_date": "2026-01-04", "home_team": "A", "away_team": "R",
+         "home_goals": 0, "away_goals": 0, "status": "finished"}
+    ]
+    rows = build_1x2_training_rows(matches, min_prior_matches=3)
+    same_day = [row for row in rows if row["match_date"] == "2026-01-04"]
+    assert len(same_day) == 2
+    assert all(row["home_prior_games"] == 3 for row in same_day)
