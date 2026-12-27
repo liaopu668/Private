@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "teams": {
+    "Manchester United": ["Man United", "Man Utd", "Manchester Utd"],
+    "Manchester City": ["Man City", "Manchester C"],
+    "Tottenham Hotspur": ["Tottenham", "Spurs"],
+    "Wolverhampton Wanderers": ["Wolves", "Wolverhampton"],
+    "Brighton and Hove Albion": ["Brighton", "Brighton & Hove Albion"],
+    "Paris Saint-Germain": ["PSG", "Paris SG"],
+    "Bayern Munich": ["FC Bayern München", "Bayern"],
+    "Borussia Dortmund": ["Dortmund", "BVB"],
+    "Inter Milan": ["Inter", "Internazionale"],
+    "AC Milan": ["Milan"],
+    "Atletico Madrid": ["Atlético Madrid", "Atletico"],
+    "Real Madrid": ["Real Madrid CF"],
+    "Barcelona": ["FC Barcelona", "Barça"]
+  },
+  "policy": "Starter aliases only. Extend with source-specific verified names; never fuzzy-merge teams automatically."
+}
