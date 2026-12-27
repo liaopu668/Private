@@ -1,61 +1,68 @@
 # Football AGI
 
-Research-grade football forecasting scaffold (V46.1 pipeline expansion). This repository is an engineering baseline, not a validated betting system. No accuracy or profitability claim is made without a leakage-safe out-of-sample evaluation.
+Research-grade football forecasting scaffold. V47.0 adds licensed-source governance, OpenFootball result ingestion, dataset audits and leakage-aware training-row construction. This remains an engineering baseline, not a validated betting system.
 
-## Implemented pipeline
+## Implemented
 
-1. **Historical data ingestion** — CSV loaders for match results and odds snapshots; timezone-aware UTC parsing.
-2. **Odds and market movement** — overround-adjusted implied probabilities and opening-to-latest probability movement.
-3. **Team strength** — exponentially time-decayed attack/defence estimates with prior shrinkage; expected-goal rate construction.
-4. **Lineup and absence features** — publication-time gate rejects information released at/after kickoff; optional player importance weights.
-5. **Probability fusion and score simulation** — configurable model/market blend and seeded Monte Carlo scoreline sampling.
-6. **Evaluation and CI** — expanding-window walk-forward metrics and GitHub Actions pytest workflow.
+- CSV match/odds ingestion and UTC parsing for timestamped odds.
+- OpenFootball season JSON importer for fixtures and final results.
+- Source registry with licence eligibility flags.
+- Match and odds data quality audits.
+- Prior-match-only team form features for 1X2 training rows.
+- Time-decayed team ratings, market movement, lineup timestamp gate.
+- Dixon-Coles score model, model/market probability blend, Monte Carlo sampling.
+- Chronological walk-forward evaluation and GitHub Actions CI.
 
-## Quick start
+## Data source and licence policy
+
+The repository includes `data/source_registry.json`. The current free results source is OpenFootball, whose project describes its football.json data as CC0/public domain. It supplies fixtures/results, not a comprehensive odds history. The world repository lists selected Asian competitions including China and Japan.
+
+Football-Data.co.uk offers historical results, odds and match statistics, but its current fair-use policy excludes commercial and AI data-training projects without permission. It is explicitly marked `allowed_for_model_training: false` in our registry. Do not use it to train this model unless the provider grants the required permission.
+
+Sources:
+- https://github.com/openfootball/football.json
+- https://github.com/openfootball/world
+- https://football-data.co.uk/contact.php
+
+## Import a season
+
+Use an official raw URL for the league and season, for example the OpenFootball JSON path convention:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+PYTHONPATH=. python scripts/import_openfootball.py \
+  --url https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json \
+  --league en.1 --season 2025-26 --out data/england_premier_league_2025_26.csv
+```
+
+The importer preserves the match date and leaves `kickoff_utc` blank when the source does not provide a kickoff time. It does not fabricate a time from a date-only record.
+
+Audit normalized data:
+
+```bash
+PYTHONPATH=. python scripts/audit_dataset.py --matches data/england_premier_league_2025_26.csv
+PYTHONPATH=. pytest -q
+```
+
+## Training data preparation
+
+`football_agi/training_dataset.py` constructs simple 1X2 training rows from each team's prior completed matches. It creates target-match features before adding that match's result to team history. This avoids direct target-result leakage, but it is a baseline feature builder, not a complete model trainer.
+
+## Important limitations
+
+- No real historical dataset has been imported into this repository yet.
+- OpenFootball result data does not provide the required historical opening/live/closing odds snapshots.
+- Do not infer precise kickoff times where the source only provides dates.
+- Player lineups, injuries, xG and weather require separately sourced, timestamped and licence-cleared datasets.
+- The current baseline feature builder uses date ordering and prior completed results; simultaneous fixtures on the same date need kickoff timestamps or a conservative same-day exclusion rule before rigorous evaluation.
+- No trained parameters, model-vs-market performance comparison, profitability or accuracy improvement is claimed.
+
+## Reproducibility and evaluation
+
+Run:
+
+```bash
 pip install -r requirements.txt
 PYTHONPATH=. pytest -q
 ```
 
-## Package layout
-
-- `football_agi/schema.py`: typed match, odds, prediction records.
-- `football_agi/data_io.py`: match/odds CSV ingestion and pre-kickoff snapshot selection.
-- `football_agi/odds_normalizer.py`, `market_features.py`: de-vigging and market movement.
-- `football_agi/team_strength.py`: time-decayed team ratings and expected goals.
-- `football_agi/lineup_features.py`: timestamp-safe lineup/absence features.
-- `football_agi/poisson_dc.py`: Poisson/Dixon-Coles score matrix.
-- `football_agi/ensemble.py`: market/model probability blend.
-- `football_agi/simulation.py`: Monte Carlo scoreline simulation.
-- `football_agi/metrics.py`, `backtest.py`, `calibration.py`: evaluation, walk-forward and calibration transform.
-- `data/*_template.*`: import templates.
-- `.github/workflows/tests.yml`: automated tests on push and pull request.
-
-## Data and modelling safeguards
-
-- Store raw source snapshots and their source, capture time, and licence.
-- A feature must have been publicly available strictly before kickoff.
-- Never use final score, closing odds captured after the prediction timestamp, or post-match reports as pre-match features.
-- Use chronological splits; never tune model parameters on the final test window.
-- Estimate blend weights, Dixon-Coles rho, decay rates and calibration temperature on training/validation data only.
-- Data providers' free-use terms may prohibit commercial use or AI training. Verify the licence before ingestion.
-
-## Current limitations
-
-- No real historical dataset has been imported yet.
-- Team ratings are transparent baseline estimates, not a fitted hierarchical model.
-- The lineup module requires a curated player-importance table and timestamped input.
-- Market movement assumes selections are aligned in the same order between snapshots.
-- The blend weight and calibration temperature are caller-supplied; they are not automatically fitted.
-- Monte Carlo sampling reproduces the supplied score matrix; it does not add information or improve the underlying forecast.
-
-## Next research milestones
-
-1. Import a licence-cleared multi-season dataset with odds snapshots.
-2. Add league-specific baselines and fitted attack/defence parameters.
-3. Add data-quality and missingness reports.
-4. Tune on rolling validation windows and reserve a final untouched test period.
-5. Report 1X2 accuracy, Log Loss, Brier, calibration error, scoreline Top-1/Top-3, totals metrics, and benchmark comparisons by league/season.
+Use chronological splits, reserve a final untouched test period, and report 1X2 accuracy, Log Loss, Brier, calibration error, scoreline Top-1/Top-3, totals-market metrics and benchmarks by league/season. Fit all blend weights and calibration parameters only on training/validation windows.
