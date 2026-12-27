@@ -1,0 +1,36 @@
+{
+  "registry_version": "1.0",
+  "sources": [
+    {
+      "id": "openfootball_football_json",
+      "purpose": ["fixtures", "final_results"],
+      "url": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0 / public domain dedication as stated by project",
+      "allowed_for_model_training": true,
+      "notes": "Result/fixture source only. Coverage and update completeness vary by league and season. Match dates may not include kickoff times."
+    },
+    {
+      "id": "openfootball_world",
+      "purpose": ["fixtures", "final_results"],
+      "url": "https://github.com/openfootball/world",
+      "license": "Public domain dedication as stated by project",
+      "allowed_for_model_training": true,
+      "notes": "Includes selected Asian leagues such as China and Japan; verify season and league coverage before use."
+    },
+    {
+      "id": "football_data_co_uk",
+      "purpose": ["results", "historical_odds", "match_statistics"],
+      "url": "https://football-data.co.uk/data.php",
+      "license": "Private personal betting / academic research only; excludes commercial and AI data-training projects without permission",
+      "allowed_for_model_training": false,
+      "notes": "Do not ingest into this model's training pipeline unless the provider grants explicit written permission for the intended use."
+    }
+  ],
+  "policy": {
+    "default": "deny",
+    "require_source_id": true,
+    "require_capture_timestamp": true,
+    "require_license_review": true,
+    "never_infer_kickoff_time_from_match_date": true
+  }
+}
