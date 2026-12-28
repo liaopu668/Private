@@ -136,8 +136,11 @@ def evaluate_competition(root, registry, aliases_path, competition_id,
             f"(train={len(splits['train'])}, validation={len(splits['validation'])}, "
             f"test={len(splits['test'])})"
         )
+    fit_settings = ({"ridge": 0.5, "maxiter": 3000, "maxfun": 60000}
+                    if competition_id == "UEFA_CL" else
+                    {"ridge": 0.05, "maxiter": 1500, "maxfun": 15000})
     model = fit_dixon_coles_model(
-        splits["train"], decay_rate_per_day=decay_rate_per_day
+        splits["train"], decay_rate_per_day=decay_rate_per_day, **fit_settings
     )
     val_p, _, val_y, _ = _forecast(model, splits["validation"])
     calibration = fit_temperature(val_p, val_y, min_samples=20)
@@ -170,6 +173,7 @@ def evaluate_competition(root, registry, aliases_path, competition_id,
             "effective_sample_size": model["effective_sample_size"],
             "optimizer_success": model["optimizer_success"],
             "optimizer_message": model["optimizer_message"],
+            "fit_settings": fit_settings,
         },
         "limitations": [
             "results-only forecast evaluation; no historical bookmaker odds were supplied",
