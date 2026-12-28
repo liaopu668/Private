@@ -52,7 +52,7 @@ def test_world_txt_batch_import_uses_text_parser():
 """
     rows,report=import_competitions(catalog,["2025"],text_fetcher=lambda url:text)
     assert len(rows)==1 and rows[0]["source_id"]=="openfootball_world"
-    assert rows[0]["status"]=="imported" and report["files_imported"]==1
+    assert rows[0]["status"]=="finished" and report["files_imported"]==1
 
 def test_json_score_array_is_supported():
     from football_agi.openfootball_ingest import parse_openfootball_payload
