@@ -31,6 +31,10 @@ def ingest_evidence(items: Iterable[Evidence],
             policy = source_policies.get(item.source)
             if policy is None:
                 raise ValueError("source is not registered")
+            if policy.source_id != item.source:
+                raise ValueError("source policy key must match policy source_id")
+            if not policy.authority_tier.strip():
+                raise ValueError("source authority tier is required")
             if not policy.permitted_for_storage:
                 raise PermissionError("source is not cleared for storage")
             if not 0 <= policy.reliability_prior <= 1:
