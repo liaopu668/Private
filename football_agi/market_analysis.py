@@ -100,6 +100,9 @@ def cross_bookmaker_consensus(snapshots):
             raise ValueError("consensus cohort must contain distinct bookmakers")
         if set(_snapshot_map(snapshot)) != set(base):
             raise ValueError("consensus cohort must have identical selections and lines")
+    bookmaker_ids = [str(s.get("bookmaker", "")) for s in snapshots]
+    if any(not x for x in bookmaker_ids) or len(set(bookmaker_ids)) != len(bookmaker_ids):
+        raise ValueError("consensus cohort requires distinct non-empty bookmaker identifiers")
     per_book = [snapshot_market_metrics(s) for s in snapshots]
     output = {}
     for selection in sorted(base):
