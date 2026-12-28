@@ -572,3 +572,26 @@ The code and automated tests are not sufficient for live betting. Before any liv
 
 No live odds credentials, approved event map, provider-rights clearance or verified rolling odds history are currently configured in this repository. Consequently this release is research infrastructure, not a live-ready betting recommendation engine.
 \n## V67.0 synchronized cross-market feature layer\n\nBuild same-match, same-bookmaker synchronized 1X2 + Asian handicap + totals features from normalized observations:\n\n```bash\nPYTHONPATH=. python scripts/build_cross_market_features.py \\\n  --odds data/odds_snapshots/the_odds_api/normalized.csv \\\n  --matches data/processed/europe_matches.csv \\\n  --max-skew-seconds 300 \\\n  --out artifacts/cross_market_features.json\n```\n\nThe latest pre-kickoff 1X2 observation is the anchor. For Asian handicap and totals, the nearest pre-kickoff observation from the same bookmaker is selected only when within the configured time tolerance. Actual timestamps and offsets are retained. Missing markets, malformed snapshots and post-kickoff rows are reported; they are not imputed or joined across bookmakers. Proportional no-vig probabilities and overround are descriptive features only.\n\nV67 does not estimate cross-market causal relationships, infer sharp-book status, or issue betting recommendations. Run only on legally usable odds data and inspect exclusions and timestamp skew before downstream modeling.\n
+
+## V68.0 immutable prediction ledger and post-match evaluation
+
+V68 adds an append-only JSONL ledger for pre-match forecast snapshots and separately verified results. Each prediction records its match ID, kickoff, generation time, information cutoff, model version, 1X2 probabilities, optional normalized score matrix, market inputs, risk flags and timestamped source provenance.
+
+The ledger rejects forecasts generated at/after kickoff, data cutoffs later than generation, source observations later than the declared cutoff, invalid probability vectors, duplicate prediction IDs and duplicate result IDs. A later model revision must use a new prediction ID; prior forecast records are not overwritten. The result record is a separate append operation.
+
+Only explicitly labelled regulation-time results enter standard 1X2 metrics. Extra-time, penalty, abandoned and postponed records are retained as excluded statuses rather than silently treated as regulation-time outcomes. The evaluator reports accuracy, Log Loss, Brier score and optional scoreline Top-3 accuracy. These are record-keeping/evaluation primitives, not evidence of predictive skill.
+
+Example input JSON files should contain one prediction or result object matching the schema enforced by `football_agi.prediction_ledger`. Commands:
+
+```bash
+PYTHONPATH=. python scripts/manage_prediction_ledger.py add-prediction \\
+  --ledger data/prediction_ledger.jsonl --input artifacts/prediction.json
+
+PYTHONPATH=. python scripts/manage_prediction_ledger.py add-result \\
+  --ledger data/prediction_ledger.jsonl --input artifacts/settled_result.json
+
+PYTHONPATH=. python scripts/manage_prediction_ledger.py evaluate \\
+  --ledger data/prediction_ledger.jsonl
+```
+
+The ledger is local to the operator and is not populated with fabricated forecasts or results by CI. The append API detects duplicates in normal single-writer use; concurrent multi-process writers should be serialized externally. V68 does not yet automatically generate predictions from the fitted model or retrieve verified outcomes.
