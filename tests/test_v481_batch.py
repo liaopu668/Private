@@ -63,7 +63,7 @@ def test_json_score_array_is_supported():
 
 def test_uefa_competition_url_and_batch_import():
     catalog={"competitions":[{"competition_id":"UEFA_CL","format":"football_uefa_txt",
-        "source_id":"openfootball_champions_league",
+        "source_id":"openfootball_champions_league","openfootball_file":"cl",
         "base_url":"https://raw.githubusercontent.com/openfootball/champions-league/master",
         "path_template":"{season}/cl.txt"}]}
     url=build_competition_url(catalog,catalog["competitions"][0],"2025-26")
