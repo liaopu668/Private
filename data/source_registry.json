@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.4",
+  "registry_version": "1.5",
   "sources": [
     {
       "id": "openfootball_football_json",
@@ -71,6 +71,126 @@
           "season": "2026-27",
           "path": "data/staging/europe/fra1_2026-27.csv",
           "training_eligible": true
+        },
+        {
+          "competition_id": "ENG1",
+          "season": "2021-22",
+          "path": "data/staging/europe/eng1_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2021-22",
+          "path": "data/staging/europe/ger1_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2021-22",
+          "path": "data/staging/europe/esp1_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2021-22",
+          "path": "data/staging/europe/ita1_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2021-22",
+          "path": "data/staging/europe/fra1_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ENG1",
+          "season": "2022-23",
+          "path": "data/staging/europe/eng1_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2022-23",
+          "path": "data/staging/europe/ger1_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2022-23",
+          "path": "data/staging/europe/esp1_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2022-23",
+          "path": "data/staging/europe/ita1_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2022-23",
+          "path": "data/staging/europe/fra1_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ENG1",
+          "season": "2023-24",
+          "path": "data/staging/europe/eng1_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2023-24",
+          "path": "data/staging/europe/ger1_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2023-24",
+          "path": "data/staging/europe/esp1_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2023-24",
+          "path": "data/staging/europe/ita1_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2023-24",
+          "path": "data/staging/europe/fra1_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ENG1",
+          "season": "2024-25",
+          "path": "data/staging/europe/eng1_2024-25.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2024-25",
+          "path": "data/staging/europe/ger1_2024-25.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2024-25",
+          "path": "data/staging/europe/esp1_2024-25.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2024-25",
+          "path": "data/staging/europe/ita1_2024-25.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2024-25",
+          "path": "data/staging/europe/fra1_2024-25.csv",
+          "training_eligible": true
         }
       ]
     },
@@ -121,12 +241,36 @@
       "url": "https://github.com/openfootball/champions-league",
       "license": "CC0-1.0 (repository LICENSE.md)",
       "allowed_for_model_training": true,
-      "notes": "Dedicated UEFA Champions League Football.TXT source. 2025-26/cl.txt verified with 36 teams and 189 matches. Extra-time and penalty decisions are preserved but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred.",
+      "notes": "Dedicated UEFA Champions League Football.TXT source, CC0-1.0. Historical 2021-22 to 2025-26 files staged; extra-time and penalty decisions are retained but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred.",
       "staged_files": [
         {
           "competition_id": "UEFA_CL",
           "season": "2025-26",
           "path": "data/staging/europe/uefa_cl_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2021-22",
+          "path": "data/staging/europe/uefa_cl_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2022-23",
+          "path": "data/staging/europe/uefa_cl_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2023-24",
+          "path": "data/staging/europe/uefa_cl_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2024-25",
+          "path": "data/staging/europe/uefa_cl_2024-25.csv",
           "training_eligible": true
         }
       ]
