@@ -1,6 +1,6 @@
 # Football AGI
 
-Research-grade football forecasting scaffold. V50.0 adds time-decayed Dixon-Coles estimation and rolling-origin evaluation on top of the data-quality and modelling pipeline. This remains an engineering baseline, not a validated betting system.
+Research-grade football forecasting scaffold. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
 
 ## Implemented
 
@@ -212,3 +212,19 @@ PYTHONPATH=. python scripts/rolling_backtest.py \
 ```
 
 The rolling report stores each fold's date boundaries, training/test counts, effective sample size and forecast metrics. Overlapping test windows can double-count fixtures; the report explicitly warns about this. The current CLI does not optimize the decay rate: compare candidate rates on validation folds, then lock the choice before a final untouched evaluation.
+
+
+## V51.0 data integrity and coverage audit
+
+V51 expands the normalized match audit to detect missing league identifiers, invalid calendar dates, unknown statuses, duplicate match IDs, duplicate league/date/home/away fixtures, same-team fixtures, malformed or negative final scores, implausibly extreme score values and malformed timezone-aware kickoff timestamps. The audit emits machine-readable issue codes and exits non-zero when match or odds integrity checks fail.
+
+Coverage summaries are grouped by league and season and include total rows, completed matches, unique teams, first/last match dates and distinct match dates. Optionally review unresolved team names against the explicit alias registry:
+
+```bash
+PYTHONPATH=. python scripts/audit_dataset.py \
+  --matches data/matches_batch.csv \
+  --odds data/odds_normalized.csv \
+  --aliases data/team_aliases.json
+```
+
+Unknown team names are reported for manual review; fuzzy matching is not used and unresolved aliases do not silently merge clubs. Coverage statistics describe the file supplied and do not prove complete season coverage. The current audit does not infer postponed/rescheduled fixture identity across different dates, nor does it verify source provenance automatically. Keep the source ID, licence evidence and import report with each dataset.
