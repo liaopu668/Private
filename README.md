@@ -371,3 +371,19 @@ PYTHONPATH=. python scripts/audit_team_registry.py \\
   --aliases data/team_aliases.json \\
   --out data/processed/team_identity_audit.json
 ```
+
+
+## V59.0 team-by-competition-season participation audit
+
+V59 adds a separate audit of each team's appearances by competition and season. It reports observed names, explicit-alias canonical name, home/away appearances, fixture statuses, date span and source files. When a CSV has no season column, the audit uses an explicit season token in the filename. Competition changes are emitted as a manual review queue only; the script does not claim promotion, relegation or legal-club continuity from competition labels alone.
+
+Run:
+
+```bash
+PYTHONPATH=. python scripts/audit_team_seasons.py \\
+  --input-dir data/staging/europe \\
+  --aliases data/team_aliases.json \\
+  --out data/processed/team_season_audit.json
+```
+
+Review `competition_transition_review_queue` against authoritative competition records before updating aliases or assigning promotion/relegation labels.
