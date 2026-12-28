@@ -60,3 +60,20 @@ def test_json_score_array_is_supported():
     payload={"matches":[{"date":"2025-02-15","team1":"A","team2":"B","score":[0,0]}]}
     row=parse_openfootball_payload(payload,"jp1","2025")[0]
     assert row["status"]=="finished" and row["home_goals"]==0 and row["away_goals"]==0
+
+def test_uefa_competition_url_and_batch_import():
+    catalog={"competitions":[{"competition_id":"UEFA_CL","format":"football_uefa_txt",
+        "source_id":"openfootball_champions_league",
+        "base_url":"https://raw.githubusercontent.com/openfootball/champions-league/master",
+        "path_template":"{season}/cl.txt"}]}
+    url=build_competition_url(catalog,catalog["competitions"][0],"2025-26")
+    assert url.endswith("/2025-26/cl.txt")
+    payload="""= UEFA Champions League 2025/26
+# Teams 36
+# Matches 189
+  Tue Sep 16 2025
+    18:45 Athletic Club (ESP) v Arsenal FC (ENG) 0-2 (0-0)
+"""
+    rows,report=import_competitions(catalog,["2025-26"],uefa_text_fetcher=lambda url:payload)
+    assert len(rows)==1 and rows[0]["competition_id"]=="UEFA_CL"
+    assert report["items"][0]["source_expected_matches"]==189
