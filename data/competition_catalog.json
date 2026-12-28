@@ -13,7 +13,15 @@
         "2025-26",
         "2026-27"
       ],
-      "source_id": "openfootball_football_json"
+      "source_id": "openfootball_football_json",
+      "expected_matches_by_season": {
+        "2025-26": 380,
+        "2026-27": 380
+      },
+      "expected_teams_by_season": {
+        "2025-26": 20,
+        "2026-27": 20
+      }
     },
     {
       "competition_id": "GER1",
@@ -25,7 +33,15 @@
         "2025-26",
         "2026-27"
       ],
-      "source_id": "openfootball_football_json"
+      "source_id": "openfootball_football_json",
+      "expected_matches_by_season": {
+        "2025-26": 306,
+        "2026-27": 306
+      },
+      "expected_teams_by_season": {
+        "2025-26": 18,
+        "2026-27": 18
+      }
     },
     {
       "competition_id": "ESP1",
@@ -37,7 +53,15 @@
         "2025-26",
         "2026-27"
       ],
-      "source_id": "openfootball_football_json"
+      "source_id": "openfootball_football_json",
+      "expected_matches_by_season": {
+        "2025-26": 380,
+        "2026-27": 380
+      },
+      "expected_teams_by_season": {
+        "2025-26": 20,
+        "2026-27": 20
+      }
     },
     {
       "competition_id": "ITA1",
@@ -49,7 +73,15 @@
         "2025-26",
         "2026-27"
       ],
-      "source_id": "openfootball_football_json"
+      "source_id": "openfootball_football_json",
+      "expected_matches_by_season": {
+        "2025-26": 380,
+        "2026-27": 380
+      },
+      "expected_teams_by_season": {
+        "2025-26": 20,
+        "2026-27": 20
+      }
     },
     {
       "competition_id": "FRA1",
@@ -61,7 +93,15 @@
         "2025-26",
         "2026-27"
       ],
-      "source_id": "openfootball_football_json"
+      "source_id": "openfootball_football_json",
+      "expected_matches_by_season": {
+        "2025-26": 306,
+        "2026-27": 306
+      },
+      "expected_teams_by_season": {
+        "2025-26": 18,
+        "2026-27": 18
+      }
     },
     {
       "competition_id": "CSL1",
