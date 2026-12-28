@@ -31,3 +31,48 @@ def chronological_date_split(records, train_fraction=0.70, validation_fraction=0
             "test_start": dates[val_end],
         },
     }
+
+
+def rolling_origin_splits(records, test_start_dates, test_window_days=28,
+                          date_key="match_date", min_train_matches=20):
+    """Create leakage-safe expanding-window folds from explicit test start dates.
+
+    Training is strictly earlier than each test start. All matches on a calendar
+    date stay together; test windows are [start, start + test_window_days).
+    """
+    from datetime import timedelta
+    if test_window_days < 1:
+        raise ValueError("test_window_days must be positive")
+    dated = []
+    for row in records:
+        if not row.get(date_key):
+            raise ValueError(f"missing {date_key}")
+        dated.append((_calendar_date_for_split(row[date_key]), row))
+    folds = []
+    starts = sorted({_calendar_date_for_split(x) for x in test_start_dates})
+    for start in starts:
+        end = start + timedelta(days=test_window_days)
+        train = [row for day, row in dated if day < start]
+        test = [row for day, row in dated if start <= day < end]
+        if len(train) < min_train_matches or not test:
+            continue
+        folds.append({
+            "train": train,
+            "test": test,
+            "boundaries": {
+                "train_end": max(_calendar_date_for_split(r[date_key]) for r in train).isoformat(),
+                "test_start": start.isoformat(),
+                "test_end_exclusive": end.isoformat(),
+            },
+        })
+    return folds
+
+
+def _calendar_date_for_split(value):
+    from datetime import date
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        raise ValueError("match_date must be an ISO calendar date")
