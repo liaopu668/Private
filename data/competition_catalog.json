@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2.0",
+  "catalog_version": "2.1",
   "source_id": "openfootball_football_json",
   "license_gate": "source_registry.json",
   "competitions": [
@@ -57,7 +57,13 @@
         "2023",
         "2024",
         "2025"
-      ]
+      ],
+      "expected_matches_by_season": {
+        "2025": 240
+      },
+      "expected_teams_by_season": {
+        "2025": 16
+      }
     },
     {
       "competition_id": "JPN1",
@@ -77,7 +83,13 @@
         "2023",
         "2024",
         "2025"
-      ]
+      ],
+      "expected_matches_by_season": {
+        "2025": 380
+      },
+      "expected_teams_by_season": {
+        "2025": 20
+      }
     }
   ],
   "notes": [
@@ -85,7 +97,8 @@
     "Verify HTTP availability, coverage, team naming and source licence before each import.",
     "No historical odds are included in this catalog.",
     "Batch importer constructs URLs from base_url, season and openfootball_file. Failed or missing season files are written to the import report; no coverage is assumed.",
-    "Asian CSL/J1 entries use Football.TXT, not football.json. Listed seasons are observed repository paths; each requested file is fetched and parsed independently."
+    "Asian CSL/J1 entries use Football.TXT, not football.json. Listed seasons are observed repository paths; each requested file is fetched and parsed independently.",
+    "For 2025 CSL1/JPN1, expected match and team totals are copied from the source file header. Coverage ratio measures finished results divided by the declared season match total; fixtures-only rows do not count as completed results."
   ],
   "base_url": "https://raw.githubusercontent.com/openfootball/football.json/master"
 }
