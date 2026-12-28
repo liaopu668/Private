@@ -54,7 +54,8 @@
           "path": "data/staging/europe/uefa_cl_2024-25.csv",
           "training_eligible": true
         }
-      ]
+      ],
+      "license_review_status": "source_declared_CC0_recorded_2026-12-28"
     },
     {
       "id": "openfootball_football_json",
@@ -247,7 +248,8 @@
           "path": "data/staging/europe/fra1_2024-25.csv",
           "training_eligible": true
         }
-      ]
+      ],
+      "license_review_status": "source_declared_CC0_recorded_2026-12-28"
     },
     {
       "id": "openfootball_world",
@@ -292,7 +294,8 @@
         "The current free Starter plan advertises 500 credits/month and does not include historical odds. Historical odds require a paid plan.",
         "Live odds quota cost is 1 credit per region per market; historical odds cost is 10 credits per region per market.",
         "The API key is not present in this repository and must be supplied through THE_ODDS_API_KEY secret/environment variable. No live odds have been collected yet.",
-        "Use the provider's API data as a third-party market feed, not as a substitute for direct bookmaker verification. Local gambling and advertising rules remain separate obligations."
+        "Use the provider's API data as a third-party market feed, not as a substitute for direct bookmaker verification. Local gambling and advertising rules remain separate obligations.",
+        "The provider's public bookmaker directory reviewed 2026-12-28 does not list Crown; do not treat this feed as Crown odds. Discover actual available keys with an authenticated /sports request before collection."
       ],
       "staged_files": []
     }
