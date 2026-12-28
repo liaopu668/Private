@@ -22,10 +22,10 @@
       "UEFA_CL"
     ],
     "dataset_files": 24,
-    "fixture_rows": 6960,
-    "league_fixture_rows": 6396,
+    "fixture_rows": 7720,
+    "league_fixture_rows": 7156,
     "ucl_fixture_rows": 564,
-    "league_full_time_results": 6386,
+    "league_full_time_results": 7146,
     "ucl_regular_time_results": 557,
     "ucl_extra_time_decisions": 2,
     "ucl_penalty_decisions": 5
@@ -97,10 +97,10 @@
       "source_path": "2021-22/fr.1.json",
       "source_blob_sha": "eff96e594a2651be60e09555a5f70aacf2be4716",
       "staged_path": "data/staging/europe/fra1_2021-22.csv",
-      "fixture_rows": null,
-      "finished_results": null,
+      "fixture_rows": 380,
+      "finished_results": 380,
       "scheduled_or_unscored": 0,
-      "unique_teams": null,
+      "unique_teams": 20,
       "training_target_policy": "full_time_score_only"
     },
     {
@@ -176,10 +176,10 @@
       "source_path": "2022-23/fr.1.json",
       "source_blob_sha": "5fae7b79a038f09f1ae982143cdd02dc111eb9f5",
       "staged_path": "data/staging/europe/fra1_2022-23.csv",
-      "fixture_rows": null,
-      "finished_results": null,
+      "fixture_rows": 380,
+      "finished_results": 380,
       "scheduled_or_unscored": 0,
-      "unique_teams": null,
+      "unique_teams": 20,
       "training_target_policy": "full_time_score_only"
     },
     {
