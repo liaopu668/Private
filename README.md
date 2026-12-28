@@ -1,6 +1,6 @@
 # Football AGI
 
-Research-grade football forecasting scaffold. V53.0 adds canonical fixture identity, Unicode-safe team normalization and season coverage audits. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
+Research-grade football forecasting scaffold. V54.0 adds verified European league and UEFA Champions League source ingestion, season staging and extra-time/penalty result separation. V53.0 adds canonical fixture identity, Unicode-safe team normalization and season coverage audits. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
 
 ## Implemented
 
@@ -49,9 +49,9 @@ When kickoff is known, each odds capture must be strictly earlier than kickoff. 
 
 ## Training and evaluation limitations
 
-No real historical dataset has been imported into this repository yet. OpenFootball provides results/fixtures, not opening/live/closing odds history. Player lineups, injuries, xG and weather require separately sourced, timestamped and licence-cleared datasets.
+Verified match-result and fixture snapshots are staged under `data/staging/europe/`: five European top flights for 2025-26 and 2026-27, plus UEFA Champions League 2025-26. The 2025-26 top-flight seasons are complete source snapshots except one Ligue 1 fixture still marked scheduled; 2026-27 is an in-progress snapshot. The China/Japan 2025 Football.TXT files remain research-only because file-level provenance review is pending. OpenFootball does not provide opening/live/closing odds history. Player lineups, injuries, xG and weather require separately sourced, timestamped and licence-cleared datasets.
 
-The feature builder uses prior completed matches and excludes all same-day results when exact kickoff ordering is unavailable. It is a baseline feature builder, not a trained model. No accuracy, ROI, profitability or model improvement is claimed.
+The feature builder uses prior completed matches and excludes all same-day results when exact kickoff ordering is unavailable. UEFA extra-time and penalty decisions are stored separately; only regulation-time results are eligible for standard 1X2 and scoreline targets. It is a baseline feature builder, not a trained model. No accuracy, ROI, profitability or model improvement is claimed.
 
 Use chronological train/validation/test splits, reserve a final untouched test period, and report 1X2 accuracy, Log Loss, Brier score, calibration error, scoreline Top-1/Top-3 and market-specific metrics. Fit blend weights and calibration parameters only on training/validation windows.
 
@@ -283,3 +283,28 @@ A direct scan of the upstream 2025 Football.TXT files found all declared fixture
 - `data/staging/openfootball_world_2025_import_report.json`: source blob SHAs, row counts, date spans and staging status.
 
 Both files preserve source line numbers, matchday labels and local clock strings. UTC kickoff fields remain blank. The CI suite audits row integrity, canonical fixture uniqueness and the configured season coverage. The source registry explicitly blocks these files from model training pending file-level provenance review.
+
+
+## V54.0 European and UEFA Champions League source ingestion
+
+V54 adds the separate OpenFootball Champions League Football.TXT parser and batch-import path, alongside the five-league football.json importer. The verified staged datasets are:
+
+- Five top flights (ENG1, GER1, ESP1, ITA1, FRA1): 2025-26 and 2026-27 snapshots.
+- UEFA Champions League (UEFA_CL): 2025-26, 189 matches and 36 teams, from the dedicated `openfootball/champions-league` repository.
+- Full row counts, result counts, source blob SHAs and coverage metadata: `data/staging/europe/european_2025_2027_import_report.json`.
+
+2025-26 league snapshots contain 1,752 fixture rows; 1,751 are marked finished and one Ligue 1 row remains scheduled in the source snapshot. The 2026-27 league snapshots contain 1,752 fixture rows, of which 250 are currently marked finished and 1,502 scheduled. The UCL file contains 186 regulation-time results, two extra-time decisions and one penalty decision. Extra-time/penalty results are retained for audit but excluded from standard 90-minute targets.
+
+All local kickoff clock strings are preserved without fabricating UTC timestamps. The current season is a snapshot and must be refreshed from the upstream source before each new modelling run. Source hashes and the exact staged paths are recorded in `data/source_registry.json`.
+
+Run the batch importer for the five top flights and the verified UCL season:
+
+```bash
+PYTHONPATH=. python scripts/import_openfootball_batch.py \
+  --seasons 2025-26 2026-27 \
+  --competitions ENG1 GER1 ESP1 ITA1 FRA1 UEFA_CL \
+  --out data/staging/europe/reimported_matches.csv \
+  --report data/staging/europe/reimport_report.json
+```
+
+Note: only the 2025-26 UCL path was verified. A 2026-27 UCL source file was not found and is intentionally not listed as available. Do not infer its availability.
