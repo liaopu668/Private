@@ -37,13 +37,16 @@
         "Standalone resale, repackaging or redistribution of raw odds data as a data feed is prohibited.",
         "Free Starter plan advertises 500 credits per month and excludes historical odds; historical odds are paid-plan only.",
         "Live odds quota cost is 1 credit per specified region per market; historical odds quota cost is 10 credits per region per market.",
-        "API keys must be supplied through THE_ODDS_API_KEY environment variable/secret and never committed. No key has been configured in this repository."
+        "API keys must be supplied through THE_ODDS_API_KEY environment variable/secret and never committed. No key has been configured in this repository.",
+        "The published bookmaker directory checked 2026-12-28 lists Pinnacle, Betfair and other UK/EU bookmakers but does not list Crown. Do not assume Crown coverage; verify actual live /sports and bookmaker responses after API key configuration."
       ],
       "permitted_for_storage": true,
       "commercial_analytics_permitted": true,
       "raw_data_redistribution_permitted": false,
       "terms_reviewed_at": "2026-12-28",
-      "terms_url": "https://the-odds-api.com/terms-and-conditions.html"
+      "terms_url": "https://the-odds-api.com/terms-and-conditions.html",
+      "coverage_reviewed_at": "2026-12-28",
+      "crown_bookmaker_listed": false
     },
     {
       "id": "football_data_co_uk",
