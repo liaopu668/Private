@@ -79,3 +79,49 @@ def test_extra_metrics():
     from football_agi.metrics import expected_calibration_error, scoreline_topk_accuracy
     assert 0 <= expected_calibration_error([[0.8, 0.1, 0.1]], [0]) <= 1
     assert scoreline_topk_accuracy([[[0.5, 0.2], [0.2, 0.1]]], [(0, 0)], k=1) == 1.0
+
+
+def test_time_decay_weights_are_monotonic_and_same_day_equal():
+    from football_agi.poisson_fit import exponential_time_weights
+    rows = [{"match_date": "2026-01-01"}, {"match_date": "2026-01-01"},
+            {"match_date": "2026-01-11"}, {"match_date": "2026-02-01"}]
+    weights = exponential_time_weights(rows, reference_date="2026-02-01",
+                                       decay_rate_per_day=0.01)
+    assert weights[0] == weights[1]
+    assert weights[0] < weights[2] < weights[3]
+    assert abs(sum(weights) - len(rows)) < 1e-10
+
+
+def test_rolling_origin_is_strictly_chronological_and_keeps_same_day():
+    from football_agi.temporal_split import rolling_origin_splits
+    rows = [{"match_date": f"2026-01-{day:02d}", "id": day}
+            for day in range(1, 32)]
+    rows.extend([{"match_date": "2026-01-15", "id": 100}])
+    folds = rolling_origin_splits(rows, ["2026-01-15", "2026-01-25"],
+                                  test_window_days=5, min_train_matches=10)
+    assert len(folds) == 2
+    first = folds[0]
+    assert max(r["match_date"] for r in first["train"]) < first["boundaries"]["test_start"]
+    same_day = [r for r in first["test"] if r["match_date"] == "2026-01-15"]
+    assert {r["id"] for r in same_day} == {15, 100}
+    assert not set(r["id"] for r in first["train"]) & set(r["id"] for r in first["test"])
+
+
+def test_time_decayed_dc_records_reference_and_effective_sample():
+    from football_agi.poisson_fit import fit_dixon_coles_model
+    rows = []
+    teams = ["A", "B", "C", "D", "E"]
+    for i in range(120):
+        home, away = teams[i % 5], teams[(i * 2 + 1) % 5]
+        if home == away:
+            away = teams[(i + 2) % 5]
+        rows.append({"match_date": f"2025-{1 + i // 30:02d}-{1 + i % 28:02d}",
+                     "home_team": home, "away_team": away,
+                     "home_goals": (i * 7 + i // 3) % 5,
+                     "away_goals": (i * 3 + i // 7) % 4,
+                     "status": "finished"})
+    model = fit_dixon_coles_model(rows, maxiter=1500,
+                                  reference_date="2025-05-01")
+    assert model["model"] == "time_decayed_dixon_coles_v1"
+    assert model["reference_date"] == "2025-05-01"
+    assert 0 < model["effective_sample_size"] <= 120
