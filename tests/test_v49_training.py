@@ -32,8 +32,8 @@ def test_normalized_loader_keeps_date_only_kickoff_blank(tmp_path):
     from football_agi.data_io import load_normalized_matches_csv
     path = tmp_path / "matches.csv"
     path.write_text(
-        "match_id,league_code,match_date,home_team,away_team,home_goals,away_goals,status,kickoff_utc,kickoff_time_known\\n"
-        "m1,ENG1,2025-08-10,A,B,2,1,finished,,false\\n",
+        "match_id,league_code,match_date,home_team,away_team,home_goals,away_goals,status,kickoff_utc,kickoff_time_known\n"
+        "m1,ENG1,2025-08-10,A,B,2,1,finished,,false\n",
         encoding="utf-8")
     rows = load_normalized_matches_csv(path)
     assert rows[0]["match_date"] == "2025-08-10"
