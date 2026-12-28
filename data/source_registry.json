@@ -21,8 +21,22 @@
       "url": "https://github.com/openfootball/world",
       "license": "Public domain dedication as stated by project",
       "allowed_for_model_training": false,
-      "notes": "Repository README declares a public-domain dedication and lists China Super League/Japan J.League. File-level upstream provenance is not independently established for all seasons; ingest may be used for research staging, but do not train production models until the specific season file's provenance and intended-use permission are reviewed. See openfootball/help issue #80 concerning provenance questions for 2024 J1.",
-      "license_review_status": "pending_file_level_provenance_review"
+      "notes": "Repository README declares a public-domain dedication and lists China Super League/Japan J.League. File-level upstream provenance is not independently established for all seasons; ingest may be used for research staging, but do not train production models until the specific season file's provenance and intended-use permission are reviewed. See openfootball/help issue #80 concerning provenance questions for 2024 J1. 2025 CSL1/JPN1 snapshots staged in data/staging with row-level source line, source blob SHA and result coverage report; these files are not cleared for model training.",
+      "license_review_status": "pending_file_level_provenance_review",
+      "staged_files": [
+        {
+          "competition_id": "CSL1",
+          "season": "2025",
+          "path": "data/staging/openfootball_world_csl1_2025.csv",
+          "training_eligible": false
+        },
+        {
+          "competition_id": "JPN1",
+          "season": "2025",
+          "path": "data/staging/openfootball_world_jpn1_2025.csv",
+          "training_eligible": false
+        }
+      ]
     },
     {
       "id": "football_data_co_uk",
