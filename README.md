@@ -82,3 +82,27 @@ The odds store is idempotent for repeated imports, retains snapshot capture time
 
 No odds have been downloaded or imported as part of this code change. The database file is created locally by the user when running the command; no fabricated sample history is included.
 
+
+## V48.1 batch competition importer
+
+The batch importer reads the candidate league catalog and attempts every requested league/season file. It writes a normalized CSV and a JSON report listing imported files, missing/failed files and row counts. A failed file is not silently treated as zero fixtures.
+
+```bash
+PYTHONPATH=. python scripts/import_openfootball_batch.py \
+  --seasons 2024-25 2025-26 \
+  --out data/matches_batch.csv \
+  --report data/import_report.json
+```
+
+Limit to selected catalog IDs, for example:
+
+```bash
+PYTHONPATH=. python scripts/import_openfootball_batch.py \
+  --seasons 2025-26 --competitions ENG1 GER1 ESP1 \
+  --out data/matches_2025_26.csv --report data/import_report_2025_26.json
+```
+
+The odds CSV header template is in `data/odds_normalized_template.csv`. Required fields are match_id, captured_at_utc (timezone-aware), bookmaker, market, phase, selection and decimal_odds. Keep one row per selection per snapshot. Only import odds from a source whose licence has been reviewed and cleared; the CLI's explicit confirmation flag is an operator assertion, not legal advice.
+
+The catalog is a set of candidate file paths, not a guarantee of historical coverage. OpenFootball states that the latest-season datasets are auto-updated daily, while upstream Football.TXT inputs are not necessarily updated daily. Check the per-run report and source coverage before modelling.
+
