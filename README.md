@@ -655,3 +655,17 @@ The module is available as `football_agi.reasoning.ReasoningLedger`.
 - **V76 Decision report:** assembles the evidence ledger, probability input, scenarios and review gate. Statistical probabilities are passed through unchanged.
 
 These are evidence-management and decision-audit components. They are not trained tactical models and do not claim predictive lift until validated on time-separated, licensed data.
+
+
+## V77–V82 — Evidence validation and phase-isolated decision pipeline
+
+- **V77 Evidence intake:** source registry, authority tier, storage permission and model-training permission are independent fields. Unregistered, unlicensed-for-storage, future-dated or phase-incompatible evidence is quarantined. A storage permission does not imply model-training permission.
+- **V78 Hypothesis validation:** falsifiable hypothesis probabilities are evaluated against explicitly keyed historical labels using Brier score, log loss and accuracy. This is separate from match-outcome prediction.
+- **V79 Market event study:** timestamped quotes are compared around a sourced event window. The result is temporal association only; simultaneous news, liquidity, margin and quote latency remain confounders.
+- **V80 Paired forecast comparison:** baseline and candidate probabilities are compared on the exact same fixture set and outcomes using multiclass Brier score, log loss and accuracy. No ROI claim is made.
+- **V81 Selective validation:** an abstention threshold is fitted on validation data only, with a minimum coverage constraint. Probabilities are not modified; the untouched test set must be evaluated separately.
+- **V82 Phase pipeline:** every phase requires a phase-specific ledger and a newly generated prediction at or after its cutoff. Pre-match, lineup and in-play evidence cannot be silently mixed; in-play must supply a new in-play prediction.
+
+### V77–V82 usage boundaries
+
+These components are research and validation infrastructure, not a trained tactical or causal inference model. No real match evidence, lineup feed, licensed odds archive or historical hypothesis labels were added by these code commits. No model lift, accuracy, return or profitability is claimed. Before model-training use, each source must have an explicit documented permission flag for that purpose. Use chronological train/validation/test windows and keep the final test period untouched.
