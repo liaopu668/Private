@@ -197,3 +197,18 @@ folds = rolling_origin_splits(
 ```
 
 These folds are a leakage-control primitive. A valid performance claim still requires real, identity-resolved historical data, pre-match timestamps for market features, and evaluation over multiple untouched forward windows. The default decay rate is a starting hyperparameter, not a claimed optimum.
+
+
+Run an expanding-window evaluation using explicit forward test starts (use non-overlapping starts if each match should be counted once):
+
+```bash
+PYTHONPATH=. python scripts/rolling_backtest.py \
+  --matches data/matches_batch.csv \
+  --league ENG1 \
+  --test-starts 2025-01-01 2025-02-01 2025-03-01 \
+  --window-days 28 --min-train 60 \
+  --decay-rate-per-day 0.003 \
+  --out artifacts/eng1_rolling_report.json
+```
+
+The rolling report stores each fold's date boundaries, training/test counts, effective sample size and forecast metrics. Overlapping test windows can double-count fixtures; the report explicitly warns about this. The current CLI does not optimize the decay rate: compare candidate rates on validation folds, then lock the choice before a final untouched evaluation.
