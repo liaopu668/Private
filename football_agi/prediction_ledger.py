@@ -13,7 +13,6 @@ from .metrics import accuracy, log_loss, multiclass_brier, scoreline_topk_accura
 
 
 _SCHEMA_VERSION = 1
-_OUTCOME_INDEX = {"H": 0, "D": 1, "A": 2}
 _REGULATION_STATUS = "regulation_time"
 _NON_REGULATION = {"after_extra_time", "penalties", "abandoned", "postponed", "unknown"}
 
@@ -134,7 +133,7 @@ def _append_unique(path, record, unique_key):
         raise ValueError(f"duplicate {record['record_type']} {unique_key}")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\\n")
+        handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
     return record
 
 
