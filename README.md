@@ -469,3 +469,28 @@ The collector now drops only repeated observations with the same match, source, 
 All snapshots remain `observed`. First observed is not official opening, and last observed before kickoff is not necessarily the provider's official close. A derived closing proxy must be named and documented separately.
 
 V62 does not fetch any provider data during CI and does not require an API key for tests. Provider terms remain pending review; `allowed_for_model_training=false` remains unchanged. No real odds were collected by this commit.
+
+
+## V63.0 bookmaker market timelines and derived phase proxies
+
+V63 adds `football_agi/odds_timeline.py` and `scripts/build_odds_timeline.py`. The provider collector CSV now also preserves source ID, provider event ID, retrieval timestamp and internal kickoff timestamp, so observations can be traced to their event and source without relying on a second manual lookup.
+
+Build market-level time series after collecting and mapping provider events:
+
+```bash
+PYTHONPATH=. python scripts/build_odds_timeline.py \\
+  --odds data/odds_snapshots/the_odds_api/normalized.csv \\
+  --matches data/matches_batch.csv \\
+  --near-kickoff-minutes 60 \\
+  --out data/odds_snapshots/market_timelines.json
+```
+
+The output groups observations by internal match, bookmaker and market, preserving every distinct capture time and its selections. It derives:
+- `first_observed_proxy`: earliest retained observation; not official bookmaker opening.
+- `last_pre_kickoff_proxy`: latest observation strictly before the internal kickoff timestamp.
+- `near_kickoff_last_observed_proxy`: latest pre-kickoff observation inside the configured minute window (default 60).
+- `first_in_play_observed_proxy` and `last_in_play_observed_proxy`: observations at or after kickoff; timestamps alone do not prove that a provider quote is an in-play price.
+
+The pipeline does not backfill missing kickoff times, silently merge conflicting prices, or relabel these proxies as official opening/closing lines. Missing kickoff, naive timestamps, invalid decimal prices and same-time selection conflicts are reported. A market with sparse observations may have no near-kickoff proxy; this is a coverage gap, not permission to invent a close.
+
+No API call is made by the timeline builder. It operates only on locally collected CSV data. Provider rights remain pending review and odds remain ineligible for model training until the relevant licence and intended-use terms are cleared.
