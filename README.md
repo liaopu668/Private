@@ -1,6 +1,6 @@
 # Football AGI
 
-Research-grade football forecasting scaffold. V47.1 strengthens identity resolution, market snapshot alignment and timestamp quality gates. This remains an engineering baseline, not a validated betting system.
+Research-grade football forecasting scaffold. V50.0 adds time-decayed Dixon-Coles estimation and rolling-origin evaluation on top of the data-quality and modelling pipeline. This remains an engineering baseline, not a validated betting system.
 
 ## Implemented
 
