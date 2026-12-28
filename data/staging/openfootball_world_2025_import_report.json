@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "stage": "research_staging_only",
+  "source_id": "openfootball_world",
+  "training_eligible": false,
+  "license_review_status": "pending_file_level_provenance_review",
+  "generated_at_utc": "2026-12-28",
+  "datasets": [
+    {
+      "competition_id": "CSL1",
+      "league_code": "cn1",
+      "season": "2025",
+      "source_path": "asia/china/2025_cn1.txt",
+      "source_blob_sha": "915da6207188bcf1f317adbc0ecc8a7667e92404",
+      "source_declared_matches": 240,
+      "rows_staged": 240,
+      "finished": 79,
+      "scheduled": 160,
+      "postponed": 1,
+      "score_result_coverage": 0.329167,
+      "date_start": "2025-02-22",
+      "date_end": "2025-11-22",
+      "rounds": 30,
+      "local_time_preserved": true,
+      "kickoff_utc_fabricated": false
+    },
+    {
+      "competition_id": "JPN1",
+      "league_code": "jp1",
+      "season": "2025",
+      "source_path": "asia/japan/2025_jp1.txt",
+      "source_blob_sha": "46a872987bddda98cd3156803a28eb922e65e3c5",
+      "source_declared_matches": 380,
+      "rows_staged": 380,
+      "finished": 136,
+      "scheduled": 244,
+      "postponed": 0,
+      "score_result_coverage": 0.357895,
+      "date_start": "2025-02-14",
+      "date_end": "2025-12-06",
+      "rounds": 38,
+      "local_time_preserved": true,
+      "kickoff_utc_fabricated": false
+    }
+  ]
+}
