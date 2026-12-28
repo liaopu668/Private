@@ -53,6 +53,7 @@ def main():
     parser.add_argument("--report-out", default="artifacts/backtest_report.json")
     parser.add_argument("--train-fraction", type=float, default=0.70)
     parser.add_argument("--validation-fraction", type=float, default=0.15)
+    parser.add_argument("--decay-rate-per-day", type=float, default=0.003)
     args = parser.parse_args()
 
     all_matches = load_normalized_matches_csv(args.matches)
@@ -64,7 +65,8 @@ def main():
         matches, args.train_fraction, args.validation_fraction)
     if len(splits["train"]) < 20 or len(splits["validation"]) < 20 or len(splits["test"]) < 1:
         raise SystemExit("split too small: require train>=20, validation>=20 and test>=1")
-    model = fit_dixon_coles_model(splits["train"])
+    model = fit_dixon_coles_model(splits["train"],
+                                  decay_rate_per_day=args.decay_rate_per_day)
     val_p, _, val_y, _ = _forecast(model, splits["validation"])
     calibration = fit_temperature(val_p, val_y, min_samples=20)
     test_p, test_scores, test_y, test_actual_scores = _forecast(model, splits["test"])
