@@ -10,7 +10,7 @@ from football_agi.team_names import TeamNameResolver
 from football_agi.training_dataset import build_1x2_training_rows
 from football_agi.temporal_split import chronological_date_split
 
-ALLOWED_STATUSES = {"finished", "finished_extra_time", "finished_penalties"}
+ALLOWED_STATUSES = {"finished", "finished_extra_time", "finished_penalties", "scheduled"}
 
 
 def read_staged_csv(path):
