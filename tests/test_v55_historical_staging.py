@@ -72,3 +72,21 @@ def test_v55_historical_european_staging_integrity_and_coverage():
         assert coverage["regular_time_eligible_results"] == regular
         assert coverage["extra_time_results"] == extra
         assert coverage["penalty_results"] == penalties
+
+
+def test_v55_historical_import_report_matches_staged_inventory():
+    report = json.loads(
+        (ROOT / "data/staging/europe/european_historical_2021_2025_import_report.json")
+        .read_text(encoding="utf-8")
+    )
+    assert report["summary"]["dataset_files"] == 24
+    assert report["summary"]["league_fixture_rows"] == 7156
+    assert report["summary"]["ucl_fixture_rows"] == 564
+    assert report["summary"]["fixture_rows"] == 7720
+    assert report["summary"]["league_full_time_results"] == 7146
+    assert report["summary"]["ucl_regular_time_results"] == 557
+    assert report["summary"]["ucl_extra_time_decisions"] == 2
+    assert report["summary"]["ucl_penalty_decisions"] == 5
+    for item in report["datasets"]:
+        assert item["source_blob_sha"]
+        assert (ROOT / item["staged_path"]).is_file()
