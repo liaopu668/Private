@@ -30,9 +30,22 @@ def load_training_eligible_paths(registry_path):
 
 
 def collect_matches(input_dir, eligible_paths=None, repository_root="."):
-    paths = sorted(Path(input_dir).glob("*.csv"))
+    all_paths = sorted(Path(input_dir).glob("*.csv"))
+    root = Path(repository_root).resolve()
+    excluded = []
+    paths = all_paths
     if eligible_paths is not None:
-        paths = [p for p in paths if p.resolve().relative_to(Path(repository_root).resolve()).as_posix() in eligible_paths]
+        paths = []
+        for candidate in all_paths:
+            try:
+                relative = candidate.resolve().relative_to(root).as_posix()
+            except ValueError:
+                excluded.append(str(candidate))
+                continue
+            if relative in eligible_paths:
+                paths.append(candidate)
+            else:
+                excluded.append(relative)
     if not paths:
         raise ValueError(f"no training-eligible staged CSV files found in {input_dir}")
     rows = []
@@ -47,12 +60,12 @@ def collect_matches(input_dir, eligible_paths=None, repository_root="."):
             row["competition_id"] = row.get("competition_id") or row.get("league_code")
             row["match_date"] = str(row.get("match_date", ""))[:10]
             rows.append(row)
-    return rows, inventory
+    return rows, inventory, excluded
 
 
-def build_dataset(input_dir, aliases_path, min_prior_matches=3, source_registry_path=None):
+def build_dataset(input_dir, aliases_path, min_prior_matches=3, source_registry_path=None, repository_root="."):
     eligible_paths = load_training_eligible_paths(source_registry_path) if source_registry_path else None
-    raw, inventory = collect_matches(input_dir, eligible_paths)
+    raw, inventory, excluded_files = collect_matches(input_dir, eligible_paths, repository_root)
     resolver = TeamNameResolver.from_json(aliases_path)
     unresolved_names = sorted({
         name for row in raw for name in (row.get("home_team", ""), row.get("away_team", ""))
@@ -95,6 +108,7 @@ def build_dataset(input_dir, aliases_path, min_prior_matches=3, source_registry_
         row["split"] = split_by_id[row["match_id"]]
     report = {
         "input_files": inventory,
+        "registry_excluded_files": excluded_files,
         "source_registry_enforced": source_registry_path is not None,
         "training_eligible_registry_path": str(source_registry_path) if source_registry_path else None,
         "raw_fixture_rows": len(raw),
