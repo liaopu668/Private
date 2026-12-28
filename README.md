@@ -326,3 +326,19 @@ PYTHONPATH=. python scripts/audit_dataset.py --matches data/staging/europe/eng1_
 ```
 
 A season being staged does not by itself prove model readiness. Inspect the historical staging CI checks and coverage report; team aliases, competition identity and time-ordered out-of-sample validation remain separate gates.
+
+## V56.0 audited unified training dataset
+
+V56 adds a reproducible dataset builder that scans staged European CSV files, applies only explicit team aliases, audits cross-file fixture identity, rejects duplicate fixtures, and constructs prior-match-only team-form features. It excludes extra-time and penalty-decision rows from regulation-time 1X2 targets. Same-calendar-day results are added to team history only after all features for that date are generated. Feature rows are then split chronologically into train, validation and test partitions.
+
+Run:
+
+```bash
+PYTHONPATH=. python scripts/build_training_dataset.py \
+  --input-dir data/staging/europe \
+  --aliases data/team_aliases.json \
+  --out data/processed/europe_1x2_features.csv \
+  --report data/processed/europe_1x2_build_report.json
+```
+
+The report lists source-file inventory, status counts, identity audit, unresolved team names, output counts and date boundaries. Unknown team names are preserved and reported; fuzzy matching is disabled. Extend `data/team_aliases.json` only with source-verified aliases. The builder fails closed on duplicate fixtures or invalid identity rows. This release creates the reproducible pipeline, not a claim that the model has been trained or validated; actual output generation and out-of-sample evaluation must be run and reviewed separately.
