@@ -434,3 +434,38 @@ The Odds API currently advertises a 500-credit/month free tier without historica
 Provider terms and intended-use rights remain pending review. The source registry deliberately sets `allowed_for_model_training=false`; collection does not grant training, redistribution or commercial rights. Football-Data.co.uk is separately marked restricted: its published policy says private individual/academic research only and excludes commercial or AI data-training projects. Do not scrape it or feed it into model training.
 
 The collector only saves a local snapshot when run by the repository operator with an API key. No API key, provider data or real odds have been added to the repository by this code change. The V60 comparison CLI accepts `--phase observed` for a collected live snapshot, but opening/live/closing should only be used when their classification is supported by the source or a documented longitudinal rule.
+
+
+## V62.0 provider discovery and event-link review
+
+V62 adds a current provider sport-key discovery command, a deterministic provider-event to internal-fixture candidate generator, and timestamp-aware observation deduplication.
+
+Discover current soccer sport keys (the endpoint is documented by The Odds API as returning in-season sports; `--all` also requests inactive/off-season entries):
+
+```bash
+export THE_ODDS_API_KEY="YOUR_KEY"
+PYTHONPATH=. python scripts/discover_the_odds_api_sports.py
+# Include off-season keys:
+PYTHONPATH=. python scripts/discover_the_odds_api_sports.py --all
+```
+
+The output is a time-stamped local catalogue. It is a live provider response, not a guarantee that every listed competition, bookmaker or market has odds coverage. The `/v4/sports` endpoint is documented as the discovery step and does not consume odds quota; verify current coverage directly with the provider. [Official v4 documentation](https://the-odds-api.com/liveapi/guides/v4/).
+
+Generate candidate links from a provider events JSON array and the internal normalized match CSV:
+
+```bash
+PYTHONPATH=. python scripts/build_event_map_candidates.py \\
+  --events data/provider_events.json \\
+  --matches data/matches_batch.csv \\
+  --aliases data/team_aliases.json \\
+  --tolerance-hours 6 \\
+  --out data/the_odds_api_event_map_candidates.json
+```
+
+Only exact resolved home/away team identity plus a timezone-aware kickoff within the configured tolerance can produce a candidate. A single candidate is still labelled `review_required`; multiple candidates are `ambiguous`; missing kickoff timestamps remain unresolved. Copy only manually verified provider event IDs into the production event map. No fuzzy matching or automatic fixture linking is performed.
+
+The collector now drops only repeated observations with the same match, source, bookmaker, market, phase, selection, normalized capture timestamp and identical price. Different capture timestamps are retained even if the price is unchanged. Conflicting prices for the same observation key are quarantined into the report instead of being silently overwritten. This is observation-level deduplication; it does not collapse a market's different selections.
+
+All snapshots remain `observed`. First observed is not official opening, and last observed before kickoff is not necessarily the provider's official close. A derived closing proxy must be named and documented separately.
+
+V62 does not fetch any provider data during CI and does not require an API key for tests. Provider terms remain pending review; `allowed_for_model_training=false` remains unchanged. No real odds were collected by this commit.
