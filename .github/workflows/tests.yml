@@ -18,4 +18,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=. python scripts/audit_source_registry.py --registry data/source_registry.json --root .
       - run: PYTHONPATH=. python scripts/build_training_dataset.py --input-dir data/staging/europe --source-registry data/source_registry.json --aliases data/team_aliases.json --out /tmp/football_features.csv --report /tmp/football_dataset_report.json
+      - run: PYTHONPATH=. python scripts/run_historical_league_evaluation.py --registry data/source_registry.json --aliases data/team_aliases.json --competitions ENG1 GER1 ESP1 ITA1 FRA1 UEFA_CL --minimum-successes 5 --allow-partial --out /tmp/football_historical_evaluation.json
       - run: PYTHONPATH=. pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: football-historical-evaluation
+          path: /tmp/football_historical_evaluation.json
+          if-no-files-found: ignore
