@@ -97,6 +97,9 @@ def test_match_coverage_reports_league_season_date_span():
     assert result[0]["coverage_ratio"] is None
     assert result[0]["matches_without_round_label"] == 2
     configured = summarize_match_coverage(rows, {"competitions": [
-        {"competition_id": "ENG1", "expected_matches_by_season": {"2025-26": 380}}
+        {"competition_id": "ENG1", "expected_matches_by_season": {"2025-26": 380},
+         "expected_teams_by_season": {"2025-26": 4}}
     ]})
     assert configured[0]["coverage_ratio"] == 1 / 380
+    assert configured[0]["expected_teams"] == 4
+    assert configured[0]["team_count_complete"]
