@@ -29,6 +29,15 @@ Sources:
 
 
 
+
+## V83.0 historical model evaluation
+
+V83 adds registry-gated historical evaluation for five European domestic leagues and the UEFA Champions League. Each competition is fitted independently with a time-decayed Dixon-Coles model. Temperature calibration is fitted on the validation period only; all reported test metrics use a later untouched chronological period. The report also compares against a smoothed outcome-frequency baseline estimated from training data only.
+
+The current CI run successfully evaluated all five domestic leagues and the Champions League. The Champions League fit uses stronger shrinkage and a larger optimizer evaluation budget because its team population is substantially more heterogeneous across seasons. A competition can still be reported as failed rather than silently omitted.
+
+This remains a result-only evaluation. Historical bookmaker odds, verified lineups, injuries, tactical event feeds and in-play state data are not included in this evaluation. The model-vs-baseline comparison does not establish an advantage over bookmaker markets or profitability. CI stores the JSON evaluation report as the `football-historical-evaluation` artifact.
+
 ## League-wise historical evaluation
 
 After the source-registry audit and eligible training-set build, run the chronological Dixon-Coles evaluation separately for each competition:
