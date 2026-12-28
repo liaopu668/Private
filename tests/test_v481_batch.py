@@ -77,3 +77,23 @@ def test_uefa_competition_url_and_batch_import():
     rows,report=import_competitions(catalog,["2025-26"],uefa_text_fetcher=lambda url:payload)
     assert len(rows)==1 and rows[0]["competition_id"]=="UEFA_CL"
     assert report["items"][0]["source_expected_matches"]==189
+
+def test_batch_import_skips_unverified_season_without_network_request():
+    catalog={"competitions":[{"competition_id":"UEFA_CL","format":"football_uefa_txt",
+        "source_id":"openfootball_champions_league","openfootball_file":"cl",
+        "verified_seasons":["2025-26"],
+        "base_url":"https://raw.githubusercontent.com/openfootball/champions-league/master",
+        "path_template":"{season}/cl.txt"}]}
+    calls=[]
+    def fake_fetch(url):
+        calls.append(url)
+        return """= UEFA Champions League 2025/26
+  Tue Sep 16 2025
+    18:45 Athletic Club (ESP) v Arsenal FC (ENG) 0-2 (0-0)
+"""
+    rows, report = import_competitions(catalog, ["2025-26", "2026-27"],
+        uefa_text_fetcher=fake_fetch)
+    assert len(rows) == 1
+    assert len(calls) == 1
+    assert report["items"][1]["status"] == "skipped_unverified_season"
+    assert report["files_failed"] == 0
