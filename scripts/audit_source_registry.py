@@ -47,6 +47,10 @@ def audit_source_registry(registry_path, root="."):
             source_training_allowed = False
         if not str(source.get("license", "")).strip():
             issues.append({"source": source_id, "issue": "missing licence description"})
+        if (registry.get("policy", {}).get("require_license_review") is True
+                and source_training_allowed
+                and not str(source.get("license_review_status", "")).strip()):
+            issues.append({"source": source_id, "issue": "training-eligible source missing licence review status"})
 
         for item in source.get("staged_files", []):
             summary["staged_file_count"] += 1
