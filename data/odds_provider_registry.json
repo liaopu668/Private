@@ -1,0 +1,48 @@
+{
+  "registry_version": "1.0",
+  "providers": [
+    {
+      "id": "the_odds_api_v4",
+      "provider": "The Odds API",
+      "documentation": "https://the-odds-api.com/liveapi/guides/v4/",
+      "data_mode": "live_and_upcoming_snapshots",
+      "markets_supported_by_adapter": ["h2h", "spreads", "totals"],
+      "provider_sport_keys_must_be_discovered": true,
+      "free_tier": {
+        "advertised_credits_per_month": 500,
+        "historical_odds": false
+      },
+      "historical_odds": {
+        "available": true,
+        "access": "paid_plan_only",
+        "snapshot_resolution": "10-minute intervals before 2022-09; 5-minute intervals from 2022-09 for featured markets"
+      },
+      "phase_policy": {
+        "live_endpoint": "observed",
+        "official_opening_or_closing": "never inferred from a single current snapshot",
+        "classification_requires": "longitudinal captures plus documented time-to-kickoff rules or provider labels"
+      },
+      "license_review_status": "pending_terms_review",
+      "allowed_for_model_training": false,
+      "notes": [
+        "Free tier is suitable for a limited live collection pilot, not a complete historical backfill.",
+        "Historical snapshots require a paid usage plan.",
+        "Review current terms for storage, derived data, model training and commercial use before enabling ingestion into training.",
+        "API keys must be supplied through THE_ODDS_API_KEY environment variable and never committed."
+      ]
+    },
+    {
+      "id": "football_data_co_uk",
+      "provider": "Football-Data.co.uk",
+      "data_mode": "manual_or_light_download",
+      "documentation": "https://football-data.co.uk/contact.php",
+      "license_review_status": "restricted_personal_noncommercial_research_only",
+      "allowed_for_model_training": false,
+      "notes": [
+        "Provider states intended use is private individual betting and/or academic research only, manual download or at most twice-weekly light automation.",
+        "Provider explicitly excludes commercial and AI data-training projects without permission; do not scrape or ingest for this model."
+      ]
+    }
+  ],
+  "policy": "No odds provider is training-eligible until its current terms and the user's intended use are explicitly reviewed and cleared."
+}
