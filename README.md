@@ -139,3 +139,27 @@ print(summarize_1x2(matrix))
 Important: the fitted model above is an independent-Poisson baseline, not yet the full Dixon-Coles likelihood. Use the validation period for model selection and calibration; keep the test period untouched until final evaluation. A date-only source cannot support intraday ordering or reliable odds-to-kickoff time gates. Do not merge date-only matches with timestamped odds as if exact kickoff times were known. SciPy's `minimize` interface is used for regularized maximum-likelihood fitting; optimizer success and sample size are returned with the fitted parameters. See the [SciPy optimization documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html).
 
 No real match data was imported and no out-of-sample performance or betting return is claimed by this release.
+
+
+## V49.1 Dixon-Coles fitting and validation-only tuning
+
+V49.1 adds a regularized maximum-likelihood Dixon-Coles estimator for team attack/defence, home advantage and low-score dependence parameter `rho`. It uses the four standard low-score correction cases (0-0, 0-1, 1-0, 1-1); invalid/non-positive correction factors are rejected by the objective. The estimator requires at least 20 completed matches and should be fitted within a compatible competition/scoring environment. It does not yet implement time-decay weighting or hierarchical cross-league priors.
+
+Validation-only utilities now fit:
+- Scalar probability temperature by minimizing validation multiclass Log Loss.
+- Model/market blend weight by minimizing validation Log Loss, including pure-market and pure-model endpoints.
+- Expected calibration error and scoreline Top-k accuracy.
+
+Example:
+
+```python
+from football_agi.poisson_fit import fit_dixon_coles_model, predict_goal_rates
+from football_agi.poisson_dc import score_matrix, summarize_1x2
+
+model = fit_dixon_coles_model(splits["train"])
+home_rate, away_rate = predict_goal_rates(model, "Home FC", "Away FC")
+matrix = score_matrix(home_rate, away_rate, rho=model["rho"])
+print(summarize_1x2(matrix), "rho=", model["rho"])
+```
+
+Fit temperature and blend weight using only `splits["validation"]` forecasts and labels. Do not use the final test period to choose either parameter. After tuning, evaluate once on the untouched test period and report sample count alongside Log Loss, Brier, accuracy, ECE and scoreline Top-1/Top-3. The synthetic tests validate software behavior only; they are not evidence of real-world predictive skill or profitability.
