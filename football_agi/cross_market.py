@@ -96,9 +96,12 @@ def build_cross_market_features(rows, kickoff_by_match, max_skew_seconds=300):
                            "captured_at_utc": key[3], "detail": str(exc)})
 
     features, exclusions = [], []
-    anchors = [(key, snap) for key, values in snapshots.items()
-               if key[2] == "1x2" for snap in values]
-    anchors.sort(key=lambda item: (item[0], item[1]["captured_at_utc"]))
+    anchors = []
+    for key, values in snapshots.items():
+        if key[2] == "1x2" and values:
+            latest = max(values, key=lambda snap: _utc(snap["captured_at_utc"], "anchor timestamp"))
+            anchors.append((key, latest))
+    anchors.sort(key=lambda item: item[0])
     for (match_id, bookmaker, _), anchor in anchors:
         anchor_time = _utc(anchor["captured_at_utc"], "anchor timestamp")
         selected = {"1x2": anchor}
