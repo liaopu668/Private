@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from football_agi.odds_provider_adapters import normalize_the_odds_api_payload
+from football_agi.odds_collection import deduplicate_observation_rows
 
 
 def fetch_snapshot(sport, regions, markets, api_key, timeout=30):
@@ -50,6 +51,8 @@ def main():
     events, usage = fetch_snapshot(args.sport, args.regions, args.markets, api_key)
     retrieved = usage["retrieved_at_utc"]
     normalized = normalize_the_odds_api_payload(events, mapping, retrieved)
+    deduped = deduplicate_observation_rows(normalized["rows"])
+    normalized["rows"] = deduped["rows"]
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     stamp = retrieved.replace(":", "").replace("-", "")
@@ -71,6 +74,8 @@ def main():
         "mapped_events": len(normalized["event_metadata"]),
         "unmapped_events": normalized["unmapped_events"],
         "normalized_selection_rows": len(normalized["rows"]),
+        "duplicate_observations_dropped": deduped["duplicates_dropped"],
+        "same_timestamp_conflicts": deduped["conflicts"],
         "issues": normalized["issues"],
         "raw_file": str(raw_path), "normalized_file": str(rows_path),
         "phase_policy": "observed only; no inferred official opening/live/closing labels",
