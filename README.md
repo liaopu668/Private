@@ -28,6 +28,22 @@ Sources:
 - https://football-data.co.uk/contact.php
 
 
+
+## League-wise historical evaluation
+
+After the source-registry audit and eligible training-set build, run the chronological Dixon-Coles evaluation separately for each competition:
+
+```bash
+PYTHONPATH=. python scripts/run_historical_league_evaluation.py \
+  --registry data/source_registry.json \
+  --aliases data/team_aliases.json \
+  --competitions ENG1 GER1 ESP1 ITA1 FRA1 UEFA_CL \
+  --minimum-successes 5 --allow-partial \
+  --out artifacts/football_historical_evaluation.json
+```
+
+Each competition is fitted independently. Training uses the oldest chronological block, temperature calibration is fitted on validation only, and metrics are reported on the untouched latest test block. The report includes optimizer diagnostics, split boundaries and sample sizes. The workflow does not evaluate bookmaker odds, betting edge or ROI. A failed competition is reported explicitly; the five domestic leagues are required to complete for the CI evaluation gate, while UEFA Champions League is reported separately because its participant count and competition format differ across seasons.
+
 ## Source registry audit
 
 Before building training datasets, run the repository source-registry audit. It checks source IDs, recorded training permissions, file-level eligibility, staged-file existence and CSV readability. It does not independently determine legal rights; the recorded licence review remains an operator responsibility.
