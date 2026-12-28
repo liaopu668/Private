@@ -1,3 +1,1 @@
-"""Football AGI forecasting research package."""
-
-__version__ = "56.0.0"
+"""Football AGI forecasting research package."""\n\n__version__ = "57.0.0"\n
