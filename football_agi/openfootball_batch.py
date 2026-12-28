@@ -1,4 +1,4 @@
-"""Batch-import OpenFootball JSON and World Football.TXT competition seasons."""
+"""Batch-import OpenFootball JSON, World Football.TXT and UEFA competition seasons."""
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from .openfootball_ingest import fetch_openfootball_season, parse_openfootball_payload
