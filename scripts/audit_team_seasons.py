@@ -10,7 +10,7 @@ from football_agi.team_names import TeamNameResolver, normalize_team_name
 
 
 def season_from_filename(filename):
-    match = re.search(r"(?<!\\d)((?:19|20)\\d{2}-(?:\\d{2}|\\d{4})|(?:19|20)\\d{2})(?!\\d)", filename)
+    match = re.search(r"(?<!\d)((?:19|20)\d{2}-(?:\d{2}|\d{4})|(?:19|20)\d{2})(?!\d)", filename)
     return match.group(1) if match else ""
 
 
