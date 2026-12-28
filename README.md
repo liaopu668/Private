@@ -251,3 +251,21 @@ The catalog records observed paths, not guaranteed completeness. Each file is fe
 The World repository README declares a public-domain dedication, but file-level source provenance may still need review. The source registry therefore marks `openfootball_world` as not cleared for production model training pending provenance review. Importing/staging data is not equivalent to permission to train. See https://github.com/openfootball/help/issues/80.
 
 The parser imports match dates, teams, local clock strings, full-time scores and postponed/scheduled status. It does not parse halftime scores, venues, referees or events.
+
+
+## V53.0 canonical fixture identity and season coverage
+
+V53 adds deterministic cross-source fixture keys based on competition, calendar date, home team and away team. Keys are independent of provider match IDs and source row order. Only exact normalized names and explicitly configured aliases are resolved; fuzzy club merging and automatic postponed/rescheduled matching are disabled. Original source match IDs remain intact, and duplicate canonical fixtures are reported rather than silently deleted.
+
+The team-name normalizer preserves Unicode letters and digits, including Chinese and Japanese club names. The audit report adds canonical fixture collision checks, observed round labels/counts and missing-round-label counts. Expected match totals and coverage ratios remain null unless an operator explicitly configures `expected_matches_by_season` in the competition catalog; no generic league format is assumed.
+
+Run:
+
+```bash
+PYTHONPATH=. python scripts/audit_dataset.py \
+  --matches data/matches_batch.csv \
+  --aliases data/team_aliases.json \
+  --catalog data/competition_catalog.json
+```
+
+The identity key does not infer that a postponed fixture and its later rescheduled date are the same event. Review source IDs and rescheduling evidence manually before consolidating those records. A duplicate identity is an audit finding, not an instruction to discard a row.
