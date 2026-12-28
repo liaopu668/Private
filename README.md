@@ -408,3 +408,29 @@ PYTHONPATH=. python scripts/compare_model_market.py \\
 ```
 
 The report includes train/validation/test boundaries, market coverage, validation-only tuning parameters, and test Log Loss, Brier, accuracy and ECE for all three forecasts on the common cohort. It does not calculate ROI or claim betting profitability. No market comparison can be run until a licence-cleared, timestamped odds file is supplied.
+
+
+## V61.0 multi-bookmaker odds collection adapter
+
+V61 adds a source-neutral normalized odds adapter and an optional The Odds API v4 collection pilot. The live collector reads `THE_ODDS_API_KEY` from the environment, requests decimal prices, preserves raw JSON, exports normalized selection rows, records provider quota headers and emits a report of unmapped events. Event-to-match linking is explicit through a JSON map; no fuzzy team matching is performed.
+
+Example:
+
+```bash
+export THE_ODDS_API_KEY="YOUR_KEY"
+PYTHONPATH=. python scripts/collect_the_odds_api.py \\
+  --sport soccer_epl \\
+  --regions uk,eu \\
+  --markets h2h,spreads,totals \\
+  --event-map data/the_odds_api_event_map.json
+```
+
+Create the event map by copying `data/the_odds_api_event_map_template.json` and adding exact provider event IDs mapped to existing internal match IDs. The API's available sport keys should be discovered from its sports endpoint/account before collection; do not assume every requested league is available in every region.
+
+The adapter maps h2h to 1X2 H/D/A, spreads to team/line selections and totals to OVER/UNDER line selections. It uses each market's `last_update` (falling back to bookmaker update only when absent) as the observed quote timestamp and separately records retrieval time in the report. Live endpoint observations are labelled `observed`; the system does not falsely call the first collected price an official opening line or the last observed price an official closing line. Repeated scheduled polling is required to build a movement series.
+
+The Odds API currently advertises a 500-credit/month free tier without historical odds; historical snapshots are paid-plan-only. Historical featured-market snapshots are 10-minute intervals before September 2022 and 5-minute intervals thereafter. See [official plans](https://the-odds-api.com/) and [historical odds documentation](https://the-odds-api.com/historical-odds-data/). A free live pilot is therefore not a free multi-year historical archive.
+
+Provider terms and intended-use rights remain pending review. The source registry deliberately sets `allowed_for_model_training=false`; collection does not grant training, redistribution or commercial rights. Football-Data.co.uk is separately marked restricted: its published policy says private individual/academic research only and excludes commercial or AI data-training projects. Do not scrape it or feed it into model training.
+
+The collector only saves a local snapshot when run by the repository operator with an API key. No API key, provider data or real odds have been added to the repository by this code change. The V60 comparison CLI accepts `--phase observed` for a collected live snapshot, but opening/live/closing should only be used when their classification is supported by the source or a documented longitudinal rule.
