@@ -65,7 +65,11 @@
         "six_competitions_two_regions_h2h": 12,
         "six_competitions_one_region_three_markets": 18,
         "free_tier_monthly_credits": 500
-      }
+      },
+      "api_key_status": "not_configured",
+      "event_map_status": "pending_manual_provider_event_review",
+      "discovery_workflow": ".github/workflows/discover_odds.yml",
+      "next_action": "Add THE_ODDS_API_KEY as a GitHub Actions repository secret, then manually run Discover The Odds API soccer coverage; review active sport keys and bookmaker coverage before any odds collection."
     },
     {
       "id": "football_data_co_uk",
