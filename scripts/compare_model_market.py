@@ -168,7 +168,7 @@ def main():
     parser.add_argument("--odds", required=True)
     parser.add_argument("--league", required=True)
     parser.add_argument("--bookmaker", required=True)
-    parser.add_argument("--phase", choices=("opening", "live", "closing"), default="closing")
+    parser.add_argument("--phase", choices=("observed", "opening", "live", "closing"), default="closing")
     parser.add_argument("--decay-rate-per-day", type=float, default=0.003)
     parser.add_argument("--out", default="artifacts/model_market_comparison.json")
     args = parser.parse_args()
