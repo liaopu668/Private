@@ -269,3 +269,8 @@ PYTHONPATH=. python scripts/audit_dataset.py \
 ```
 
 The identity key does not infer that a postponed fixture and its later rescheduled date are the same event. Review source IDs and rescheduling evidence manually before consolidating those records. A duplicate identity is an audit finding, not an instruction to discard a row.
+
+
+### V53 source completeness warning for 2025 Asian seasons
+
+A direct scan of the upstream 2025 Football.TXT files found all declared fixture rows (CSL 240; J1 380), but only 79 CSL fixtures and 136 J1 fixtures currently contain full-time scores in those files; the remaining entries are largely schedule-only. These files therefore must not be treated as complete historical result seasons or used as a full-season training set. The catalog records the declared season totals so the audit can expose result coverage ratios after import. This is a source snapshot observation, not a claim that these records have been imported into this repository.
