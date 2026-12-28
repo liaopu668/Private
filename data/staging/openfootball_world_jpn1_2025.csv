@@ -1,0 +1,381 @@
+match_id,source_match_id,source_id,competition_id,league_code,season,match_date,home_team,away_team,home_goals,away_goals,status,round,local_time,kickoff_utc,kickoff_time_known,source_line
+openfootball_world:jp1:2025:0:2025-02-14,openfootball_world:jp1:2025:0:2025-02-14,openfootball_world,JPN1,jp1,2025,2025-02-14,Gamba Osaka,Cerezo Osaka,2,5,finished,Matchday 1,19:00,,false,11
+openfootball_world:jp1:2025:1:2025-02-15,openfootball_world:jp1:2025:1:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Yokohama F. Marinos,Albirex Niigata,1,1,finished,Matchday 1,14:00,,false,13
+openfootball_world:jp1:2025:2:2025-02-15,openfootball_world:jp1:2025:2:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Yokohama FC,FC Tokyo,0,1,finished,Matchday 1,,,false,14
+openfootball_world:jp1:2025:3:2025-02-15,openfootball_world:jp1:2025:3:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Vissel Kobe,Urawa Red Diamonds,0,0,finished,Matchday 1,,,false,15
+openfootball_world:jp1:2025:4:2025-02-15,openfootball_world:jp1:2025:4:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Fagiano Okayama,Kyoto Sanga FC,2,0,finished,Matchday 1,,,false,16
+openfootball_world:jp1:2025:5:2025-02-15,openfootball_world:jp1:2025:5:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Avispa Fukuoka,Kashiwa Reysol,0,1,finished,Matchday 1,,,false,17
+openfootball_world:jp1:2025:6:2025-02-15,openfootball_world:jp1:2025:6:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Kawasaki Frontale,Nagoya Grampus,4,0,finished,Matchday 1,15:00,,false,18
+openfootball_world:jp1:2025:7:2025-02-15,openfootball_world:jp1:2025:7:2025-02-15,openfootball_world,JPN1,jp1,2025,2025-02-15,Shonan Bellmare,Kashima Antlers,1,0,finished,Matchday 1,,,false,19
+openfootball_world:jp1:2025:8:2025-02-16,openfootball_world:jp1:2025:8:2025-02-16,openfootball_world,JPN1,jp1,2025,2025-02-16,Tokyo Verdy,Shimizu S-Pulse,0,1,finished,Matchday 1,14:00,,false,21
+openfootball_world:jp1:2025:9:2025-02-16,openfootball_world:jp1:2025:9:2025-02-16,openfootball_world,JPN1,jp1,2025,2025-02-16,FC Machida Zelvia,Sanfrecce Hiroshima,1,2,finished,Matchday 1,,,false,22
+openfootball_world:jp1:2025:10:2025-02-22,openfootball_world:jp1:2025:10:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Kashiwa Reysol,Kawasaki Frontale,1,1,finished,Matchday 2,14:00,,false,27
+openfootball_world:jp1:2025:11:2025-02-22,openfootball_world:jp1:2025:11:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Yokohama FC,Fagiano Okayama,1,0,finished,Matchday 2,,,false,28
+openfootball_world:jp1:2025:12:2025-02-22,openfootball_world:jp1:2025:12:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Shimizu S-Pulse,Albirex Niigata,2,0,finished,Matchday 2,,,false,29
+openfootball_world:jp1:2025:13:2025-02-22,openfootball_world:jp1:2025:13:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Nagoya Grampus,Vissel Kobe,2,2,finished,Matchday 2,,,false,30
+openfootball_world:jp1:2025:14:2025-02-22,openfootball_world:jp1:2025:14:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Kyoto Sanga FC,Urawa Red Diamonds,1,1,finished,Matchday 2,,,false,31
+openfootball_world:jp1:2025:15:2025-02-22,openfootball_world:jp1:2025:15:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Kashima Antlers,Tokyo Verdy,4,0,finished,Matchday 2,15:00,,false,32
+openfootball_world:jp1:2025:16:2025-02-22,openfootball_world:jp1:2025:16:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,FC Tokyo,FC Machida Zelvia,0,1,finished,Matchday 2,,,false,33
+openfootball_world:jp1:2025:17:2025-02-22,openfootball_world:jp1:2025:17:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Gamba Osaka,Avispa Fukuoka,2,1,finished,Matchday 2,,,false,34
+openfootball_world:jp1:2025:18:2025-02-22,openfootball_world:jp1:2025:18:2025-02-22,openfootball_world,JPN1,jp1,2025,2025-02-22,Cerezo Osaka,Shonan Bellmare,1,2,finished,Matchday 2,,,false,35
+openfootball_world:jp1:2025:19:2025-02-23,openfootball_world:jp1:2025:19:2025-02-23,openfootball_world,JPN1,jp1,2025,2025-02-23,Sanfrecce Hiroshima,Yokohama F. Marinos,1,0,finished,Matchday 2,14:00,,false,37
+openfootball_world:jp1:2025:20:2025-02-26,openfootball_world:jp1:2025:20:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Kashima Antlers,Albirex Niigata,2,1,finished,Matchday 3,19:00,,false,42
+openfootball_world:jp1:2025:21:2025-02-26,openfootball_world:jp1:2025:21:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Kashiwa Reysol,Cerezo Osaka,2,1,finished,Matchday 3,,,false,43
+openfootball_world:jp1:2025:22:2025-02-26,openfootball_world:jp1:2025:22:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,FC Tokyo,Nagoya Grampus,3,1,finished,Matchday 3,,,false,44
+openfootball_world:jp1:2025:23:2025-02-26,openfootball_world:jp1:2025:23:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,FC Machida Zelvia,Tokyo Verdy,0,1,finished,Matchday 3,,,false,45
+openfootball_world:jp1:2025:24:2025-02-26,openfootball_world:jp1:2025:24:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Yokohama F. Marinos,Yokohama FC,0,0,finished,Matchday 3,,,false,46
+openfootball_world:jp1:2025:25:2025-02-26,openfootball_world:jp1:2025:25:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Shonan Bellmare,Urawa Red Diamonds,2,1,finished,Matchday 3,,,false,47
+openfootball_world:jp1:2025:26:2025-02-26,openfootball_world:jp1:2025:26:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Shimizu S-Pulse,Sanfrecce Hiroshima,1,1,finished,Matchday 3,,,false,48
+openfootball_world:jp1:2025:27:2025-02-26,openfootball_world:jp1:2025:27:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Vissel Kobe,Kyoto Sanga FC,1,1,finished,Matchday 3,,,false,49
+openfootball_world:jp1:2025:28:2025-02-26,openfootball_world:jp1:2025:28:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Fagiano Okayama,Gamba Osaka,2,0,finished,Matchday 3,,,false,50
+openfootball_world:jp1:2025:29:2025-02-26,openfootball_world:jp1:2025:29:2025-02-26,openfootball_world,JPN1,jp1,2025,2025-02-26,Avispa Fukuoka,Kawasaki Frontale,1,2,finished,Matchday 3,,,false,51
+openfootball_world:jp1:2025:30:2025-03-01,openfootball_world:jp1:2025:30:2025-03-01,openfootball_world,JPN1,jp1,2025,2025-03-01,Yokohama F. Marinos,Shonan Bellmare,1,1,finished,Matchday 4,13:00,,false,56
+openfootball_world:jp1:2025:31:2025-03-01,openfootball_world:jp1:2025:31:2025-03-01,openfootball_world,JPN1,jp1,2025,2025-03-01,Kashima Antlers,FC Tokyo,2,0,finished,Matchday 4,14:00,,false,57
+openfootball_world:jp1:2025:32:2025-03-01,openfootball_world:jp1:2025:32:2025-03-01,openfootball_world,JPN1,jp1,2025,2025-03-01,Kawasaki Frontale,Kyoto Sanga FC,0,1,finished,Matchday 4,15:00,,false,58
+openfootball_world:jp1:2025:33:2025-03-01,openfootball_world:jp1:2025:33:2025-03-01,openfootball_world,JPN1,jp1,2025,2025-03-01,Vissel Kobe,Avispa Fukuoka,0,1,finished,Matchday 4,,,false,59
+openfootball_world:jp1:2025:34:2025-03-02,openfootball_world:jp1:2025:34:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Tokyo Verdy,Gamba Osaka,0,1,finished,Matchday 4,14:00,,false,61
+openfootball_world:jp1:2025:35:2025-03-02,openfootball_world:jp1:2025:35:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Albirex Niigata,Cerezo Osaka,2,2,finished,Matchday 4,,,false,62
+openfootball_world:jp1:2025:36:2025-03-02,openfootball_world:jp1:2025:36:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Nagoya Grampus,FC Machida Zelvia,1,2,finished,Matchday 4,,,false,63
+openfootball_world:jp1:2025:37:2025-03-02,openfootball_world:jp1:2025:37:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Fagiano Okayama,Shimizu S-Pulse,1,1,finished,Matchday 4,,,false,64
+openfootball_world:jp1:2025:38:2025-03-02,openfootball_world:jp1:2025:38:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Sanfrecce Hiroshima,Yokohama FC,1,0,finished,Matchday 4,14:30,,false,65
+openfootball_world:jp1:2025:39:2025-03-02,openfootball_world:jp1:2025:39:2025-03-02,openfootball_world,JPN1,jp1,2025,2025-03-02,Urawa Red Diamonds,Kashiwa Reysol,0,2,finished,Matchday 4,15:00,,false,66
+openfootball_world:jp1:2025:40:2025-03-08,openfootball_world:jp1:2025:40:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Urawa Red Diamonds,Fagiano Okayama,1,0,finished,Matchday 5,14:00,,false,71
+openfootball_world:jp1:2025:41:2025-03-08,openfootball_world:jp1:2025:41:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Albirex Niigata,Tokyo Verdy,2,2,finished,Matchday 5,14:05,,false,72
+openfootball_world:jp1:2025:42:2025-03-08,openfootball_world:jp1:2025:42:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Gamba Osaka,Shimizu S-Pulse,1,0,finished,Matchday 5,15:00,,false,73
+openfootball_world:jp1:2025:43:2025-03-08,openfootball_world:jp1:2025:43:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Kashiwa Reysol,Kashima Antlers,1,3,finished,Matchday 5,16:00,,false,74
+openfootball_world:jp1:2025:44:2025-03-08,openfootball_world:jp1:2025:44:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,FC Tokyo,Shonan Bellmare,0,0,finished,Matchday 5,,,false,75
+openfootball_world:jp1:2025:45:2025-03-08,openfootball_world:jp1:2025:45:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Yokohama FC,FC Machida Zelvia,0,2,finished,Matchday 5,,,false,76
+openfootball_world:jp1:2025:46:2025-03-08,openfootball_world:jp1:2025:46:2025-03-08,openfootball_world,JPN1,jp1,2025,2025-03-08,Cerezo Osaka,Nagoya Grampus,1,1,finished,Matchday 5,,,false,77
+openfootball_world:jp1:2025:47:2025-03-09,openfootball_world:jp1:2025:47:2025-03-09,openfootball_world,JPN1,jp1,2025,2025-03-09,Kyoto Sanga FC,Avispa Fukuoka,0,1,finished,Matchday 5,14:00,,false,79
+openfootball_world:jp1:2025:48:2025-04-09,openfootball_world:jp1:2025:48:2025-04-09,openfootball_world,JPN1,jp1,2025,2025-04-09,Kawasaki Frontale,Yokohama F. Marinos,3,3,finished,Matchday 5,19:00,,false,81
+openfootball_world:jp1:2025:49:2025-07-02,openfootball_world:jp1:2025:49:2025-07-02,openfootball_world,JPN1,jp1,2025,2025-07-02,Vissel Kobe,Sanfrecce Hiroshima,,,scheduled,Matchday 5,19:00,,false,83
+openfootball_world:jp1:2025:50:2025-03-15,openfootball_world:jp1:2025:50:2025-03-15,openfootball_world,JPN1,jp1,2025,2025-03-15,Tokyo Verdy,Nagoya Grampus,2,1,finished,Matchday 6,14:00,,false,88
+openfootball_world:jp1:2025:51:2025-03-15,openfootball_world:jp1:2025:51:2025-03-15,openfootball_world,JPN1,jp1,2025,2025-03-15,FC Machida Zelvia,Albirex Niigata,1,0,finished,Matchday 6,,,false,89
+openfootball_world:jp1:2025:52:2025-03-15,openfootball_world:jp1:2025:52:2025-03-15,openfootball_world,JPN1,jp1,2025,2025-03-15,Yokohama FC,Cerezo Osaka,2,0,finished,Matchday 6,,,false,90
+openfootball_world:jp1:2025:53:2025-03-15,openfootball_world:jp1:2025:53:2025-03-15,openfootball_world,JPN1,jp1,2025,2025-03-15,Avispa Fukuoka,FC Tokyo,1,0,finished,Matchday 6,,,false,91
+openfootball_world:jp1:2025:54:2025-03-16,openfootball_world:jp1:2025:54:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Shimizu S-Pulse,Kyoto Sanga FC,1,2,finished,Matchday 6,13:00,,false,93
+openfootball_world:jp1:2025:55:2025-03-16,openfootball_world:jp1:2025:55:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Kashima Antlers,Urawa Red Diamonds,1,1,finished,Matchday 6,14:00,,false,94
+openfootball_world:jp1:2025:56:2025-03-16,openfootball_world:jp1:2025:56:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Yokohama F. Marinos,Gamba Osaka,2,0,finished,Matchday 6,,,false,95
+openfootball_world:jp1:2025:57:2025-03-16,openfootball_world:jp1:2025:57:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Fagiano Okayama,Kawasaki Frontale,0,0,finished,Matchday 6,,,false,96
+openfootball_world:jp1:2025:58:2025-03-16,openfootball_world:jp1:2025:58:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Sanfrecce Hiroshima,Kashiwa Reysol,1,1,finished,Matchday 6,,,false,97
+openfootball_world:jp1:2025:59:2025-03-16,openfootball_world:jp1:2025:59:2025-03-16,openfootball_world,JPN1,jp1,2025,2025-03-16,Shonan Bellmare,Vissel Kobe,1,2,finished,Matchday 6,15:00,,false,98
+openfootball_world:jp1:2025:60:2025-03-28,openfootball_world:jp1:2025:60:2025-03-28,openfootball_world,JPN1,jp1,2025,2025-03-28,Cerezo Osaka,Urawa Red Diamonds,1,1,finished,Matchday 7,19:00,,false,103
+openfootball_world:jp1:2025:61:2025-03-29,openfootball_world:jp1:2025:61:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Fagiano Okayama,Yokohama F. Marinos,1,0,finished,Matchday 7,12:55,,false,105
+openfootball_world:jp1:2025:62:2025-03-29,openfootball_world:jp1:2025:62:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Shimizu S-Pulse,Shonan Bellmare,3,0,finished,Matchday 7,13:00,,false,106
+openfootball_world:jp1:2025:63:2025-03-29,openfootball_world:jp1:2025:63:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Kashiwa Reysol,Tokyo Verdy,0,0,finished,Matchday 7,14:00,,false,107
+openfootball_world:jp1:2025:64:2025-03-29,openfootball_world:jp1:2025:64:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Albirex Niigata,Gamba Osaka,3,3,finished,Matchday 7,,,false,108
+openfootball_world:jp1:2025:65:2025-03-29,openfootball_world:jp1:2025:65:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Nagoya Grampus,Yokohama FC,2,1,finished,Matchday 7,,,false,109
+openfootball_world:jp1:2025:66:2025-03-29,openfootball_world:jp1:2025:66:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Kyoto Sanga FC,Sanfrecce Hiroshima,1,0,finished,Matchday 7,,,false,110
+openfootball_world:jp1:2025:67:2025-03-29,openfootball_world:jp1:2025:67:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Kashima Antlers,Vissel Kobe,1,0,finished,Matchday 7,15:00,,false,111
+openfootball_world:jp1:2025:68:2025-03-29,openfootball_world:jp1:2025:68:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,Avispa Fukuoka,FC Machida Zelvia,2,2,finished,Matchday 7,,,false,112
+openfootball_world:jp1:2025:69:2025-03-29,openfootball_world:jp1:2025:69:2025-03-29,openfootball_world,JPN1,jp1,2025,2025-03-29,FC Tokyo,Kawasaki Frontale,0,3,finished,Matchday 7,17:00,,false,113
+openfootball_world:jp1:2025:70:2025-04-02,openfootball_world:jp1:2025:70:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Tokyo Verdy,FC Tokyo,2,2,finished,Matchday 8,19:00,,false,118
+openfootball_world:jp1:2025:71:2025-04-02,openfootball_world:jp1:2025:71:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Kawasaki Frontale,Shonan Bellmare,2,0,finished,Matchday 8,,,false,119
+openfootball_world:jp1:2025:72:2025-04-02,openfootball_world:jp1:2025:72:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Yokohama FC,Vissel Kobe,0,1,finished,Matchday 8,,,false,120
+openfootball_world:jp1:2025:73:2025-04-02,openfootball_world:jp1:2025:73:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Albirex Niigata,Avispa Fukuoka,0,1,finished,Matchday 8,,,false,121
+openfootball_world:jp1:2025:74:2025-04-02,openfootball_world:jp1:2025:74:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Nagoya Grampus,Yokohama F. Marinos,2,0,finished,Matchday 8,,,false,122
+openfootball_world:jp1:2025:75:2025-04-02,openfootball_world:jp1:2025:75:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Kyoto Sanga FC,Kashiwa Reysol,1,1,finished,Matchday 8,,,false,123
+openfootball_world:jp1:2025:76:2025-04-02,openfootball_world:jp1:2025:76:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Gamba Osaka,FC Machida Zelvia,0,1,finished,Matchday 8,,,false,124
+openfootball_world:jp1:2025:77:2025-04-02,openfootball_world:jp1:2025:77:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Cerezo Osaka,Fagiano Okayama,2,1,finished,Matchday 8,,,false,125
+openfootball_world:jp1:2025:78:2025-04-02,openfootball_world:jp1:2025:78:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Sanfrecce Hiroshima,Kashima Antlers,1,0,finished,Matchday 8,,,false,126
+openfootball_world:jp1:2025:79:2025-04-02,openfootball_world:jp1:2025:79:2025-04-02,openfootball_world,JPN1,jp1,2025,2025-04-02,Urawa Red Diamonds,Shimizu S-Pulse,2,1,finished,Matchday 8,19:30,,false,127
+openfootball_world:jp1:2025:80:2025-04-05,openfootball_world:jp1:2025:80:2025-04-05,openfootball_world,JPN1,jp1,2025,2025-04-05,Yokohama F. Marinos,Tokyo Verdy,0,0,finished,Matchday 9,14:00,,false,132
+openfootball_world:jp1:2025:81:2025-04-06,openfootball_world:jp1:2025:81:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Fagiano Okayama,FC Tokyo,1,0,finished,Matchday 9,13:00,,false,134
+openfootball_world:jp1:2025:82:2025-04-06,openfootball_world:jp1:2025:82:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,FC Machida Zelvia,Kawasaki Frontale,2,2,finished,Matchday 9,14:00,,false,135
+openfootball_world:jp1:2025:83:2025-04-06,openfootball_world:jp1:2025:83:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Yokohama FC,Shimizu S-Pulse,2,0,finished,Matchday 9,,,false,136
+openfootball_world:jp1:2025:84:2025-04-06,openfootball_world:jp1:2025:84:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Vissel Kobe,Albirex Niigata,0,1,finished,Matchday 9,,,false,137
+openfootball_world:jp1:2025:85:2025-04-06,openfootball_world:jp1:2025:85:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Avispa Fukuoka,Urawa Red Diamonds,1,0,finished,Matchday 9,,,false,138
+openfootball_world:jp1:2025:86:2025-04-06,openfootball_world:jp1:2025:86:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Kashima Antlers,Kyoto Sanga FC,3,4,finished,Matchday 9,15:00,,false,139
+openfootball_world:jp1:2025:87:2025-04-06,openfootball_world:jp1:2025:87:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Kashiwa Reysol,Gamba Osaka,1,0,finished,Matchday 9,,,false,140
+openfootball_world:jp1:2025:88:2025-04-06,openfootball_world:jp1:2025:88:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Shonan Bellmare,Nagoya Grampus,2,1,finished,Matchday 9,,,false,141
+openfootball_world:jp1:2025:89:2025-04-06,openfootball_world:jp1:2025:89:2025-04-06,openfootball_world,JPN1,jp1,2025,2025-04-06,Sanfrecce Hiroshima,Cerezo Osaka,2,1,finished,Matchday 9,,,false,142
+openfootball_world:jp1:2025:90:2025-04-11,openfootball_world:jp1:2025:90:2025-04-11,openfootball_world,JPN1,jp1,2025,2025-04-11,FC Tokyo,Kashiwa Reysol,1,1,finished,Matchday 10,19:00,,false,147
+openfootball_world:jp1:2025:91:2025-04-12,openfootball_world:jp1:2025:91:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Shimizu S-Pulse,Kawasaki Frontale,1,1,finished,Matchday 10,14:00,,false,149
+openfootball_world:jp1:2025:92:2025-04-12,openfootball_world:jp1:2025:92:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Gamba Osaka,Nagoya Grampus,2,0,finished,Matchday 10,,,false,150
+openfootball_world:jp1:2025:93:2025-04-12,openfootball_world:jp1:2025:93:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Sanfrecce Hiroshima,Fagiano Okayama,0,1,finished,Matchday 10,,,false,151
+openfootball_world:jp1:2025:94:2025-04-12,openfootball_world:jp1:2025:94:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Avispa Fukuoka,Yokohama F. Marinos,2,1,finished,Matchday 10,,,false,152
+openfootball_world:jp1:2025:95:2025-04-12,openfootball_world:jp1:2025:95:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Tokyo Verdy,Vissel Kobe,0,1,finished,Matchday 10,15:00,,false,153
+openfootball_world:jp1:2025:96:2025-04-12,openfootball_world:jp1:2025:96:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Cerezo Osaka,Kashima Antlers,1,0,finished,Matchday 10,,,false,154
+openfootball_world:jp1:2025:97:2025-04-12,openfootball_world:jp1:2025:97:2025-04-12,openfootball_world,JPN1,jp1,2025,2025-04-12,Kyoto Sanga FC,Shonan Bellmare,2,0,finished,Matchday 10,16:00,,false,155
+openfootball_world:jp1:2025:98:2025-04-13,openfootball_world:jp1:2025:98:2025-04-13,openfootball_world,JPN1,jp1,2025,2025-04-13,FC Machida Zelvia,Urawa Red Diamonds,0,2,finished,Matchday 10,14:00,,false,157
+openfootball_world:jp1:2025:99:2025-04-13,openfootball_world:jp1:2025:99:2025-04-13,openfootball_world,JPN1,jp1,2025,2025-04-13,Albirex Niigata,Yokohama FC,0,0,finished,Matchday 10,,,false,158
+openfootball_world:jp1:2025:100:2025-04-19,openfootball_world:jp1:2025:100:2025-04-19,openfootball_world,JPN1,jp1,2025,2025-04-19,Albirex Niigata,Kyoto Sanga FC,1,2,finished,Matchday 11,14:00,,false,163
+openfootball_world:jp1:2025:101:2025-04-20,openfootball_world:jp1:2025:101:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Yokohama FC,Gamba Osaka,1,1,finished,Matchday 11,14:00,,false,165
+openfootball_world:jp1:2025:102:2025-04-20,openfootball_world:jp1:2025:102:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Shimizu S-Pulse,Avispa Fukuoka,3,1,finished,Matchday 11,,,false,166
+openfootball_world:jp1:2025:103:2025-04-20,openfootball_world:jp1:2025:103:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Nagoya Grampus,Sanfrecce Hiroshima,2,1,finished,Matchday 11,,,false,167
+openfootball_world:jp1:2025:104:2025-04-20,openfootball_world:jp1:2025:104:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Vissel Kobe,FC Machida Zelvia,1,0,finished,Matchday 11,,,false,168
+openfootball_world:jp1:2025:105:2025-04-20,openfootball_world:jp1:2025:105:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Fagiano Okayama,Kashima Antlers,1,2,finished,Matchday 11,,,false,169
+openfootball_world:jp1:2025:106:2025-04-20,openfootball_world:jp1:2025:106:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Kawasaki Frontale,Tokyo Verdy,0,0,finished,Matchday 11,15:00,,false,170
+openfootball_world:jp1:2025:107:2025-04-20,openfootball_world:jp1:2025:107:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Shonan Bellmare,Kashiwa Reysol,0,1,finished,Matchday 11,,,false,171
+openfootball_world:jp1:2025:108:2025-04-20,openfootball_world:jp1:2025:108:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Cerezo Osaka,FC Tokyo,1,1,finished,Matchday 11,,,false,172
+openfootball_world:jp1:2025:109:2025-04-20,openfootball_world:jp1:2025:109:2025-04-20,openfootball_world,JPN1,jp1,2025,2025-04-20,Urawa Red Diamonds,Yokohama F. Marinos,3,1,finished,Matchday 11,16:00,,false,173
+openfootball_world:jp1:2025:110:2025-04-16,openfootball_world:jp1:2025:110:2025-04-16,openfootball_world,JPN1,jp1,2025,2025-04-16,Yokohama F. Marinos,Shimizu S-Pulse,2,3,finished,Matchday 12,19:00,,false,178
+openfootball_world:jp1:2025:111:2025-04-16,openfootball_world:jp1:2025:111:2025-04-16,openfootball_world,JPN1,jp1,2025,2025-04-16,Vissel Kobe,Kawasaki Frontale,2,1,finished,Matchday 12,,,false,179
+openfootball_world:jp1:2025:112:2025-04-25,openfootball_world:jp1:2025:112:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,Kashima Antlers,Nagoya Grampus,1,0,finished,Matchday 12,19:00,,false,181
+openfootball_world:jp1:2025:113:2025-04-25,openfootball_world:jp1:2025:113:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,Tokyo Verdy,Cerezo Osaka,1,0,finished,Matchday 12,,,false,182
+openfootball_world:jp1:2025:114:2025-04-25,openfootball_world:jp1:2025:114:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,FC Machida Zelvia,Shonan Bellmare,0,1,finished,Matchday 12,,,false,183
+openfootball_world:jp1:2025:115:2025-04-25,openfootball_world:jp1:2025:115:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,Kyoto Sanga FC,Yokohama FC,2,1,finished,Matchday 12,,,false,184
+openfootball_world:jp1:2025:116:2025-04-25,openfootball_world:jp1:2025:116:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,Avispa Fukuoka,Fagiano Okayama,1,1,finished,Matchday 12,,,false,185
+openfootball_world:jp1:2025:117:2025-04-25,openfootball_world:jp1:2025:117:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,Urawa Red Diamonds,Sanfrecce Hiroshima,1,0,finished,Matchday 12,19:30,,false,186
+openfootball_world:jp1:2025:118:2025-04-25,openfootball_world:jp1:2025:118:2025-04-25,openfootball_world,JPN1,jp1,2025,2025-04-25,FC Tokyo,Gamba Osaka,3,0,finished,Matchday 12,,,false,187
+openfootball_world:jp1:2025:119:2025-04-26,openfootball_world:jp1:2025:119:2025-04-26,openfootball_world,JPN1,jp1,2025,2025-04-26,Kashiwa Reysol,Albirex Niigata,1,1,finished,Matchday 12,14:00,,false,189
+openfootball_world:jp1:2025:120:2025-04-29,openfootball_world:jp1:2025:120:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,FC Tokyo,Shimizu S-Pulse,0,2,finished,Matchday 13,13:05,,false,194
+openfootball_world:jp1:2025:121:2025-04-29,openfootball_world:jp1:2025:121:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Yokohama FC,Kashima Antlers,0,3,finished,Matchday 13,14:00,,false,195
+openfootball_world:jp1:2025:122:2025-04-29,openfootball_world:jp1:2025:122:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Nagoya Grampus,Kashiwa Reysol,1,2,finished,Matchday 13,,,false,196
+openfootball_world:jp1:2025:123:2025-04-29,openfootball_world:jp1:2025:123:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Fagiano Okayama,Tokyo Verdy,0,1,finished,Matchday 13,,,false,197
+openfootball_world:jp1:2025:124:2025-04-29,openfootball_world:jp1:2025:124:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Sanfrecce Hiroshima,Albirex Niigata,0,1,finished,Matchday 13,,,false,198
+openfootball_world:jp1:2025:125:2025-04-29,openfootball_world:jp1:2025:125:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Shonan Bellmare,Avispa Fukuoka,0,0,finished,Matchday 13,15:00,,false,199
+openfootball_world:jp1:2025:126:2025-04-29,openfootball_world:jp1:2025:126:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Gamba Osaka,Kyoto Sanga FC,2,1,finished,Matchday 13,,,false,200
+openfootball_world:jp1:2025:127:2025-04-29,openfootball_world:jp1:2025:127:2025-04-29,openfootball_world,JPN1,jp1,2025,2025-04-29,Cerezo Osaka,FC Machida Zelvia,1,2,finished,Matchday 13,,,false,201
+openfootball_world:jp1:2025:128:2025-05-21,openfootball_world:jp1:2025:128:2025-05-21,openfootball_world,JPN1,jp1,2025,2025-05-21,Kawasaki Frontale,Urawa Red Diamonds,,,scheduled,Matchday 13,19:00,,false,203
+openfootball_world:jp1:2025:129:2025-05-21,openfootball_world:jp1:2025:129:2025-05-21,openfootball_world,JPN1,jp1,2025,2025-05-21,Yokohama F. Marinos,Vissel Kobe,,,scheduled,Matchday 13,,,false,204
+openfootball_world:jp1:2025:130:2025-05-03,openfootball_world:jp1:2025:130:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Sanfrecce Hiroshima,Avispa Fukuoka,2,1,finished,Matchday 14,13:00,,false,209
+openfootball_world:jp1:2025:131:2025-05-03,openfootball_world:jp1:2025:131:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Albirex Niigata,FC Tokyo,2,3,finished,Matchday 14,14:00,,false,210
+openfootball_world:jp1:2025:132:2025-05-03,openfootball_world:jp1:2025:132:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Shimizu S-Pulse,Nagoya Grampus,0,3,finished,Matchday 14,,,false,211
+openfootball_world:jp1:2025:133:2025-05-03,openfootball_world:jp1:2025:133:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Kashima Antlers,FC Machida Zelvia,1,0,finished,Matchday 14,15:00,,false,212
+openfootball_world:jp1:2025:134:2025-05-03,openfootball_world:jp1:2025:134:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Urawa Red Diamonds,Tokyo Verdy,2,0,finished,Matchday 14,,,false,213
+openfootball_world:jp1:2025:135:2025-05-03,openfootball_world:jp1:2025:135:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Gamba Osaka,Shonan Bellmare,4,0,finished,Matchday 14,,,false,214
+openfootball_world:jp1:2025:136:2025-05-03,openfootball_world:jp1:2025:136:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Vissel Kobe,Fagiano Okayama,2,0,finished,Matchday 14,,,false,215
+openfootball_world:jp1:2025:137:2025-05-03,openfootball_world:jp1:2025:137:2025-05-03,openfootball_world,JPN1,jp1,2025,2025-05-03,Kyoto Sanga FC,Cerezo Osaka,2,3,finished,Matchday 14,19:00,,false,216
+openfootball_world:jp1:2025:138:2025-05-14,openfootball_world:jp1:2025:138:2025-05-14,openfootball_world,JPN1,jp1,2025,2025-05-14,Kawasaki Frontale,Yokohama FC,,,scheduled,Matchday 14,19:00,,false,218
+openfootball_world:jp1:2025:139:2025-05-14,openfootball_world:jp1:2025:139:2025-05-14,openfootball_world,JPN1,jp1,2025,2025-05-14,Yokohama F. Marinos,Kashiwa Reysol,,,scheduled,Matchday 14,,,false,219
+openfootball_world:jp1:2025:140:2025-05-06,openfootball_world:jp1:2025:140:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Urawa Red Diamonds,Gamba Osaka,,,scheduled,Matchday 15,14:00,,false,224
+openfootball_world:jp1:2025:141:2025-05-06,openfootball_world:jp1:2025:141:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Nagoya Grampus,Fagiano Okayama,,,scheduled,Matchday 15,,,false,225
+openfootball_world:jp1:2025:142:2025-05-06,openfootball_world:jp1:2025:142:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Avispa Fukuoka,Kashima Antlers,,,scheduled,Matchday 15,,,false,226
+openfootball_world:jp1:2025:143:2025-05-06,openfootball_world:jp1:2025:143:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Vissel Kobe,Cerezo Osaka,,,scheduled,Matchday 15,,,false,227
+openfootball_world:jp1:2025:144:2025-05-06,openfootball_world:jp1:2025:144:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Kashiwa Reysol,Shimizu S-Pulse,,,scheduled,Matchday 15,16:00,,false,228
+openfootball_world:jp1:2025:145:2025-05-06,openfootball_world:jp1:2025:145:2025-05-06,openfootball_world,JPN1,jp1,2025,2025-05-06,Tokyo Verdy,Yokohama FC,,,scheduled,Matchday 15,,,false,229
+openfootball_world:jp1:2025:146:2025-05-07,openfootball_world:jp1:2025:146:2025-05-07,openfootball_world,JPN1,jp1,2025,2025-05-07,FC Machida Zelvia,Kyoto Sanga FC,,,scheduled,Matchday 15,19:00,,false,231
+openfootball_world:jp1:2025:147:2025-05-07,openfootball_world:jp1:2025:147:2025-05-07,openfootball_world,JPN1,jp1,2025,2025-05-07,Shonan Bellmare,Sanfrecce Hiroshima,,,scheduled,Matchday 15,,,false,232
+openfootball_world:jp1:2025:148:2025-06-25,openfootball_world:jp1:2025:148:2025-06-25,openfootball_world,JPN1,jp1,2025,2025-06-25,Kawasaki Frontale,Albirex Niigata,,,scheduled,Matchday 15,19:00,,false,234
+openfootball_world:jp1:2025:149:2025-06-25,openfootball_world:jp1:2025:149:2025-06-25,openfootball_world,JPN1,jp1,2025,2025-06-25,Yokohama F. Marinos,FC Tokyo,,,scheduled,Matchday 15,19:30,,false,235
+openfootball_world:jp1:2025:150:2025-05-10,openfootball_world:jp1:2025:150:2025-05-10,openfootball_world,JPN1,jp1,2025,2025-05-10,Yokohama FC,Avispa Fukuoka,,,scheduled,Matchday 16,14:00,,false,240
+openfootball_world:jp1:2025:151:2025-05-10,openfootball_world:jp1:2025:151:2025-05-10,openfootball_world,JPN1,jp1,2025,2025-05-10,FC Tokyo,Vissel Kobe,,,scheduled,Matchday 16,15:00,,false,241
+openfootball_world:jp1:2025:152:2025-05-10,openfootball_world:jp1:2025:152:2025-05-10,openfootball_world,JPN1,jp1,2025,2025-05-10,Kashiwa Reysol,Fagiano Okayama,,,scheduled,Matchday 16,16:00,,false,242
+openfootball_world:jp1:2025:153:2025-05-11,openfootball_world:jp1:2025:153:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Kashima Antlers,Kawasaki Frontale,,,scheduled,Matchday 16,13:05,,false,244
+openfootball_world:jp1:2025:154:2025-05-11,openfootball_world:jp1:2025:154:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Shimizu S-Pulse,FC Machida Zelvia,,,scheduled,Matchday 16,,,false,245
+openfootball_world:jp1:2025:155:2025-05-11,openfootball_world:jp1:2025:155:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Kyoto Sanga FC,Nagoya Grampus,,,scheduled,Matchday 16,14:00,,false,246
+openfootball_world:jp1:2025:156:2025-05-11,openfootball_world:jp1:2025:156:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Albirex Niigata,Urawa Red Diamonds,,,scheduled,Matchday 16,14:05,,false,247
+openfootball_world:jp1:2025:157:2025-05-11,openfootball_world:jp1:2025:157:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Tokyo Verdy,Shonan Bellmare,,,scheduled,Matchday 16,15:00,,false,248
+openfootball_world:jp1:2025:158:2025-05-11,openfootball_world:jp1:2025:158:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Gamba Osaka,Sanfrecce Hiroshima,,,scheduled,Matchday 16,,,false,249
+openfootball_world:jp1:2025:159:2025-05-11,openfootball_world:jp1:2025:159:2025-05-11,openfootball_world,JPN1,jp1,2025,2025-05-11,Cerezo Osaka,Yokohama F. Marinos,,,scheduled,Matchday 16,,,false,250
+openfootball_world:jp1:2025:160:2025-05-17,openfootball_world:jp1:2025:160:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,FC Machida Zelvia,Kashiwa Reysol,,,scheduled,Matchday 17,14:00,,false,255
+openfootball_world:jp1:2025:161:2025-05-17,openfootball_world:jp1:2025:161:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Yokohama F. Marinos,Kyoto Sanga FC,,,scheduled,Matchday 17,,,false,256
+openfootball_world:jp1:2025:162:2025-05-17,openfootball_world:jp1:2025:162:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Vissel Kobe,Gamba Osaka,,,scheduled,Matchday 17,,,false,257
+openfootball_world:jp1:2025:163:2025-05-17,openfootball_world:jp1:2025:163:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Sanfrecce Hiroshima,Tokyo Verdy,,,scheduled,Matchday 17,,,false,258
+openfootball_world:jp1:2025:164:2025-05-17,openfootball_world:jp1:2025:164:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Avispa Fukuoka,Nagoya Grampus,,,scheduled,Matchday 17,14:30,,false,259
+openfootball_world:jp1:2025:165:2025-05-17,openfootball_world:jp1:2025:165:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Kashima Antlers,Shimizu S-Pulse,,,scheduled,Matchday 17,15:00,,false,260
+openfootball_world:jp1:2025:166:2025-05-17,openfootball_world:jp1:2025:166:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Shonan Bellmare,Yokohama FC,,,scheduled,Matchday 17,,,false,261
+openfootball_world:jp1:2025:167:2025-05-17,openfootball_world:jp1:2025:167:2025-05-17,openfootball_world,JPN1,jp1,2025,2025-05-17,Urawa Red Diamonds,FC Tokyo,,,scheduled,Matchday 17,16:00,,false,262
+openfootball_world:jp1:2025:168:2025-05-18,openfootball_world:jp1:2025:168:2025-05-18,openfootball_world,JPN1,jp1,2025,2025-05-18,Kawasaki Frontale,Cerezo Osaka,,,scheduled,Matchday 17,15:00,,false,264
+openfootball_world:jp1:2025:169:2025-05-18,openfootball_world:jp1:2025:169:2025-05-18,openfootball_world,JPN1,jp1,2025,2025-05-18,Fagiano Okayama,Albirex Niigata,,,scheduled,Matchday 17,,,false,265
+openfootball_world:jp1:2025:170:2025-05-24,openfootball_world:jp1:2025:170:2025-05-24,openfootball_world,JPN1,jp1,2025,2025-05-24,Cerezo Osaka,Avispa Fukuoka,,,scheduled,Matchday 18,15:00,,false,270
+openfootball_world:jp1:2025:171:2025-05-24,openfootball_world:jp1:2025:171:2025-05-24,openfootball_world,JPN1,jp1,2025,2025-05-24,Nagoya Grampus,Urawa Red Diamonds,,,scheduled,Matchday 18,17:30,,false,271
+openfootball_world:jp1:2025:172:2025-05-25,openfootball_world:jp1:2025:172:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Fagiano Okayama,FC Machida Zelvia,,,scheduled,Matchday 18,13:00,,false,273
+openfootball_world:jp1:2025:173:2025-05-25,openfootball_world:jp1:2025:173:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Yokohama F. Marinos,Kashima Antlers,,,scheduled,Matchday 18,14:00,,false,274
+openfootball_world:jp1:2025:174:2025-05-25,openfootball_world:jp1:2025:174:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Yokohama FC,Kashiwa Reysol,,,scheduled,Matchday 18,,,false,275
+openfootball_world:jp1:2025:175:2025-05-25,openfootball_world:jp1:2025:175:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Albirex Niigata,Shonan Bellmare,,,scheduled,Matchday 18,,,false,276
+openfootball_world:jp1:2025:176:2025-05-25,openfootball_world:jp1:2025:176:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Shimizu S-Pulse,Vissel Kobe,,,scheduled,Matchday 18,,,false,277
+openfootball_world:jp1:2025:177:2025-05-25,openfootball_world:jp1:2025:177:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,FC Tokyo,Sanfrecce Hiroshima,,,scheduled,Matchday 18,15:00,,false,278
+openfootball_world:jp1:2025:178:2025-05-25,openfootball_world:jp1:2025:178:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Tokyo Verdy,Kyoto Sanga FC,,,scheduled,Matchday 18,,,false,279
+openfootball_world:jp1:2025:179:2025-05-25,openfootball_world:jp1:2025:179:2025-05-25,openfootball_world,JPN1,jp1,2025,2025-05-25,Kawasaki Frontale,Gamba Osaka,,,scheduled,Matchday 18,16:00,,false,280
+openfootball_world:jp1:2025:180:2025-05-31,openfootball_world:jp1:2025:180:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,FC Machida Zelvia,Yokohama F. Marinos,,,scheduled,Matchday 19,14:00,,false,285
+openfootball_world:jp1:2025:181:2025-05-31,openfootball_world:jp1:2025:181:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Nagoya Grampus,Albirex Niigata,,,scheduled,Matchday 19,,,false,286
+openfootball_world:jp1:2025:182:2025-05-31,openfootball_world:jp1:2025:182:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Avispa Fukuoka,Tokyo Verdy,,,scheduled,Matchday 19,,,false,287
+openfootball_world:jp1:2025:183:2025-05-31,openfootball_world:jp1:2025:183:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Kashiwa Reysol,Vissel Kobe,,,scheduled,Matchday 19,16:00,,false,288
+openfootball_world:jp1:2025:184:2025-05-31,openfootball_world:jp1:2025:184:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Sanfrecce Hiroshima,Kawasaki Frontale,,,scheduled,Matchday 19,17:30,,false,289
+openfootball_world:jp1:2025:185:2025-05-31,openfootball_world:jp1:2025:185:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Gamba Osaka,Kashima Antlers,,,scheduled,Matchday 19,18:00,,false,290
+openfootball_world:jp1:2025:186:2025-05-31,openfootball_world:jp1:2025:186:2025-05-31,openfootball_world,JPN1,jp1,2025,2025-05-31,Kyoto Sanga FC,FC Tokyo,,,scheduled,Matchday 19,19:00,,false,291
+openfootball_world:jp1:2025:187:2025-06-01,openfootball_world:jp1:2025:187:2025-06-01,openfootball_world,JPN1,jp1,2025,2025-06-01,Shonan Bellmare,Fagiano Okayama,,,scheduled,Matchday 19,15:00,,false,293
+openfootball_world:jp1:2025:188:2025-06-01,openfootball_world:jp1:2025:188:2025-06-01,openfootball_world,JPN1,jp1,2025,2025-06-01,Cerezo Osaka,Shimizu S-Pulse,,,scheduled,Matchday 19,,,false,294
+openfootball_world:jp1:2025:189:2025-06-01,openfootball_world:jp1:2025:189:2025-06-01,openfootball_world,JPN1,jp1,2025,2025-06-01,Urawa Red Diamonds,Yokohama FC,,,scheduled,Matchday 19,16:00,,false,295
+openfootball_world:jp1:2025:190:2025-04-16,openfootball_world:jp1:2025:190:2025-04-16,openfootball_world,JPN1,jp1,2025,2025-04-16,Urawa Red Diamonds,Kyoto Sanga FC,2,1,finished,Matchday 20,19:30,,false,300
+openfootball_world:jp1:2025:191:2025-06-14,openfootball_world:jp1:2025:191:2025-06-14,openfootball_world,JPN1,jp1,2025,2025-06-14,Shonan Bellmare,FC Machida Zelvia,,,scheduled,Matchday 20,17:30,,false,302
+openfootball_world:jp1:2025:192:2025-06-14,openfootball_world:jp1:2025:192:2025-06-14,openfootball_world,JPN1,jp1,2025,2025-06-14,Kashima Antlers,Sanfrecce Hiroshima,,,scheduled,Matchday 20,18:00,,false,303
+openfootball_world:jp1:2025:193:2025-06-14,openfootball_world:jp1:2025:193:2025-06-14,openfootball_world,JPN1,jp1,2025,2025-06-14,Yokohama FC,Kawasaki Frontale,,,scheduled,Matchday 20,,,false,304
+openfootball_world:jp1:2025:194:2025-06-14,openfootball_world:jp1:2025:194:2025-06-14,openfootball_world,JPN1,jp1,2025,2025-06-14,FC Tokyo,Cerezo Osaka,,,scheduled,Matchday 20,19:00,,false,305
+openfootball_world:jp1:2025:195:2025-06-15,openfootball_world:jp1:2025:195:2025-06-15,openfootball_world,JPN1,jp1,2025,2025-06-15,Albirex Niigata,Yokohama F. Marinos,,,scheduled,Matchday 20,14:00,,false,307
+openfootball_world:jp1:2025:196:2025-06-15,openfootball_world:jp1:2025:196:2025-06-15,openfootball_world,JPN1,jp1,2025,2025-06-15,Tokyo Verdy,Kashiwa Reysol,,,scheduled,Matchday 20,18:00,,false,308
+openfootball_world:jp1:2025:197:2025-06-15,openfootball_world:jp1:2025:197:2025-06-15,openfootball_world,JPN1,jp1,2025,2025-06-15,Vissel Kobe,Nagoya Grampus,,,scheduled,Matchday 20,,,false,309
+openfootball_world:jp1:2025:198:2025-06-15,openfootball_world:jp1:2025:198:2025-06-15,openfootball_world,JPN1,jp1,2025,2025-06-15,Fagiano Okayama,Avispa Fukuoka,,,scheduled,Matchday 20,,,false,310
+openfootball_world:jp1:2025:199:2025-06-15,openfootball_world:jp1:2025:199:2025-06-15,openfootball_world,JPN1,jp1,2025,2025-06-15,Shimizu S-Pulse,Gamba Osaka,,,scheduled,Matchday 20,18:30,,false,311
+openfootball_world:jp1:2025:200:2025-06-21,openfootball_world:jp1:2025:200:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,FC Machida Zelvia,Kashima Antlers,,,scheduled,Matchday 21,16:00,,false,316
+openfootball_world:jp1:2025:201:2025-06-21,openfootball_world:jp1:2025:201:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Avispa Fukuoka,Albirex Niigata,,,scheduled,Matchday 21,,,false,317
+openfootball_world:jp1:2025:202:2025-06-21,openfootball_world:jp1:2025:202:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Cerezo Osaka,Tokyo Verdy,,,scheduled,Matchday 21,18:30,,false,318
+openfootball_world:jp1:2025:203:2025-06-21,openfootball_world:jp1:2025:203:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Kashiwa Reysol,Kyoto Sanga FC,,,scheduled,Matchday 21,19:00,,false,319
+openfootball_world:jp1:2025:204:2025-06-21,openfootball_world:jp1:2025:204:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Kawasaki Frontale,Vissel Kobe,,,scheduled,Matchday 21,,,false,320
+openfootball_world:jp1:2025:205:2025-06-21,openfootball_world:jp1:2025:205:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Yokohama F. Marinos,Fagiano Okayama,,,scheduled,Matchday 21,,,false,321
+openfootball_world:jp1:2025:206:2025-06-21,openfootball_world:jp1:2025:206:2025-06-21,openfootball_world,JPN1,jp1,2025,2025-06-21,Nagoya Grampus,Shimizu S-Pulse,,,scheduled,Matchday 21,,,false,322
+openfootball_world:jp1:2025:207:2025-06-22,openfootball_world:jp1:2025:207:2025-06-22,openfootball_world,JPN1,jp1,2025,2025-06-22,Yokohama FC,Sanfrecce Hiroshima,,,scheduled,Matchday 21,18:00,,false,324
+openfootball_world:jp1:2025:208:2025-06-22,openfootball_world:jp1:2025:208:2025-06-22,openfootball_world,JPN1,jp1,2025,2025-06-22,Gamba Osaka,FC Tokyo,,,scheduled,Matchday 21,18:30,,false,325
+openfootball_world:jp1:2025:209:2025-07-23,openfootball_world:jp1:2025:209:2025-07-23,openfootball_world,JPN1,jp1,2025,2025-07-23,Urawa Red Diamonds,Shonan Bellmare,,,scheduled,Matchday 21,19:30,,false,327
+openfootball_world:jp1:2025:210:2025-05-28,openfootball_world:jp1:2025:210:2025-05-28,openfootball_world,JPN1,jp1,2025,2025-05-28,Urawa Red Diamonds,Cerezo Osaka,,,scheduled,Matchday 22,19:30,,false,332
+openfootball_world:jp1:2025:211:2025-06-28,openfootball_world:jp1:2025:211:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Kashima Antlers,Fagiano Okayama,,,scheduled,Matchday 22,18:00,,false,334
+openfootball_world:jp1:2025:212:2025-06-28,openfootball_world:jp1:2025:212:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Shimizu S-Pulse,Kashiwa Reysol,,,scheduled,Matchday 22,18:30,,false,335
+openfootball_world:jp1:2025:213:2025-06-28,openfootball_world:jp1:2025:213:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,FC Tokyo,Yokohama FC,,,scheduled,Matchday 22,19:00,,false,336
+openfootball_world:jp1:2025:214:2025-06-28,openfootball_world:jp1:2025:214:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Shonan Bellmare,Yokohama F. Marinos,,,scheduled,Matchday 22,,,false,337
+openfootball_world:jp1:2025:215:2025-06-28,openfootball_world:jp1:2025:215:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Kyoto Sanga FC,Gamba Osaka,,,scheduled,Matchday 22,,,false,338
+openfootball_world:jp1:2025:216:2025-06-28,openfootball_world:jp1:2025:216:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Sanfrecce Hiroshima,Nagoya Grampus,,,scheduled,Matchday 22,,,false,339
+openfootball_world:jp1:2025:217:2025-06-28,openfootball_world:jp1:2025:217:2025-06-28,openfootball_world,JPN1,jp1,2025,2025-06-28,Avispa Fukuoka,Vissel Kobe,,,scheduled,Matchday 22,,,false,340
+openfootball_world:jp1:2025:218:2025-06-29,openfootball_world:jp1:2025:218:2025-06-29,openfootball_world,JPN1,jp1,2025,2025-06-29,Tokyo Verdy,Kawasaki Frontale,,,scheduled,Matchday 22,18:00,,false,342
+openfootball_world:jp1:2025:219:2025-06-29,openfootball_world:jp1:2025:219:2025-06-29,openfootball_world,JPN1,jp1,2025,2025-06-29,Albirex Niigata,FC Machida Zelvia,,,scheduled,Matchday 22,,,false,343
+openfootball_world:jp1:2025:220:2025-07-05,openfootball_world:jp1:2025:220:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,FC Machida Zelvia,Shimizu S-Pulse,,,scheduled,Matchday 23,18:00,,false,348
+openfootball_world:jp1:2025:221:2025-07-05,openfootball_world:jp1:2025:221:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Fagiano Okayama,Sanfrecce Hiroshima,,,scheduled,Matchday 23,18:55,,false,349
+openfootball_world:jp1:2025:222:2025-07-05,openfootball_world:jp1:2025:222:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Kashiwa Reysol,FC Tokyo,,,scheduled,Matchday 23,19:00,,false,350
+openfootball_world:jp1:2025:223:2025-07-05,openfootball_world:jp1:2025:223:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Kawasaki Frontale,Kashima Antlers,,,scheduled,Matchday 23,,,false,351
+openfootball_world:jp1:2025:224:2025-07-05,openfootball_world:jp1:2025:224:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Yokohama FC,Yokohama F. Marinos,,,scheduled,Matchday 23,,,false,352
+openfootball_world:jp1:2025:225:2025-07-05,openfootball_world:jp1:2025:225:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Nagoya Grampus,Tokyo Verdy,,,scheduled,Matchday 23,,,false,353
+openfootball_world:jp1:2025:226:2025-07-05,openfootball_world:jp1:2025:226:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Kyoto Sanga FC,Albirex Niigata,,,scheduled,Matchday 23,,,false,354
+openfootball_world:jp1:2025:227:2025-07-05,openfootball_world:jp1:2025:227:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Cerezo Osaka,Gamba Osaka,,,scheduled,Matchday 23,,,false,355
+openfootball_world:jp1:2025:228:2025-07-05,openfootball_world:jp1:2025:228:2025-07-05,openfootball_world,JPN1,jp1,2025,2025-07-05,Vissel Kobe,Shonan Bellmare,,,scheduled,Matchday 23,,,false,356
+openfootball_world:jp1:2025:229:2025-07-27,openfootball_world:jp1:2025:229:2025-07-27,openfootball_world,JPN1,jp1,2025,2025-07-27,Urawa Red Diamonds,Avispa Fukuoka,,,scheduled,Matchday 23,19:00,,false,358
+openfootball_world:jp1:2025:230:2025-07-19,openfootball_world:jp1:2025:230:2025-07-19,openfootball_world,JPN1,jp1,2025,2025-07-19,FC Tokyo,Urawa Red Diamonds,,,scheduled,Matchday 24,19:00,,false,363
+openfootball_world:jp1:2025:231:2025-07-19,openfootball_world:jp1:2025:231:2025-07-19,openfootball_world,JPN1,jp1,2025,2025-07-19,Shonan Bellmare,Cerezo Osaka,,,scheduled,Matchday 24,,,false,364
+openfootball_world:jp1:2025:232:2025-07-20,openfootball_world:jp1:2025:232:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Kashima Antlers,Kashiwa Reysol,,,scheduled,Matchday 24,18:00,,false,366
+openfootball_world:jp1:2025:233:2025-07-20,openfootball_world:jp1:2025:233:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Tokyo Verdy,FC Machida Zelvia,,,scheduled,Matchday 24,,,false,367
+openfootball_world:jp1:2025:234:2025-07-20,openfootball_world:jp1:2025:234:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Shimizu S-Pulse,Yokohama FC,,,scheduled,Matchday 24,18:30,,false,368
+openfootball_world:jp1:2025:235:2025-07-20,openfootball_world:jp1:2025:235:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Yokohama F. Marinos,Nagoya Grampus,,,scheduled,Matchday 24,19:00,,false,369
+openfootball_world:jp1:2025:236:2025-07-20,openfootball_world:jp1:2025:236:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Albirex Niigata,Sanfrecce Hiroshima,,,scheduled,Matchday 24,,,false,370
+openfootball_world:jp1:2025:237:2025-07-20,openfootball_world:jp1:2025:237:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Gamba Osaka,Kawasaki Frontale,,,scheduled,Matchday 24,,,false,371
+openfootball_world:jp1:2025:238:2025-07-20,openfootball_world:jp1:2025:238:2025-07-20,openfootball_world,JPN1,jp1,2025,2025-07-20,Fagiano Okayama,Vissel Kobe,,,scheduled,Matchday 24,,,false,372
+openfootball_world:jp1:2025:239:2025-07-21,openfootball_world:jp1:2025:239:2025-07-21,openfootball_world,JPN1,jp1,2025,2025-07-21,Avispa Fukuoka,Kyoto Sanga FC,,,scheduled,Matchday 24,18:00,,false,374
+openfootball_world:jp1:2025:240:2025-08-09,openfootball_world:jp1:2025:240:2025-08-09,openfootball_world,JPN1,jp1,2025,2025-08-09,Tokyo Verdy,Yokohama F. Marinos,,,scheduled,Matchday 25,18:00,,false,379
+openfootball_world:jp1:2025:241:2025-08-09,openfootball_world:jp1:2025:241:2025-08-09,openfootball_world,JPN1,jp1,2025,2025-08-09,Yokohama FC,Urawa Red Diamonds,,,scheduled,Matchday 25,,,false,380
+openfootball_world:jp1:2025:242:2025-08-09,openfootball_world:jp1:2025:242:2025-08-09,openfootball_world,JPN1,jp1,2025,2025-08-09,Kawasaki Frontale,Avispa Fukuoka,,,scheduled,Matchday 25,19:00,,false,381
+openfootball_world:jp1:2025:243:2025-08-10,openfootball_world:jp1:2025:243:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,Sanfrecce Hiroshima,Shimizu S-Pulse,,,scheduled,Matchday 25,18:30,,false,383
+openfootball_world:jp1:2025:244:2025-08-10,openfootball_world:jp1:2025:244:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,Kashiwa Reysol,Shonan Bellmare,,,scheduled,Matchday 25,19:00,,false,384
+openfootball_world:jp1:2025:245:2025-08-10,openfootball_world:jp1:2025:245:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,FC Tokyo,Kashima Antlers,,,scheduled,Matchday 25,,,false,385
+openfootball_world:jp1:2025:246:2025-08-10,openfootball_world:jp1:2025:246:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,FC Machida Zelvia,Vissel Kobe,,,scheduled,Matchday 25,,,false,386
+openfootball_world:jp1:2025:247:2025-08-10,openfootball_world:jp1:2025:247:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,Nagoya Grampus,Kyoto Sanga FC,,,scheduled,Matchday 25,,,false,387
+openfootball_world:jp1:2025:248:2025-08-10,openfootball_world:jp1:2025:248:2025-08-10,openfootball_world,JPN1,jp1,2025,2025-08-10,Gamba Osaka,Fagiano Okayama,,,scheduled,Matchday 25,,,false,388
+openfootball_world:jp1:2025:249:2025-08-11,openfootball_world:jp1:2025:249:2025-08-11,openfootball_world,JPN1,jp1,2025,2025-08-11,Cerezo Osaka,Albirex Niigata,,,scheduled,Matchday 25,19:00,,false,390
+openfootball_world:jp1:2025:250:2025-08-16,openfootball_world:jp1:2025:250:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Kashima Antlers,Avispa Fukuoka,,,scheduled,Matchday 26,18:00,,false,395
+openfootball_world:jp1:2025:251:2025-08-16,openfootball_world:jp1:2025:251:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Shimizu S-Pulse,Yokohama F. Marinos,,,scheduled,Matchday 26,18:30,,false,396
+openfootball_world:jp1:2025:252:2025-08-16,openfootball_world:jp1:2025:252:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Urawa Red Diamonds,Nagoya Grampus,,,scheduled,Matchday 26,19:00,,false,397
+openfootball_world:jp1:2025:253:2025-08-16,openfootball_world:jp1:2025:253:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,FC Machida Zelvia,Cerezo Osaka,,,scheduled,Matchday 26,,,false,398
+openfootball_world:jp1:2025:254:2025-08-16,openfootball_world:jp1:2025:254:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Shonan Bellmare,FC Tokyo,,,scheduled,Matchday 26,,,false,399
+openfootball_world:jp1:2025:255:2025-08-16,openfootball_world:jp1:2025:255:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Albirex Niigata,Kawasaki Frontale,,,scheduled,Matchday 26,,,false,400
+openfootball_world:jp1:2025:256:2025-08-16,openfootball_world:jp1:2025:256:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Kyoto Sanga FC,Tokyo Verdy,,,scheduled,Matchday 26,,,false,401
+openfootball_world:jp1:2025:257:2025-08-16,openfootball_world:jp1:2025:257:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Vissel Kobe,Yokohama FC,,,scheduled,Matchday 26,,,false,402
+openfootball_world:jp1:2025:258:2025-08-16,openfootball_world:jp1:2025:258:2025-08-16,openfootball_world,JPN1,jp1,2025,2025-08-16,Sanfrecce Hiroshima,Gamba Osaka,,,scheduled,Matchday 26,,,false,403
+openfootball_world:jp1:2025:259:2025-08-17,openfootball_world:jp1:2025:259:2025-08-17,openfootball_world,JPN1,jp1,2025,2025-08-17,Fagiano Okayama,Kashiwa Reysol,,,scheduled,Matchday 26,18:00,,false,405
+openfootball_world:jp1:2025:260:2025-08-22,openfootball_world:jp1:2025:260:2025-08-22,openfootball_world,JPN1,jp1,2025,2025-08-22,Kashiwa Reysol,Urawa Red Diamonds,,,scheduled,Matchday 27,19:00,,false,410
+openfootball_world:jp1:2025:261:2025-08-23,openfootball_world:jp1:2025:261:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Avispa Fukuoka,Shimizu S-Pulse,,,scheduled,Matchday 27,18:00,,false,412
+openfootball_world:jp1:2025:262:2025-08-23,openfootball_world:jp1:2025:262:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Tokyo Verdy,Sanfrecce Hiroshima,,,scheduled,Matchday 27,19:00,,false,413
+openfootball_world:jp1:2025:263:2025-08-23,openfootball_world:jp1:2025:263:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Albirex Niigata,Kashima Antlers,,,scheduled,Matchday 27,,,false,414
+openfootball_world:jp1:2025:264:2025-08-23,openfootball_world:jp1:2025:264:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Nagoya Grampus,Kawasaki Frontale,,,scheduled,Matchday 27,,,false,415
+openfootball_world:jp1:2025:265:2025-08-23,openfootball_world:jp1:2025:265:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Gamba Osaka,Yokohama FC,,,scheduled,Matchday 27,,,false,416
+openfootball_world:jp1:2025:266:2025-08-23,openfootball_world:jp1:2025:266:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Cerezo Osaka,Vissel Kobe,,,scheduled,Matchday 27,,,false,417
+openfootball_world:jp1:2025:267:2025-08-23,openfootball_world:jp1:2025:267:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Fagiano Okayama,Shonan Bellmare,,,scheduled,Matchday 27,,,false,418
+openfootball_world:jp1:2025:268:2025-08-23,openfootball_world:jp1:2025:268:2025-08-23,openfootball_world,JPN1,jp1,2025,2025-08-23,Yokohama F. Marinos,FC Machida Zelvia,,,scheduled,Matchday 27,19:30,,false,419
+openfootball_world:jp1:2025:269:2025-08-24,openfootball_world:jp1:2025:269:2025-08-24,openfootball_world,JPN1,jp1,2025,2025-08-24,FC Tokyo,Kyoto Sanga FC,,,scheduled,Matchday 27,19:00,,false,421
+openfootball_world:jp1:2025:270:2025-08-30,openfootball_world:jp1:2025:270:2025-08-30,openfootball_world,JPN1,jp1,2025,2025-08-30,Yokohama FC,Tokyo Verdy,,,scheduled,Matchday 28,18:00,,false,426
+openfootball_world:jp1:2025:271:2025-08-30,openfootball_world:jp1:2025:271:2025-08-30,openfootball_world,JPN1,jp1,2025,2025-08-30,Kyoto Sanga FC,Fagiano Okayama,,,scheduled,Matchday 28,19:00,,false,427
+openfootball_world:jp1:2025:272:2025-08-30,openfootball_world:jp1:2025:272:2025-08-30,openfootball_world,JPN1,jp1,2025,2025-08-30,Vissel Kobe,Yokohama F. Marinos,,,scheduled,Matchday 28,,,false,428
+openfootball_world:jp1:2025:273:2025-08-31,openfootball_world:jp1:2025:273:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Shimizu S-Pulse,Kashima Antlers,,,scheduled,Matchday 28,18:30,,false,430
+openfootball_world:jp1:2025:274:2025-08-31,openfootball_world:jp1:2025:274:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Urawa Red Diamonds,Albirex Niigata,,,scheduled,Matchday 28,19:00,,false,431
+openfootball_world:jp1:2025:275:2025-08-31,openfootball_world:jp1:2025:275:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Kashiwa Reysol,Avispa Fukuoka,,,scheduled,Matchday 28,,,false,432
+openfootball_world:jp1:2025:276:2025-08-31,openfootball_world:jp1:2025:276:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Kawasaki Frontale,FC Machida Zelvia,,,scheduled,Matchday 28,,,false,433
+openfootball_world:jp1:2025:277:2025-08-31,openfootball_world:jp1:2025:277:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Shonan Bellmare,Gamba Osaka,,,scheduled,Matchday 28,,,false,434
+openfootball_world:jp1:2025:278:2025-08-31,openfootball_world:jp1:2025:278:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Nagoya Grampus,FC Tokyo,,,scheduled,Matchday 28,,,false,435
+openfootball_world:jp1:2025:279:2025-08-31,openfootball_world:jp1:2025:279:2025-08-31,openfootball_world,JPN1,jp1,2025,2025-08-31,Cerezo Osaka,Sanfrecce Hiroshima,,,scheduled,Matchday 28,,,false,436
+openfootball_world:jp1:2025:280:2025-09-13,openfootball_world:jp1:2025:280:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Kashima Antlers,Shonan Bellmare,,,scheduled,Matchday 29,,,false,441
+openfootball_world:jp1:2025:281:2025-09-13,openfootball_world:jp1:2025:281:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,FC Tokyo,Tokyo Verdy,,,scheduled,Matchday 29,,,false,442
+openfootball_world:jp1:2025:282:2025-09-13,openfootball_world:jp1:2025:282:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,FC Machida Zelvia,Yokohama FC,,,scheduled,Matchday 29,,,false,443
+openfootball_world:jp1:2025:283:2025-09-13,openfootball_world:jp1:2025:283:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Yokohama F. Marinos,Kawasaki Frontale,,,scheduled,Matchday 29,,,false,444
+openfootball_world:jp1:2025:284:2025-09-13,openfootball_world:jp1:2025:284:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Albirex Niigata,Shimizu S-Pulse,,,scheduled,Matchday 29,,,false,445
+openfootball_world:jp1:2025:285:2025-09-13,openfootball_world:jp1:2025:285:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Gamba Osaka,Urawa Red Diamonds,,,scheduled,Matchday 29,,,false,446
+openfootball_world:jp1:2025:286:2025-09-13,openfootball_world:jp1:2025:286:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Vissel Kobe,Kashiwa Reysol,,,scheduled,Matchday 29,,,false,447
+openfootball_world:jp1:2025:287:2025-09-13,openfootball_world:jp1:2025:287:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Fagiano Okayama,Nagoya Grampus,,,scheduled,Matchday 29,,,false,448
+openfootball_world:jp1:2025:288:2025-09-13,openfootball_world:jp1:2025:288:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Sanfrecce Hiroshima,Kyoto Sanga FC,,,scheduled,Matchday 29,,,false,449
+openfootball_world:jp1:2025:289:2025-09-13,openfootball_world:jp1:2025:289:2025-09-13,openfootball_world,JPN1,jp1,2025,2025-09-13,Avispa Fukuoka,Cerezo Osaka,,,scheduled,Matchday 29,,,false,450
+openfootball_world:jp1:2025:290:2025-09-20,openfootball_world:jp1:2025:290:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Urawa Red Diamonds,Kashima Antlers,,,scheduled,Matchday 30,,,false,455
+openfootball_world:jp1:2025:291:2025-09-20,openfootball_world:jp1:2025:291:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Tokyo Verdy,Fagiano Okayama,,,scheduled,Matchday 30,,,false,456
+openfootball_world:jp1:2025:292:2025-09-20,openfootball_world:jp1:2025:292:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Kawasaki Frontale,FC Tokyo,,,scheduled,Matchday 30,,,false,457
+openfootball_world:jp1:2025:293:2025-09-20,openfootball_world:jp1:2025:293:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Yokohama F. Marinos,Avispa Fukuoka,,,scheduled,Matchday 30,,,false,458
+openfootball_world:jp1:2025:294:2025-09-20,openfootball_world:jp1:2025:294:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Yokohama FC,Albirex Niigata,,,scheduled,Matchday 30,,,false,459
+openfootball_world:jp1:2025:295:2025-09-20,openfootball_world:jp1:2025:295:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Nagoya Grampus,Shonan Bellmare,,,scheduled,Matchday 30,,,false,460
+openfootball_world:jp1:2025:296:2025-09-20,openfootball_world:jp1:2025:296:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Kyoto Sanga FC,Shimizu S-Pulse,,,scheduled,Matchday 30,,,false,461
+openfootball_world:jp1:2025:297:2025-09-20,openfootball_world:jp1:2025:297:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Cerezo Osaka,Kashiwa Reysol,,,scheduled,Matchday 30,,,false,462
+openfootball_world:jp1:2025:298:2025-09-20,openfootball_world:jp1:2025:298:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,Sanfrecce Hiroshima,Vissel Kobe,,,scheduled,Matchday 30,,,false,463
+openfootball_world:jp1:2025:299:2025-09-20,openfootball_world:jp1:2025:299:2025-09-20,openfootball_world,JPN1,jp1,2025,2025-09-20,FC Machida Zelvia,Gamba Osaka,,,scheduled,Matchday 30,,,false,464
+openfootball_world:jp1:2025:300:2025-09-23,openfootball_world:jp1:2025:300:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Kashima Antlers,Cerezo Osaka,,,scheduled,Matchday 31,,,false,469
+openfootball_world:jp1:2025:301:2025-09-23,openfootball_world:jp1:2025:301:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Kashiwa Reysol,Sanfrecce Hiroshima,,,scheduled,Matchday 31,,,false,470
+openfootball_world:jp1:2025:302:2025-09-23,openfootball_world:jp1:2025:302:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,FC Tokyo,Avispa Fukuoka,,,scheduled,Matchday 31,,,false,471
+openfootball_world:jp1:2025:303:2025-09-23,openfootball_world:jp1:2025:303:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Shonan Bellmare,Kawasaki Frontale,,,scheduled,Matchday 31,,,false,472
+openfootball_world:jp1:2025:304:2025-09-23,openfootball_world:jp1:2025:304:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Albirex Niigata,Nagoya Grampus,,,scheduled,Matchday 31,,,false,473
+openfootball_world:jp1:2025:305:2025-09-23,openfootball_world:jp1:2025:305:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Shimizu S-Pulse,Urawa Red Diamonds,,,scheduled,Matchday 31,,,false,474
+openfootball_world:jp1:2025:306:2025-09-23,openfootball_world:jp1:2025:306:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Kyoto Sanga FC,FC Machida Zelvia,,,scheduled,Matchday 31,,,false,475
+openfootball_world:jp1:2025:307:2025-09-23,openfootball_world:jp1:2025:307:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Gamba Osaka,Yokohama F. Marinos,,,scheduled,Matchday 31,,,false,476
+openfootball_world:jp1:2025:308:2025-09-23,openfootball_world:jp1:2025:308:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Vissel Kobe,Tokyo Verdy,,,scheduled,Matchday 31,,,false,477
+openfootball_world:jp1:2025:309:2025-09-23,openfootball_world:jp1:2025:309:2025-09-23,openfootball_world,JPN1,jp1,2025,2025-09-23,Fagiano Okayama,Yokohama FC,,,scheduled,Matchday 31,,,false,478
+openfootball_world:jp1:2025:310:2025-09-27,openfootball_world:jp1:2025:310:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,FC Tokyo,Yokohama F. Marinos,,,scheduled,Matchday 32,,,false,483
+openfootball_world:jp1:2025:311:2025-09-27,openfootball_world:jp1:2025:311:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Tokyo Verdy,Urawa Red Diamonds,,,scheduled,Matchday 32,,,false,484
+openfootball_world:jp1:2025:312:2025-09-27,openfootball_world:jp1:2025:312:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,FC Machida Zelvia,Fagiano Okayama,,,scheduled,Matchday 32,,,false,485
+openfootball_world:jp1:2025:313:2025-09-27,openfootball_world:jp1:2025:313:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Kawasaki Frontale,Kashiwa Reysol,,,scheduled,Matchday 32,,,false,486
+openfootball_world:jp1:2025:314:2025-09-27,openfootball_world:jp1:2025:314:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Yokohama FC,Shonan Bellmare,,,scheduled,Matchday 32,,,false,487
+openfootball_world:jp1:2025:315:2025-09-27,openfootball_world:jp1:2025:315:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Nagoya Grampus,Kashima Antlers,,,scheduled,Matchday 32,,,false,488
+openfootball_world:jp1:2025:316:2025-09-27,openfootball_world:jp1:2025:316:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Gamba Osaka,Albirex Niigata,,,scheduled,Matchday 32,,,false,489
+openfootball_world:jp1:2025:317:2025-09-27,openfootball_world:jp1:2025:317:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Cerezo Osaka,Kyoto Sanga FC,,,scheduled,Matchday 32,,,false,490
+openfootball_world:jp1:2025:318:2025-09-27,openfootball_world:jp1:2025:318:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Vissel Kobe,Shimizu S-Pulse,,,scheduled,Matchday 32,,,false,491
+openfootball_world:jp1:2025:319:2025-09-27,openfootball_world:jp1:2025:319:2025-09-27,openfootball_world,JPN1,jp1,2025,2025-09-27,Avispa Fukuoka,Sanfrecce Hiroshima,,,scheduled,Matchday 32,,,false,492
+openfootball_world:jp1:2025:320:2025-10-03,openfootball_world:jp1:2025:320:2025-10-03,openfootball_world,JPN1,jp1,2025,2025-10-03,Shonan Bellmare,Tokyo Verdy,,,scheduled,Matchday 33,,,false,497
+openfootball_world:jp1:2025:321:2025-10-04,openfootball_world:jp1:2025:321:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Kashima Antlers,Gamba Osaka,,,scheduled,Matchday 33,,,false,499
+openfootball_world:jp1:2025:322:2025-10-04,openfootball_world:jp1:2025:322:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Urawa Red Diamonds,Vissel Kobe,,,scheduled,Matchday 33,,,false,500
+openfootball_world:jp1:2025:323:2025-10-04,openfootball_world:jp1:2025:323:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Kashiwa Reysol,Yokohama F. Marinos,,,scheduled,Matchday 33,,,false,501
+openfootball_world:jp1:2025:324:2025-10-04,openfootball_world:jp1:2025:324:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Albirex Niigata,Fagiano Okayama,,,scheduled,Matchday 33,,,false,502
+openfootball_world:jp1:2025:325:2025-10-04,openfootball_world:jp1:2025:325:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Shimizu S-Pulse,FC Tokyo,,,scheduled,Matchday 33,,,false,503
+openfootball_world:jp1:2025:326:2025-10-04,openfootball_world:jp1:2025:326:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Nagoya Grampus,Cerezo Osaka,,,scheduled,Matchday 33,,,false,504
+openfootball_world:jp1:2025:327:2025-10-04,openfootball_world:jp1:2025:327:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Kyoto Sanga FC,Kawasaki Frontale,,,scheduled,Matchday 33,,,false,505
+openfootball_world:jp1:2025:328:2025-10-04,openfootball_world:jp1:2025:328:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Sanfrecce Hiroshima,FC Machida Zelvia,,,scheduled,Matchday 33,,,false,506
+openfootball_world:jp1:2025:329:2025-10-04,openfootball_world:jp1:2025:329:2025-10-04,openfootball_world,JPN1,jp1,2025,2025-10-04,Avispa Fukuoka,Yokohama FC,,,scheduled,Matchday 33,,,false,507
+openfootball_world:jp1:2025:330:2025-10-18,openfootball_world:jp1:2025:330:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Tokyo Verdy,Albirex Niigata,,,scheduled,Matchday 34,,,false,512
+openfootball_world:jp1:2025:331:2025-10-18,openfootball_world:jp1:2025:331:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,FC Machida Zelvia,Avispa Fukuoka,,,scheduled,Matchday 34,,,false,513
+openfootball_world:jp1:2025:332:2025-10-18,openfootball_world:jp1:2025:332:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Kawasaki Frontale,Shimizu S-Pulse,,,scheduled,Matchday 34,,,false,514
+openfootball_world:jp1:2025:333:2025-10-18,openfootball_world:jp1:2025:333:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Yokohama F. Marinos,Urawa Red Diamonds,,,scheduled,Matchday 34,,,false,515
+openfootball_world:jp1:2025:334:2025-10-18,openfootball_world:jp1:2025:334:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Yokohama FC,Nagoya Grampus,,,scheduled,Matchday 34,,,false,516
+openfootball_world:jp1:2025:335:2025-10-18,openfootball_world:jp1:2025:335:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Shonan Bellmare,Kyoto Sanga FC,,,scheduled,Matchday 34,,,false,517
+openfootball_world:jp1:2025:336:2025-10-18,openfootball_world:jp1:2025:336:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Gamba Osaka,Kashiwa Reysol,,,scheduled,Matchday 34,,,false,518
+openfootball_world:jp1:2025:337:2025-10-18,openfootball_world:jp1:2025:337:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Vissel Kobe,Kashima Antlers,,,scheduled,Matchday 34,,,false,519
+openfootball_world:jp1:2025:338:2025-10-18,openfootball_world:jp1:2025:338:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Fagiano Okayama,Cerezo Osaka,,,scheduled,Matchday 34,,,false,520
+openfootball_world:jp1:2025:339:2025-10-18,openfootball_world:jp1:2025:339:2025-10-18,openfootball_world,JPN1,jp1,2025,2025-10-18,Sanfrecce Hiroshima,FC Tokyo,,,scheduled,Matchday 34,,,false,521
+openfootball_world:jp1:2025:340:2025-10-25,openfootball_world:jp1:2025:340:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Urawa Red Diamonds,FC Machida Zelvia,,,scheduled,Matchday 35,,,false,526
+openfootball_world:jp1:2025:341:2025-10-25,openfootball_world:jp1:2025:341:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Kashiwa Reysol,Yokohama FC,,,scheduled,Matchday 35,,,false,527
+openfootball_world:jp1:2025:342:2025-10-25,openfootball_world:jp1:2025:342:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,FC Tokyo,Fagiano Okayama,,,scheduled,Matchday 35,,,false,528
+openfootball_world:jp1:2025:343:2025-10-25,openfootball_world:jp1:2025:343:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Yokohama F. Marinos,Sanfrecce Hiroshima,,,scheduled,Matchday 35,,,false,529
+openfootball_world:jp1:2025:344:2025-10-25,openfootball_world:jp1:2025:344:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Albirex Niigata,Vissel Kobe,,,scheduled,Matchday 35,,,false,530
+openfootball_world:jp1:2025:345:2025-10-25,openfootball_world:jp1:2025:345:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Shimizu S-Pulse,Tokyo Verdy,,,scheduled,Matchday 35,,,false,531
+openfootball_world:jp1:2025:346:2025-10-25,openfootball_world:jp1:2025:346:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Nagoya Grampus,Gamba Osaka,,,scheduled,Matchday 35,,,false,532
+openfootball_world:jp1:2025:347:2025-10-25,openfootball_world:jp1:2025:347:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Kyoto Sanga FC,Kashima Antlers,,,scheduled,Matchday 35,,,false,533
+openfootball_world:jp1:2025:348:2025-10-25,openfootball_world:jp1:2025:348:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Cerezo Osaka,Kawasaki Frontale,,,scheduled,Matchday 35,,,false,534
+openfootball_world:jp1:2025:349:2025-10-25,openfootball_world:jp1:2025:349:2025-10-25,openfootball_world,JPN1,jp1,2025,2025-10-25,Avispa Fukuoka,Shonan Bellmare,,,scheduled,Matchday 35,,,false,535
+openfootball_world:jp1:2025:350:2025-11-08,openfootball_world:jp1:2025:350:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Kashima Antlers,Yokohama FC,,,scheduled,Matchday 36,,,false,540
+openfootball_world:jp1:2025:351:2025-11-08,openfootball_world:jp1:2025:351:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Kashiwa Reysol,Nagoya Grampus,,,scheduled,Matchday 36,,,false,541
+openfootball_world:jp1:2025:352:2025-11-08,openfootball_world:jp1:2025:352:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Tokyo Verdy,Avispa Fukuoka,,,scheduled,Matchday 36,,,false,542
+openfootball_world:jp1:2025:353:2025-11-08,openfootball_world:jp1:2025:353:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,FC Machida Zelvia,FC Tokyo,,,scheduled,Matchday 36,,,false,543
+openfootball_world:jp1:2025:354:2025-11-08,openfootball_world:jp1:2025:354:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Kawasaki Frontale,Fagiano Okayama,,,scheduled,Matchday 36,,,false,544
+openfootball_world:jp1:2025:355:2025-11-08,openfootball_world:jp1:2025:355:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Shonan Bellmare,Albirex Niigata,,,scheduled,Matchday 36,,,false,545
+openfootball_world:jp1:2025:356:2025-11-08,openfootball_world:jp1:2025:356:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Shimizu S-Pulse,Cerezo Osaka,,,scheduled,Matchday 36,,,false,546
+openfootball_world:jp1:2025:357:2025-11-08,openfootball_world:jp1:2025:357:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Kyoto Sanga FC,Yokohama F. Marinos,,,scheduled,Matchday 36,,,false,547
+openfootball_world:jp1:2025:358:2025-11-08,openfootball_world:jp1:2025:358:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Gamba Osaka,Vissel Kobe,,,scheduled,Matchday 36,,,false,548
+openfootball_world:jp1:2025:359:2025-11-08,openfootball_world:jp1:2025:359:2025-11-08,openfootball_world,JPN1,jp1,2025,2025-11-08,Sanfrecce Hiroshima,Urawa Red Diamonds,,,scheduled,Matchday 36,,,false,549
+openfootball_world:jp1:2025:360:2025-11-30,openfootball_world:jp1:2025:360:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Tokyo Verdy,Kashima Antlers,,,scheduled,Matchday 37,,,false,554
+openfootball_world:jp1:2025:361:2025-11-30,openfootball_world:jp1:2025:361:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,FC Machida Zelvia,Nagoya Grampus,,,scheduled,Matchday 37,,,false,555
+openfootball_world:jp1:2025:362:2025-11-30,openfootball_world:jp1:2025:362:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Kawasaki Frontale,Sanfrecce Hiroshima,,,scheduled,Matchday 37,,,false,556
+openfootball_world:jp1:2025:363:2025-11-30,openfootball_world:jp1:2025:363:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Yokohama F. Marinos,Cerezo Osaka,,,scheduled,Matchday 37,,,false,557
+openfootball_world:jp1:2025:364:2025-11-30,openfootball_world:jp1:2025:364:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Yokohama FC,Kyoto Sanga FC,,,scheduled,Matchday 37,,,false,558
+openfootball_world:jp1:2025:365:2025-11-30,openfootball_world:jp1:2025:365:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Shonan Bellmare,Shimizu S-Pulse,,,scheduled,Matchday 37,,,false,559
+openfootball_world:jp1:2025:366:2025-11-30,openfootball_world:jp1:2025:366:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Albirex Niigata,Kashiwa Reysol,,,scheduled,Matchday 37,,,false,560
+openfootball_world:jp1:2025:367:2025-11-30,openfootball_world:jp1:2025:367:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Vissel Kobe,FC Tokyo,,,scheduled,Matchday 37,,,false,561
+openfootball_world:jp1:2025:368:2025-11-30,openfootball_world:jp1:2025:368:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Fagiano Okayama,Urawa Red Diamonds,,,scheduled,Matchday 37,,,false,562
+openfootball_world:jp1:2025:369:2025-11-30,openfootball_world:jp1:2025:369:2025-11-30,openfootball_world,JPN1,jp1,2025,2025-11-30,Avispa Fukuoka,Gamba Osaka,,,scheduled,Matchday 37,,,false,563
+openfootball_world:jp1:2025:370:2025-12-06,openfootball_world:jp1:2025:370:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Kashima Antlers,Yokohama F. Marinos,,,scheduled,Matchday 38,,,false,568
+openfootball_world:jp1:2025:371:2025-12-06,openfootball_world:jp1:2025:371:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Urawa Red Diamonds,Kawasaki Frontale,,,scheduled,Matchday 38,,,false,569
+openfootball_world:jp1:2025:372:2025-12-06,openfootball_world:jp1:2025:372:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Kashiwa Reysol,FC Machida Zelvia,,,scheduled,Matchday 38,,,false,570
+openfootball_world:jp1:2025:373:2025-12-06,openfootball_world:jp1:2025:373:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,FC Tokyo,Albirex Niigata,,,scheduled,Matchday 38,,,false,571
+openfootball_world:jp1:2025:374:2025-12-06,openfootball_world:jp1:2025:374:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Shimizu S-Pulse,Fagiano Okayama,,,scheduled,Matchday 38,,,false,572
+openfootball_world:jp1:2025:375:2025-12-06,openfootball_world:jp1:2025:375:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Nagoya Grampus,Avispa Fukuoka,,,scheduled,Matchday 38,,,false,573
+openfootball_world:jp1:2025:376:2025-12-06,openfootball_world:jp1:2025:376:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Kyoto Sanga FC,Vissel Kobe,,,scheduled,Matchday 38,,,false,574
+openfootball_world:jp1:2025:377:2025-12-06,openfootball_world:jp1:2025:377:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Gamba Osaka,Tokyo Verdy,,,scheduled,Matchday 38,,,false,575
+openfootball_world:jp1:2025:378:2025-12-06,openfootball_world:jp1:2025:378:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Cerezo Osaka,Yokohama FC,,,scheduled,Matchday 38,,,false,576
+openfootball_world:jp1:2025:379:2025-12-06,openfootball_world:jp1:2025:379:2025-12-06,openfootball_world,JPN1,jp1,2025,2025-12-06,Sanfrecce Hiroshima,Shonan Bellmare,,,scheduled,Matchday 38,,,false,577
