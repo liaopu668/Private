@@ -106,3 +106,36 @@ The odds CSV header template is in `data/odds_normalized_template.csv`. Required
 
 The catalog is a set of candidate file paths, not a guarantee of historical coverage. OpenFootball states that the latest-season datasets are auto-updated daily, while upstream Football.TXT inputs are not necessarily updated daily. Check the per-run report and source coverage before modelling.
 
+
+
+## V49.0 fitted training baseline
+
+V49 adds a date-only normalized-match loader, calendar-date grouped chronological splits, and a fitted independent-Poisson attack/defence baseline. The loader preserves an unknown kickoff as `None`; it never converts a date-only fixture into midnight UTC. The date-grouped split keeps every match on one calendar date in exactly one of train, validation or test.
+
+Install dependencies and run tests:
+
+```bash
+pip install -r requirements.txt
+PYTHONPATH=. pytest -q
+```
+
+Example training flow (after importing and quality-auditing the normalized match CSV):
+
+```python
+from football_agi.data_io import load_normalized_matches_csv
+from football_agi.temporal_split import chronological_date_split
+from football_agi.poisson_fit import fit_poisson_model, predict_goal_rates
+from football_agi.poisson_dc import score_matrix, summarize_1x2
+
+matches = load_normalized_matches_csv("data/matches_batch.csv")
+finished = [m for m in matches if m["status"] == "finished"]
+splits = chronological_date_split(finished, 0.70, 0.15)
+model = fit_poisson_model(splits["train"])
+home_rate, away_rate = predict_goal_rates(model, "Home FC", "Away FC")
+matrix = score_matrix(home_rate, away_rate, max_goals=8)
+print(summarize_1x2(matrix))
+```
+
+Important: the fitted model above is an independent-Poisson baseline, not yet the full Dixon-Coles likelihood. Use the validation period for model selection and calibration; keep the test period untouched until final evaluation. A date-only source cannot support intraday ordering or reliable odds-to-kickoff time gates. Do not merge date-only matches with timestamped odds as if exact kickoff times were known. SciPy's `minimize` interface is used for regularized maximum-likelihood fitting; optimizer success and sample size are returned with the fitted parameters. See the [SciPy optimization documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html).
+
+No real match data was imported and no out-of-sample performance or betting return is claimed by this release.
