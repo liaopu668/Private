@@ -387,3 +387,24 @@ PYTHONPATH=. python scripts/audit_team_seasons.py \\
 ```
 
 Review `competition_transition_review_queue` against authoritative competition records before updating aliases or assigning promotion/relegation labels.
+
+
+## V60.0 common-cohort Dixon-Coles versus market evaluation
+
+V60 adds `scripts/compare_model_market.py`. It evaluates calibrated Dixon-Coles, a proportional no-vig 1X2 market baseline, and a model/market blend on the exact same untouched test fixtures. The market snapshot must match one explicitly selected bookmaker, market=1X2 and phase (opening/live/closing), and must have been captured strictly before a verified kickoff timestamp. Selection labels are aligned by H/D/A (1/X/2 aliases are accepted); ambiguous or incomplete snapshots are excluded.
+
+Temperature calibration and blend weight are fitted only on the validation fixtures that also have valid odds. The final test period is used once for reporting. The market de-vig method is proportional normalization of reciprocal decimal odds; it is not Shin. Date-only fixtures without verified kickoff timestamps are not eligible for market comparison.
+
+Example:
+
+```bash
+PYTHONPATH=. python scripts/compare_model_market.py \\
+  --matches data/normalized_matches.csv \\
+  --odds data/odds_normalized.csv \\
+  --league ENG1 \\
+  --bookmaker BOOKMAKER_ID \\
+  --phase closing \\
+  --out artifacts/eng1_market_comparison.json
+```
+
+The report includes train/validation/test boundaries, market coverage, validation-only tuning parameters, and test Log Loss, Brier, accuracy and ECE for all three forecasts on the common cohort. It does not calculate ROI or claim betting profitability. No market comparison can be run until a licence-cleared, timestamped odds file is supplied.
