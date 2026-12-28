@@ -17,4 +17,5 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=. python scripts/audit_source_registry.py --registry data/source_registry.json --root .
+      - run: PYTHONPATH=. python scripts/build_training_dataset.py --input-dir data/staging/europe --source-registry data/source_registry.json --aliases data/team_aliases.json --out /tmp/football_features.csv --report /tmp/football_dataset_report.json
       - run: PYTHONPATH=. pytest -q
