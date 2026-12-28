@@ -27,6 +27,16 @@ Sources:
 - https://github.com/openfootball/world
 - https://football-data.co.uk/contact.php
 
+
+## Source registry audit
+
+Before building training datasets, run the repository source-registry audit. It checks source IDs, recorded training permissions, file-level eligibility, staged-file existence and CSV readability. It does not independently determine legal rights; the recorded licence review remains an operator responsibility.
+
+```bash
+PYTHONPATH=. python scripts/audit_source_registry.py --registry data/source_registry.json --root .
+PYTHONPATH=. pytest -q
+```
+
 ## Import and audit
 
 ```bash
