@@ -60,13 +60,13 @@ def main():
     rows_path = out / f"{args.sport}_{stamp}_normalized.csv"
     report_path = out / f"{args.sport}_{stamp}_report.json"
     raw_path.write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
-    fields = ["match_id", "captured_at_utc", "bookmaker", "market", "phase",
-              "selection", "decimal_odds"]
+    fields = ["match_id", "source_id", "provider_event_id", "retrieved_at_utc", "kickoff_utc",
+              "captured_at_utc", "bookmaker", "market", "phase", "selection", "decimal_odds"]
     with rows_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in normalized["rows"]:
-            writer.writerow({key: row[key] for key in fields})
+            writer.writerow({key: row.get(key, "") for key in fields})
     report = {
         "provider": "the_odds_api_v4", "sport": args.sport,
         "regions": args.regions, "markets": args.markets,
