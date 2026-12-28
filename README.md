@@ -228,3 +228,26 @@ PYTHONPATH=. python scripts/audit_dataset.py \
 ```
 
 Unknown team names are reported for manual review; fuzzy matching is not used and unresolved aliases do not silently merge clubs. Coverage statistics describe the file supplied and do not prove complete season coverage. The current audit does not infer postponed/rescheduled fixture identity across different dates, nor does it verify source provenance automatically. Keep the source ID, licence evidence and import report with each dataset.
+
+
+## V52.0 Asian league source adapter
+
+V52 adds an importer for OpenFootball World Football.TXT schedules/results alongside the existing JSON importer. The catalog includes China Super League (CSL1; calendar-year paths observed for 2018–2025) and Japan J1 League (JPN1; 2019–2025). Example 2025 files:
+- China: https://github.com/openfootball/world/blob/master/asia/china/2025_cn1.txt
+- Japan: https://github.com/openfootball/world/blob/master/asia/japan/2025_jp1.txt
+
+Import Asian calendar-year seasons separately from European YYYY-YY seasons:
+
+```bash
+PYTHONPATH=. python scripts/import_openfootball_batch.py \
+  --competitions CSL1 JPN1 \
+  --seasons 2019 2020 2021 2022 2023 2024 2025 \
+  --out data/asian_matches_2019_2025.csv \
+  --report data/asian_import_report_2019_2025.json
+```
+
+The catalog records observed paths, not guaranteed completeness. Each file is fetched and reported independently. Football.TXT local clock times are preserved in `local_time`; `kickoff_utc` remains blank and `kickoff_time_known=false` because no verified timezone conversion is supplied. JSON local time is also retained without treating it as UTC.
+
+The World repository README declares a public-domain dedication, but file-level source provenance may still need review. The source registry therefore marks `openfootball_world` as not cleared for production model training pending provenance review. Importing/staging data is not equivalent to permission to train. See https://github.com/openfootball/help/issues/80.
+
+The parser imports match dates, teams, local clock strings, full-time scores and postponed/scheduled status. It does not parse halftime scores, venues, referees or events.
