@@ -494,3 +494,27 @@ The output groups observations by internal match, bookmaker and market, preservi
 The pipeline does not backfill missing kickoff times, silently merge conflicting prices, or relabel these proxies as official opening/closing lines. Missing kickoff, naive timestamps, invalid decimal prices and same-time selection conflicts are reported. A market with sparse observations may have no near-kickoff proxy; this is a coverage gap, not permission to invent a close.
 
 No API call is made by the timeline builder. It operates only on locally collected CSV data. Provider rights remain pending review and odds remain ineligible for model training until the relevant licence and intended-use terms are cleared.
+
+
+## V64.0 descriptive bookmaker market analysis
+
+V64 adds `football_agi/market_analysis.py` and `scripts/analyze_market_snapshots.py` for descriptive analysis of normalized, timestamped odds:
+
+```bash
+PYTHONPATH=. python scripts/analyze_market_snapshots.py \\
+  --odds data/odds_snapshots/the_odds_api/normalized.csv \\
+  --match-id INTERNAL_MATCH_ID \\
+  --market 1x2 \\
+  --out artifacts/market_analysis.json
+```
+
+Supported market labels are `1x2`, `asian_handicap` and `totals`. The analyzer:
+- Calculates raw implied probabilities, proportional no-vig probabilities and overround for each snapshot.
+- Compares first and last observed snapshots within the same bookmaker only when the selection set (including encoded handicap/total line) is identical.
+- Reports decimal-odds percentage/absolute changes, implied-probability changes and overround changes.
+- Measures cross-bookmaker probability dispersion only for matched market, exact capture timestamp and identical selection/line cohorts.
+- Rejects mismatched selections, lines, timestamps and bookmaker identities rather than silently aligning unlike markets.
+
+The de-vig method is proportional normalization, not Shin. Asian-handicap and totals prices are only compared at the exact encoded line; quarter-line settlement decomposition, push/half-win/half-loss settlement probabilities and bookmaker-specific margin allocation are not inferred. Cross-book dispersion does not identify a sharp bookmaker, informed money, market inefficiency or causal impact. These are descriptive features, not picks or staking advice.
+
+The command reads only local files and does not make provider requests. It does not relabel observed snapshots as official opening, live or closing quotes. No live odds were fetched and no predictive performance or profitability claim is made by V64.
