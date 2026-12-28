@@ -18,10 +18,23 @@ def read_staged_csv(path):
         return list(csv.DictReader(handle))
 
 
-def collect_matches(input_dir):
+def load_training_eligible_paths(registry_path):
+    registry = json.loads(Path(registry_path).read_text(encoding="utf-8"))
+    eligible = set()
+    for source in registry.get("sources", []):
+        source_allowed = source.get("allowed_for_model_training") is True
+        for item in source.get("staged_files", []):
+            if source_allowed and item.get("training_eligible") is True:
+                eligible.add(str(item["path"]))
+    return eligible
+
+
+def collect_matches(input_dir, eligible_paths=None, repository_root="."):
     paths = sorted(Path(input_dir).glob("*.csv"))
+    if eligible_paths is not None:
+        paths = [p for p in paths if p.resolve().relative_to(Path(repository_root).resolve()).as_posix() in eligible_paths]
     if not paths:
-        raise ValueError(f"no staged CSV files found in {input_dir}")
+        raise ValueError(f"no training-eligible staged CSV files found in {input_dir}")
     rows = []
     inventory = []
     for path in paths:
@@ -37,8 +50,9 @@ def collect_matches(input_dir):
     return rows, inventory
 
 
-def build_dataset(input_dir, aliases_path, min_prior_matches=3):
-    raw, inventory = collect_matches(input_dir)
+def build_dataset(input_dir, aliases_path, min_prior_matches=3, source_registry_path=None):
+    eligible_paths = load_training_eligible_paths(source_registry_path) if source_registry_path else None
+    raw, inventory = collect_matches(input_dir, eligible_paths)
     resolver = TeamNameResolver.from_json(aliases_path)
     unresolved_names = sorted({
         name for row in raw for name in (row.get("home_team", ""), row.get("away_team", ""))
@@ -81,6 +95,8 @@ def build_dataset(input_dir, aliases_path, min_prior_matches=3):
         row["split"] = split_by_id[row["match_id"]]
     report = {
         "input_files": inventory,
+        "source_registry_enforced": source_registry_path is not None,
+        "training_eligible_registry_path": str(source_registry_path) if source_registry_path else None,
         "raw_fixture_rows": len(raw),
         "status_counts": dict(sorted(status_counts.items())),
         "regulation_time_training_candidates": len(regulation),
@@ -103,10 +119,13 @@ def main():
     parser.add_argument("--input-dir", default="data/staging/europe")
     parser.add_argument("--aliases", default="data/team_aliases.json")
     parser.add_argument("--min-prior-matches", type=int, default=3)
+    parser.add_argument("--source-registry", default="data/source_registry.json",
+                        help="source registry; only files cleared at both source and file level are eligible")
     parser.add_argument("--out", default="data/processed/europe_1x2_features.csv")
     parser.add_argument("--report", default="data/processed/europe_1x2_build_report.json")
     args = parser.parse_args()
-    rows, report = build_dataset(args.input_dir, args.aliases, args.min_prior_matches)
+    rows, report = build_dataset(args.input_dir, args.aliases, args.min_prior_matches,
+                                 source_registry_path=args.source_registry)
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
     fields = list(rows[0])
