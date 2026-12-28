@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from football_agi.match_identity import audit_match_identities, enrich_match_identity
+from football_agi.match_identity import audit_match_identities
 from football_agi.team_names import TeamNameResolver
 from football_agi.training_dataset import build_1x2_training_rows
 from football_agi.temporal_split import chronological_date_split
