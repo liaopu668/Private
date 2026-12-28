@@ -466,7 +466,7 @@ The adapter maps h2h to 1X2 H/D/A, spreads to team/line selections and totals to
 
 The Odds API currently advertises a 500-credit/month free tier without historical odds; historical snapshots are paid-plan-only. Historical featured-market snapshots are 10-minute intervals before September 2022 and 5-minute intervals thereafter. See [official plans](https://the-odds-api.com/) and [historical odds documentation](https://the-odds-api.com/historical-odds-data/). A free live pilot is therefore not a free multi-year historical archive.
 
-Provider terms were reviewed against The Odds API's published Terms and Conditions updated 2026-08-31. Those terms permit indefinite storage and statistical/ML model training, and permit commercial user-facing analytics provided raw odds are not resold or redistributed as a standalone data product. The source registry therefore sets `allowed_for_model_training=true` for this provider subject to that restriction. The free Starter plan advertises 500 credits/month and excludes historical odds; historical snapshots require a paid plan. Football-Data.co.uk remains separately marked restricted and must not be used for commercial or AI training without explicit written permission.
+Provider terms were reviewed against The Odds API's published Terms and Conditions updated 2026-08-31. Those terms permit indefinite storage and statistical/ML model training, and permit commercial user-facing analytics provided raw odds are not resold or redistributed as a standalone data product. The source registry therefore sets `allowed_for_model_training=true` for this provider subject to that restriction. The free Starter plan advertises 500 credits/month and excludes historical odds; live odds cost 1 credit per region per market, while historical odds cost 10 credits per region per market and require a paid plan. For six competitions, h2h-only in one region costs 6 credits per full polling cycle (at most 83 cycles/month before other calls). The current public bookmaker directory does not list Crown, so this provider cannot be treated as a Crown feed. Football-Data.co.uk remains separately marked restricted and must not be used for commercial or AI training without explicit written permission.
 
 The collector only saves a local snapshot when run by the repository operator with an API key. No API key, provider data or real odds have been added to the repository by this code change. The V60 comparison CLI accepts `--phase observed` for a collected live snapshot, but opening/live/closing should only be used when their classification is supported by the source or a documented longitudinal rule.
 
@@ -503,7 +503,7 @@ The collector now drops only repeated observations with the same match, source, 
 
 All snapshots remain `observed`. First observed is not official opening, and last observed before kickoff is not necessarily the provider's official close. A derived closing proxy must be named and documented separately.
 
-V62 does not fetch any provider data during CI and does not require an API key for tests. The Odds API published terms were reviewed on 2026-12-28; storage and model training are permitted subject to the no-raw-redistribution restriction. No API key is configured and no real odds were collected by this commit.
+V62 does not fetch any provider data during CI and does not require an API key for tests. The Odds API published terms were reviewed on 2026-12-28; storage and model training are permitted subject to the no-raw-redistribution restriction. The current public bookmaker list does not include Crown. No API key is configured and no real odds were collected by this commit.
 
 
 ## V63.0 bookmaker market timelines and derived phase proxies
@@ -528,7 +528,7 @@ The output groups observations by internal match, bookmaker and market, preservi
 
 The pipeline does not backfill missing kickoff times, silently merge conflicting prices, or relabel these proxies as official opening/closing lines. Missing kickoff, naive timestamps, invalid decimal prices and same-time selection conflicts are reported. A market with sparse observations may have no near-kickoff proxy; this is a coverage gap, not permission to invent a close.
 
-No API call is made by the timeline builder. It operates only on locally collected CSV data. The Odds API is now marked training-eligible under its published terms, subject to no raw-data resale or redistribution. No live odds have yet been collected because an API key has not been configured.
+No API call is made by the timeline builder. It operates only on locally collected CSV data. The Odds API is marked training-eligible under its published terms, subject to no raw-data resale or redistribution. Its published sport-key directory lists candidates for the five domestic leagues and UEFA Champions League, but runtime availability must be confirmed through the authenticated /sports endpoint. No live odds have yet been collected because an API key has not been configured.
 
 
 ## V64.0 descriptive bookmaker market analysis
