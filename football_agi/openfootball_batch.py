@@ -50,6 +50,14 @@ def import_competitions(catalog, seasons, competition_ids=None, fetcher=None,
         if selected and competition["competition_id"] not in selected:
             continue
         for season in seasons:
+            verified_seasons = competition.get("verified_seasons")
+            if verified_seasons is not None and str(season) not in {str(x) for x in verified_seasons}:
+                report.append({
+                    "competition_id": competition["competition_id"], "season": season,
+                    "status": "skipped_unverified_season", "rows": 0,
+                    "reason": "season is not listed in this competition's verified_seasons catalog"
+                })
+                continue
             fmt = competition.get("format", "football_json")
             item = {"competition_id": competition["competition_id"], "season": season}
             try:
