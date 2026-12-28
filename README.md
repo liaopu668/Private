@@ -595,3 +595,31 @@ PYTHONPATH=. python scripts/manage_prediction_ledger.py evaluate \\
 ```
 
 The ledger is local to the operator and is not populated with fabricated forecasts or results by CI. The append API detects duplicates in normal single-writer use; concurrent multi-process writers should be serialized externally. V68 does not yet automatically generate predictions from the fitted model or retrieve verified outcomes.
+
+
+## V69.0 shrinkage-based league goal baseline
+
+V69 adds `football_agi/league_baseline.py` and `scripts/fit_league_baseline.py`. It estimates competition-specific home/away regulation-goal baselines, shrinks small-league samples toward pooled rates, and estimates team attack and goals-conceded multipliers shrunk toward neutral. Exponential recency weighting is optional and is computed relative to an explicit, exclusive `--as-of-date` cutoff. Matches on the cutoff date and later are excluded.
+
+This release uses observed regulation-time goals, **not xG**. The current normalized match schema does not contain verified xG/xGA fields. Unknown teams use neutral multipliers; an unknown competition is rejected rather than silently borrowing another league's parameters. The resulting home/away rates (`lambda_home`, `lambda_away`) are inputs for a downstream scoreline model, not 1X2 probabilities by themselves.
+
+Fit an artifact:
+
+```bash
+PYTHONPATH=. python scripts/fit_league_baseline.py \\
+  --matches data/matches_batch.csv \\
+  --as-of-date 2026-07-01 \\
+  --prior-strength 20 \\
+  --decay-rate-per-day 0.003 \\
+  --model-out artifacts/v69_league_baseline.json
+```
+
+Optionally add a fixture to the report:
+
+```bash
+PYTHONPATH=. python scripts/fit_league_baseline.py \\
+  --matches data/matches_batch.csv --as-of-date 2026-07-01 \\
+  --league ENG1 --home-team "Home FC" --away-team "Away FC"
+```
+
+The cutoff is exclusive. Ensure the CSV's league codes and canonical team names have passed identity/coverage audits. The shrinkage strength is an explicit modeling hyperparameter and must be selected on training/validation data only. V69 does not fetch xG, injuries, lineups, weather or odds, and does not claim improved accuracy or betting returns. The fitted baseline must be evaluated on a later untouched period before use in a forecast pipeline.
