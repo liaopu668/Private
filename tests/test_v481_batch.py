@@ -36,6 +36,7 @@ def test_world_txt_parser_preserves_dates_local_time_and_postponed():
     assert rows[0]["home_goals"]==1 and rows[0]["away_goals"]==0
     assert rows[0]["local_time"]=="19:35" and rows[0]["kickoff_utc"]==""
     assert rows[2]["match_date"]=="2025-02-23"
+    assert rows[0]["round"]=="Matchday 1"
     assert rows[3]["status"]=="postponed" and rows[4]["status"]=="scheduled"
 
 def test_world_txt_url_builder_requires_official_repo():
