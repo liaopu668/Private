@@ -107,7 +107,7 @@ def exponential_time_weights(matches, reference_date=None, decay_rate_per_day=0.
     return raw * (len(raw) / float(raw.sum()))
 
 
-def fit_dixon_coles_model(matches, ridge=0.05, maxiter=1500, rho_bound=0.15,
+def fit_dixon_coles_model(matches, ridge=0.05, maxiter=1500, maxfun=15000, rho_bound=0.15,
                           decay_rate_per_day=0.003, reference_date=None):
     """Fit a regularized, time-decayed Dixon-Coles model by weighted MLE.
 
@@ -161,7 +161,7 @@ def fit_dixon_coles_model(matches, ridge=0.05, maxiter=1500, rho_bound=0.15,
     bounds = [(-2.5, 1.5), (-2.5, 1.5), (-0.8, 0.8),
               (-rho_bound, rho_bound)] + [(-2.0, 2.0)]*(2*n)
     result = minimize(objective, x0, method="L-BFGS-B", bounds=bounds,
-                      options={"maxiter": maxiter, "ftol": 1e-10})
+                      options={"maxiter": maxiter, "maxfun": maxfun, "ftol": 1e-10})
     if not result.success:
         raise RuntimeError(f"Dixon-Coles fit did not converge: {result.message}")
     p = result.x
