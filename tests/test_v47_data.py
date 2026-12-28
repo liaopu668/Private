@@ -34,9 +34,13 @@ def test_training_features_use_only_prior_matches():
     matches.append({"match_id": "target", "match_date": "2026-01-05",
                     "home_team": "A", "away_team": "B0", "home_goals": 0,
                     "away_goals": 1, "status": "finished"})
-    rows = build_1x2_training_rows(matches, min_prior_matches=3)
-    assert rows
-    assert rows[-1]["home_prior_games"] == 4
+    matches.append({"match_id": "b0-2", "match_date": "2026-01-04",
+                    "home_team": "B0", "away_team": "A", "home_goals": 0,
+                    "away_goals": 1, "status": "finished"})
+    rows = build_1x2_training_rows(matches, min_prior_matches=1)
+    target = next(row for row in rows if row["match_id"] == "target")
+    assert target["home_prior_games"] == 5
+    assert target["away_prior_games"] == 2
 
 
 def test_training_features_exclude_same_day_results():
@@ -52,7 +56,7 @@ def test_training_features_exclude_same_day_results():
         {"match_id": "same-day-2", "match_date": "2026-01-04", "home_team": "A", "away_team": "R",
          "home_goals": 0, "away_goals": 0, "status": "finished"}
     ]
-    rows = build_1x2_training_rows(matches, min_prior_matches=3)
+    rows = build_1x2_training_rows(matches, min_prior_matches=0)
     same_day = [row for row in rows if row["match_date"] == "2026-01-04"]
     assert len(same_day) == 2
     assert all(row["home_prior_games"] == 3 for row in same_day)
