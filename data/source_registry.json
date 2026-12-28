@@ -1,9 +1,12 @@
 {
-  "registry_version": "1.0",
+  "registry_version": "1.1",
   "sources": [
     {
       "id": "openfootball_football_json",
-      "purpose": ["fixtures", "final_results"],
+      "purpose": [
+        "fixtures",
+        "final_results"
+      ],
       "url": "https://github.com/openfootball/football.json",
       "license": "CC0-1.0 / public domain dedication as stated by project",
       "allowed_for_model_training": true,
@@ -11,15 +14,23 @@
     },
     {
       "id": "openfootball_world",
-      "purpose": ["fixtures", "final_results"],
+      "purpose": [
+        "fixtures",
+        "final_results"
+      ],
       "url": "https://github.com/openfootball/world",
       "license": "Public domain dedication as stated by project",
-      "allowed_for_model_training": true,
-      "notes": "Includes selected Asian leagues such as China and Japan; verify season and league coverage before use."
+      "allowed_for_model_training": false,
+      "notes": "Repository README declares a public-domain dedication and lists China Super League/Japan J.League. File-level upstream provenance is not independently established for all seasons; ingest may be used for research staging, but do not train production models until the specific season file's provenance and intended-use permission are reviewed. See openfootball/help issue #80 concerning provenance questions for 2024 J1.",
+      "license_review_status": "pending_file_level_provenance_review"
     },
     {
       "id": "football_data_co_uk",
-      "purpose": ["results", "historical_odds", "match_statistics"],
+      "purpose": [
+        "results",
+        "historical_odds",
+        "match_statistics"
+      ],
       "url": "https://football-data.co.uk/data.php",
       "license": "Private personal betting / academic research only; excludes commercial and AI data-training projects without permission",
       "allowed_for_model_training": false,
