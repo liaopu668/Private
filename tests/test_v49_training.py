@@ -58,7 +58,8 @@ def test_dixon_coles_fit_estimates_rho_and_rates():
         })
     model = fit_dixon_coles_model(rows, maxiter=1200)
     home_rate, away_rate = predict_goal_rates(model, "A", "B")
-    assert model["model"] == "dixon_coles_v1"
+    assert model["model"] == "time_decayed_dixon_coles_v1"
+    assert model["decay_rate_per_day"] == 0.003
     assert -0.15 <= model["rho"] <= 0.15
     assert home_rate > 0 and away_rate > 0
 
