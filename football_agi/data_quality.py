@@ -1,6 +1,7 @@
 """Data quality checks for match and odds datasets."""
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime
+
 
 def _parse_aware_timestamp(value):
     parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -8,26 +9,115 @@ def _parse_aware_timestamp(value):
         raise ValueError("timezone required")
     return parsed
 
+
+def _parse_match_date(value):
+    return date.fromisoformat(str(value))
+
+
+def _valid_nonnegative_integer(value):
+    if value in (None, ""):
+        return False
+    try:
+        number = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return str(value).strip() in (str(number), f"{number}.0") and number >= 0
+
+
 def audit_match_rows(rows):
-    issues, seen = [], set()
+    """Audit normalized match rows; issues are machine-readable and row-indexed."""
+    issues, seen_ids, seen_fixtures = [], set(), {}
+    allowed_statuses = {"finished", "scheduled", "postponed", "cancelled", "abandoned"}
     for i, row in enumerate(rows):
-        key = row.get("match_id")
-        if not key: issues.append({"row": i, "code": "missing_match_id"})
-        elif key in seen: issues.append({"row": i, "code": "duplicate_match_id", "match_id": key})
-        seen.add(key)
-        if not row.get("home_team") or not row.get("away_team"):
+        match_id = str(row.get("match_id", "")).strip()
+        if not match_id:
+            issues.append({"row": i, "code": "missing_match_id"})
+        elif match_id in seen_ids:
+            issues.append({"row": i, "code": "duplicate_match_id", "match_id": match_id})
+        seen_ids.add(match_id)
+
+        league = str(row.get("league_code", row.get("league", ""))).strip()
+        if not league:
+            issues.append({"row": i, "code": "missing_league"})
+        match_date = str(row.get("match_date", "")).strip()
+        try:
+            parsed_date = _parse_match_date(match_date)
+        except (TypeError, ValueError):
+            parsed_date = None
+            issues.append({"row": i, "code": "invalid_match_date", "value": match_date})
+
+        home = str(row.get("home_team", "")).strip()
+        away = str(row.get("away_team", "")).strip()
+        if not home or not away:
             issues.append({"row": i, "code": "missing_team"})
-        if row.get("home_team") == row.get("away_team"):
+        elif home.casefold() == away.casefold():
             issues.append({"row": i, "code": "same_home_away_team"})
-        hg, ag, status = row.get("home_goals"), row.get("away_goals"), row.get("status")
+
+        status = str(row.get("status", "")).strip().lower()
+        if status not in allowed_statuses:
+            issues.append({"row": i, "code": "unknown_match_status", "status": status})
+
+        hg, ag = row.get("home_goals"), row.get("away_goals")
         if status == "finished":
-            try:
-                if int(hg) < 0 or int(ag) < 0: raise ValueError
-            except (TypeError, ValueError):
+            if not _valid_nonnegative_integer(hg) or not _valid_nonnegative_integer(ag):
                 issues.append({"row": i, "code": "invalid_final_score"})
+            else:
+                if int(hg) > 20 or int(ag) > 20:
+                    issues.append({"row": i, "code": "extreme_final_score",
+                                   "home_goals": int(hg), "away_goals": int(ag)})
         elif hg not in ("", None) or ag not in ("", None):
             issues.append({"row": i, "code": "score_present_for_unfinished_match"})
+
+        if parsed_date and league and home and away:
+            fixture_key = (league.casefold(), parsed_date.isoformat(),
+                           home.casefold(), away.casefold())
+            if fixture_key in seen_fixtures:
+                issues.append({"row": i, "code": "duplicate_fixture",
+                               "first_row": seen_fixtures[fixture_key]})
+            else:
+                seen_fixtures[fixture_key] = i
+
+        kickoff = str(row.get("kickoff_utc", "") or "").strip()
+        if kickoff:
+            try:
+                _parse_aware_timestamp(kickoff)
+            except (TypeError, ValueError):
+                issues.append({"row": i, "code": "invalid_or_timezone_missing_kickoff_timestamp"})
+
     return {"rows": len(rows), "issues": issues, "passed": not issues}
+
+
+def summarize_match_coverage(rows):
+    """Summarize date span, finished fixtures and team coverage by league/season."""
+    groups = defaultdict(list)
+    for row in rows:
+        league = str(row.get("league_code", row.get("league", ""))).strip() or "UNKNOWN"
+        season = str(row.get("season", "")).strip() or "UNKNOWN"
+        groups[(league, season)].append(row)
+    summaries = []
+    for (league, season), items in sorted(groups.items()):
+        dates = []
+        teams = set()
+        finished = 0
+        for row in items:
+            try:
+                dates.append(_parse_match_date(row.get("match_date")))
+            except (TypeError, ValueError):
+                pass
+            for key in ("home_team", "away_team"):
+                if row.get(key):
+                    teams.add(str(row[key]).strip())
+            if row.get("status") == "finished":
+                finished += 1
+        summaries.append({
+            "league": league, "season": season, "rows": len(items),
+            "finished_matches": finished, "unique_teams": len(teams),
+            "date_start": min(dates).isoformat() if dates else None,
+            "date_end": max(dates).isoformat() if dates else None,
+            "distinct_match_dates": len(set(dates)),
+        })
+    return summaries
+
 
 def audit_odds_rows(rows):
     issues, grouped = [], defaultdict(list)
