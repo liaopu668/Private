@@ -31,3 +31,22 @@ def test_uefa_parser_preserves_stage_country_codes_and_local_time():
     assert rows[2]["penalty_away_goals"] == 3
     assert all(row["kickoff_utc"] == "" for row in rows)
     assert audit_match_rows(rows)["passed"]
+
+def test_uefa_coverage_counts_extra_time_and_penalties_but_separates_90m_targets():
+    from football_agi.data_quality import summarize_match_coverage
+    rows, _ = parse_uefa_champions_league("""= UEFA Champions League 2025/26
+# Teams 2
+# Matches 3
+  Tue Sep 16 2025
+    18:45 Club A (AAA) v Club B (BBB) 1-0 (0-0)
+  Tue Mar 10
+    21:00 Club B (BBB) v Club A (AAA) 2-1 a.e.t. (1-0, 1-1)
+  Sat May 30
+    18:00 Club A (AAA) v Club B (BBB) 4-3 pen. 1-1 a.e.t. (1-1, 0-1)
+""", "2025-26")
+    summary = summarize_match_coverage(rows, {"competitions": [
+        {"competition_id": "UEFA_CL", "expected_matches_by_season": {"2025-26": 3}}
+    ]})[0]
+    assert summary["completed_results"] == 3
+    assert summary["regular_time_eligible_results"] == 1
+    assert summary["coverage_ratio"] == 1.0
