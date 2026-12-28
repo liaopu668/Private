@@ -623,3 +623,23 @@ PYTHONPATH=. python scripts/fit_league_baseline.py \\
 ```
 
 The cutoff is exclusive. Ensure the CSV's league codes and canonical team names have passed identity/coverage audits. The shrinkage strength is an explicit modeling hyperparameter and must be selected on training/validation data only. V69 does not fetch xG, injuries, lineups, weather or odds, and does not claim improved accuracy or betting returns. The fitted baseline must be evaluated on a later untouched period before use in a forecast pipeline.
+
+
+## V70 — Evidence-grounded reasoning ledger
+
+V70 introduces an auditable reasoning layer that is separate from probability
+calculation. It records evidence provenance, source and observation timestamps,
+confidence, reliability, match phase and scope; manages hypotheses with explicit
+falsification criteria; preserves supporting and contradicting evidence; and
+records inference premises and uncertainty.
+
+Key safeguards:
+- Pre-match ledgers reject lineup-phase and in-play evidence, and reject facts
+  observed after the configured cutoff.
+- Facts, assumptions, inferences and model outputs are distinct evidence kinds.
+- Unknown or conflicting evidence is not silently converted into a fact.
+- Hypothesis evaluation reports both strongest support and strongest counter-
+  evidence; correlated evidence is not naively summed.
+- The ledger does not mutate 1X2 probabilities and does not infer bookmaker intent.
+
+The module is available as `football_agi.reasoning.ReasoningLedger`.
