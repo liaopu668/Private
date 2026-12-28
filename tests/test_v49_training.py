@@ -38,3 +38,44 @@ def test_normalized_loader_keeps_date_only_kickoff_blank(tmp_path):
     rows = load_normalized_matches_csv(path)
     assert rows[0]["match_date"] == "2025-08-10"
     assert rows[0]["kickoff_utc"] is None
+
+
+def test_dixon_coles_fit_estimates_rho_and_rates():
+    from football_agi.poisson_fit import fit_dixon_coles_model, predict_goal_rates
+    rows = []
+    teams = ["A", "B", "C", "D", "E"]
+    for i in range(120):
+        home = teams[i % len(teams)]
+        away = teams[(i * 2 + 1) % len(teams)]
+        if home == away:
+            away = teams[(i + 2) % len(teams)]
+        rows.append({
+            "home_team": home, "away_team": away,
+            "home_goals": (i * 7 + i // 3) % 5,
+            "away_goals": (i * 3 + i // 7) % 4,
+            "status": "finished",
+        })
+    model = fit_dixon_coles_model(rows, maxiter=1200)
+    home_rate, away_rate = predict_goal_rates(model, "A", "B")
+    assert model["model"] == "dixon_coles_v1"
+    assert -0.15 <= model["rho"] <= 0.15
+    assert home_rate > 0 and away_rate > 0
+
+
+def test_validation_temperature_and_blend_fit():
+    from football_agi.calibration import fit_temperature
+    from football_agi.ensemble import fit_model_market_weight
+    model = [[0.7, 0.2, 0.1], [0.1, 0.7, 0.2]] * 15
+    market = [[0.5, 0.3, 0.2], [0.2, 0.5, 0.3]] * 15
+    actual = [0, 1] * 15
+    fitted = fit_temperature(model, actual)
+    blended = fit_model_market_weight(model, market, actual)
+    assert fitted["temperature"] > 0
+    assert 0.0 <= blended["model_weight"] <= 1.0
+    assert fitted["validation_samples"] == 30
+
+
+def test_extra_metrics():
+    from football_agi.metrics import expected_calibration_error, scoreline_topk_accuracy
+    assert 0 <= expected_calibration_error([[0.8, 0.1, 0.1]], [0]) <= 1
+    assert scoreline_topk_accuracy([[[0.5, 0.2], [0.2, 0.1]]], [(0, 0)], k=1) == 1.0
