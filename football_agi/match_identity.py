@@ -32,9 +32,13 @@ def enrich_match_identity(row, resolver=None):
     return enriched
 
 def audit_match_identities(rows, resolver=None):
-    grouped = {}
+    grouped, invalid_rows = {}, []
     for index, row in enumerate(rows):
-        identity = build_match_identity(row, resolver)
+        try:
+            identity = build_match_identity(row, resolver)
+        except (TypeError, ValueError) as exc:
+            invalid_rows.append({"row": index, "error": str(exc)})
+            continue
         grouped.setdefault(identity["match_key"], []).append({
             "row": index, "source_id": row.get("source_id", ""),
             "source_match_id": row.get("source_match_id", row.get("match_id", "")),
@@ -46,4 +50,5 @@ def audit_match_identities(rows, resolver=None):
     return {"rows": len(rows), "unique_match_keys": len(grouped),
             "duplicate_fixture_groups": duplicates,
             "duplicate_fixture_count": sum(len(x["records"]) - 1 for x in duplicates),
-            "passed": not duplicates}
+            "invalid_rows": invalid_rows,
+            "passed": not duplicates and not invalid_rows}
