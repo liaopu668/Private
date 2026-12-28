@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.3",
+  "registry_version": "1.4",
   "sources": [
     {
       "id": "openfootball_football_json",
@@ -10,7 +10,69 @@
       "url": "https://github.com/openfootball/football.json",
       "license": "CC0-1.0 / public domain dedication as stated by project",
       "allowed_for_model_training": true,
-      "notes": "Result/fixture source only. Coverage and update completeness vary by league and season. Match dates may not include kickoff times."
+      "notes": "Result/fixture source only. Coverage and update completeness vary by league and season. Match dates may not include kickoff times.",
+      "staged_files": [
+        {
+          "competition_id": "ENG1",
+          "season": "2025-26",
+          "path": "data/staging/europe/eng1_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ENG1",
+          "season": "2026-27",
+          "path": "data/staging/europe/eng1_2026-27.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2025-26",
+          "path": "data/staging/europe/ger1_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "GER1",
+          "season": "2026-27",
+          "path": "data/staging/europe/ger1_2026-27.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2025-26",
+          "path": "data/staging/europe/esp1_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ESP1",
+          "season": "2026-27",
+          "path": "data/staging/europe/esp1_2026-27.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2025-26",
+          "path": "data/staging/europe/ita1_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "ITA1",
+          "season": "2026-27",
+          "path": "data/staging/europe/ita1_2026-27.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2025-26",
+          "path": "data/staging/europe/fra1_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "FRA1",
+          "season": "2026-27",
+          "path": "data/staging/europe/fra1_2026-27.csv",
+          "training_eligible": true
+        }
+      ]
     },
     {
       "id": "openfootball_world",
@@ -59,7 +121,15 @@
       "url": "https://github.com/openfootball/champions-league",
       "license": "CC0-1.0 (repository LICENSE.md)",
       "allowed_for_model_training": true,
-      "notes": "Dedicated UEFA Champions League Football.TXT source. 2025-26/cl.txt verified with 36 teams and 189 matches. Extra-time and penalty decisions are preserved but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred."
+      "notes": "Dedicated UEFA Champions League Football.TXT source. 2025-26/cl.txt verified with 36 teams and 189 matches. Extra-time and penalty decisions are preserved but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred.",
+      "staged_files": [
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2025-26",
+          "path": "data/staging/europe/uefa_cl_2025-26.csv",
+          "training_eligible": true
+        }
+      ]
     }
   ],
   "policy": {
