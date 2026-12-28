@@ -308,3 +308,21 @@ PYTHONPATH=. python scripts/import_openfootball_batch.py \
 ```
 
 Note: only the 2025-26 UCL path was verified. A 2026-27 UCL source file was not found and is intentionally not listed as available. Do not infer its availability.
+
+
+## V55.0 historical European training data expansion
+
+V55 stages four additional historical seasons (2021-22 through 2024-25) for the five European top flights and UEFA Champions League. The 24 new CSV snapshots are stored under `data/staging/europe/`; source repository blob SHAs, fixture counts and result coverage are recorded in `data/staging/europe/european_historical_2021_2025_import_report.json`.
+
+The five top-flight leagues contribute 7,156 fixture rows across the four seasons. The UCL files contribute 564 rows. Total historical addition: 7,720 fixtures. The 2024-25 Italian Serie A file contains 380 fixture rows but only 370 full-time scores; ten unscored rows remain scheduled and are not targets. Across UCL, extra-time and penalty decisions are retained for audit but excluded from 90-minute target labels. Match dates and local clock strings are preserved; no UTC kickoff time is fabricated.
+
+The historical JSON datasets are declared CC0/public domain by OpenFootball. UCL Football.TXT files are from the dedicated CC0-1.0 Champions League repository. These are result/fixture data only, not bookmaker odds. No historical odds or match-level market features are inferred from them.
+
+Run the audit tests and then build model-specific training rows:
+
+```bash
+PYTHONPATH=. pytest -q
+PYTHONPATH=. python scripts/audit_dataset.py --matches data/staging/europe/eng1_2024-25.csv --catalog data/competition_catalog.json
+```
+
+A season being staged does not by itself prove model readiness. Inspect the historical staging CI checks and coverage report; team aliases, competition identity and time-ordered out-of-sample validation remain separate gates.
