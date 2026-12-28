@@ -643,3 +643,15 @@ Key safeguards:
 - The ledger does not mutate 1X2 probabilities and does not infer bookmaker intent.
 
 The module is available as `football_agi.reasoning.ReasoningLedger`.
+
+
+## V71–V76 — Reasoning and decision pipeline
+
+- **V71 Tactical matchup:** pairs explicitly sourced attacking strengths and defensive vulnerabilities; unmatched or unsupported claims are excluded.
+- **V72 Squad context:** separates confirmed availability/role facts from reported or rumoured information; motivation remains unknown without evidence.
+- **V73 Market reasoning:** describes observed pre-match quote movement and lists alternative causes; it never infers bookmaker intent.
+- **V74 Scenario analysis:** validates caller-supplied scenario weights and exposes their origin; it does not fabricate scenario probabilities.
+- **V75 Adversarial review:** checks missing, stale, future-dated, conflicting and insufficiently sourced evidence; can force abstention.
+- **V76 Decision report:** assembles the evidence ledger, probability input, scenarios and review gate. Statistical probabilities are passed through unchanged.
+
+These are evidence-management and decision-audit components. They are not trained tactical models and do not claim predictive lift until validated on time-separated, licensed data.
