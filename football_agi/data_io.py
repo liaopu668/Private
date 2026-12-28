@@ -31,6 +31,39 @@ def load_matches_csv(path):
     return rows
 
 
+def load_normalized_matches_csv(path):
+    """Load OpenFootball normalized rows without fabricating kickoff timestamps.
+
+    Date-only records keep kickoff_utc=None and retain their source match_date.
+    """
+    required = {"match_id", "league_code", "match_date", "home_team", "away_team",
+                "home_goals", "away_goals", "status"}
+    rows = []
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"missing normalized match columns: {sorted(missing)}")
+        for row in reader:
+            match_date = row["match_date"]
+            # Validate calendar date independently; do not turn it into midnight UTC.
+            datetime.fromisoformat(match_date).date()
+            finished = row["status"] == "finished"
+            rows.append({
+                "match_id": row["match_id"],
+                "league": row["league_code"],
+                "match_date": match_date,
+                "kickoff_utc": parse_utc(row["kickoff_utc"]) if row.get("kickoff_utc", "").strip() else None,
+                "home_team": row["home_team"],
+                "away_team": row["away_team"],
+                "home_goals": int(row["home_goals"]) if finished else None,
+                "away_goals": int(row["away_goals"]) if finished else None,
+                "status": row["status"],
+                "kickoff_time_known": bool(row.get("kickoff_time_known", "").lower() == "true"),
+            })
+    return rows
+
+
 def load_odds_csv(path):
     required = {"match_id", "captured_at_utc", "bookmaker", "market", "phase", "selection", "decimal_odds"}
     grouped = {}
