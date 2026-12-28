@@ -2,6 +2,61 @@
   "registry_version": "1.5",
   "sources": [
     {
+      "id": "football_data_co_uk",
+      "purpose": [
+        "results",
+        "historical_odds",
+        "match_statistics"
+      ],
+      "url": "https://football-data.co.uk/data.php",
+      "license": "Private personal betting / academic research only; excludes commercial and AI data-training projects without permission",
+      "allowed_for_model_training": false,
+      "notes": "Do not ingest into this model's training pipeline unless the provider grants explicit written permission for the intended use."
+    },
+    {
+      "id": "openfootball_champions_league",
+      "purpose": [
+        "fixtures",
+        "final_results"
+      ],
+      "url": "https://github.com/openfootball/champions-league",
+      "license": "CC0-1.0 (repository LICENSE.md)",
+      "allowed_for_model_training": true,
+      "notes": "Dedicated UEFA Champions League Football.TXT source, CC0-1.0. Historical 2021-22 to 2025-26 files staged; extra-time and penalty decisions are retained but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred.",
+      "staged_files": [
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2025-26",
+          "path": "data/staging/europe/uefa_cl_2025-26.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2021-22",
+          "path": "data/staging/europe/uefa_cl_2021-22.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2022-23",
+          "path": "data/staging/europe/uefa_cl_2022-23.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2023-24",
+          "path": "data/staging/europe/uefa_cl_2023-24.csv",
+          "training_eligible": true
+        },
+        {
+          "competition_id": "UEFA_CL",
+          "season": "2024-25",
+          "path": "data/staging/europe/uefa_cl_2024-25.csv",
+          "training_eligible": true
+        }
+      ]
+    },
+    {
       "id": "openfootball_football_json",
       "purpose": [
         "fixtures",
@@ -221,59 +276,25 @@
       ]
     },
     {
-      "id": "football_data_co_uk",
+      "id": "the_odds_api_v4",
       "purpose": [
-        "results",
+        "live_odds",
         "historical_odds",
-        "match_statistics"
+        "bookmaker_market_snapshots"
       ],
-      "url": "https://football-data.co.uk/data.php",
-      "license": "Private personal betting / academic research only; excludes commercial and AI data-training projects without permission",
-      "allowed_for_model_training": false,
-      "notes": "Do not ingest into this model's training pipeline unless the provider grants explicit written permission for the intended use."
-    },
-    {
-      "id": "openfootball_champions_league",
-      "purpose": [
-        "fixtures",
-        "final_results"
-      ],
-      "url": "https://github.com/openfootball/champions-league",
-      "license": "CC0-1.0 (repository LICENSE.md)",
+      "url": "https://the-odds-api.com/liveapi/guides/v4/",
+      "license": "The Odds API Terms and Conditions updated 2026-08-31: permits indefinite storage and use for statistical/ML model training; commercial analytics/UI allowed provided raw odds are not resold or redistributed as a standalone data product.",
       "allowed_for_model_training": true,
-      "notes": "Dedicated UEFA Champions League Football.TXT source, CC0-1.0. Historical 2021-22 to 2025-26 files staged; extra-time and penalty decisions are retained but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred.",
-      "staged_files": [
-        {
-          "competition_id": "UEFA_CL",
-          "season": "2025-26",
-          "path": "data/staging/europe/uefa_cl_2025-26.csv",
-          "training_eligible": true
-        },
-        {
-          "competition_id": "UEFA_CL",
-          "season": "2021-22",
-          "path": "data/staging/europe/uefa_cl_2021-22.csv",
-          "training_eligible": true
-        },
-        {
-          "competition_id": "UEFA_CL",
-          "season": "2022-23",
-          "path": "data/staging/europe/uefa_cl_2022-23.csv",
-          "training_eligible": true
-        },
-        {
-          "competition_id": "UEFA_CL",
-          "season": "2023-24",
-          "path": "data/staging/europe/uefa_cl_2023-24.csv",
-          "training_eligible": true
-        },
-        {
-          "competition_id": "UEFA_CL",
-          "season": "2024-25",
-          "path": "data/staging/europe/uefa_cl_2024-25.csv",
-          "training_eligible": true
-        }
-      ]
+      "license_review_status": "published_terms_reviewed_2026-12-28; subject to no raw-data resale or redistribution",
+      "notes": [
+        "Published terms expressly permit storing data indefinitely and training statistical and machine-learning models.",
+        "Commercial user-facing analytics and derived values are permitted provided the raw odds data are not the primary product sold or redistributed as a standalone feed.",
+        "The current free Starter plan advertises 500 credits/month and does not include historical odds. Historical odds require a paid plan.",
+        "Live odds quota cost is 1 credit per region per market; historical odds cost is 10 credits per region per market.",
+        "The API key is not present in this repository and must be supplied through THE_ODDS_API_KEY secret/environment variable. No live odds have been collected yet.",
+        "Use the provider's API data as a third-party market feed, not as a substitute for direct bookmaker verification. Local gambling and advertising rules remain separate obligations."
+      ],
+      "staged_files": []
     }
   ],
   "policy": {
