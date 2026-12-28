@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from .openfootball_ingest import fetch_openfootball_season, parse_openfootball_payload
 from .openfootball_world_txt import parse_football_txt
+from .openfootball_uefa import parse_uefa_champions_league
 
 def build_season_url(base_url, season, filename):
     if not base_url.startswith("https://raw.githubusercontent.com/openfootball/football.json/"):
@@ -11,10 +12,16 @@ def build_season_url(base_url, season, filename):
 
 def build_competition_url(catalog, competition, season):
     fmt = competition.get("format", "football_json")
-    if fmt == "football_txt":
-        base = competition.get("base_url", "https://raw.githubusercontent.com/openfootball/world/master")
-        if not base.startswith("https://raw.githubusercontent.com/openfootball/world/"):
-            raise ValueError("Football.TXT base URL must point to official openfootball/world raw content")
+    if fmt in ("football_txt", "football_uefa_txt"):
+        if fmt == "football_uefa_txt":
+            default_base = "https://raw.githubusercontent.com/openfootball/champions-league/master"
+            allowed = "https://raw.githubusercontent.com/openfootball/champions-league/"
+        else:
+            default_base = "https://raw.githubusercontent.com/openfootball/world/master"
+            allowed = "https://raw.githubusercontent.com/openfootball/world/"
+        base = competition.get("base_url", default_base)
+        if not base.startswith(allowed):
+            raise ValueError("Football.TXT base URL must point to the configured official OpenFootball repository")
         path = competition["path_template"].format(season=season)
         if path.startswith("/") or ".." in path.split("/"):
             raise ValueError("unsafe source path template")
@@ -28,7 +35,16 @@ def _fetch_world_text(url, timeout=30):
     with urlopen(request, timeout=timeout) as response:
         return response.read().decode("utf-8")
 
-def import_competitions(catalog, seasons, competition_ids=None, fetcher=None, text_fetcher=_fetch_world_text):
+def _fetch_uefa_text(url, timeout=30):
+    if not url.startswith("https://raw.githubusercontent.com/openfootball/champions-league/"):
+        raise ValueError("only official OpenFootball Champions League raw content is allowed")
+    request = Request(url, headers={"User-Agent": "Football-AGI-research/1.0"})
+    with urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8")
+
+
+def import_competitions(catalog, seasons, competition_ids=None, fetcher=None,
+                        text_fetcher=_fetch_world_text, uefa_text_fetcher=_fetch_uefa_text):
     selected, rows, report = set(competition_ids or []), [], []
     for competition in catalog.get("competitions", []):
         if selected and competition["competition_id"] not in selected:
@@ -43,11 +59,17 @@ def import_competitions(catalog, seasons, competition_ids=None, fetcher=None, te
                     payload = fetcher(url)
                 elif fmt == "football_txt":
                     payload = text_fetcher(url)
+                elif fmt == "football_uefa_txt":
+                    payload = uefa_text_fetcher(url)
                 else:
                     payload = fetch_openfootball_season(url)
                 if fmt == "football_txt":
                     imported = parse_football_txt(payload, competition["openfootball_file"], season,
                         source_id=competition.get("source_id", "openfootball_world"))
+                elif fmt == "football_uefa_txt":
+                    imported, metadata = parse_uefa_champions_league(payload, season,
+                        source_id=competition.get("source_id", "openfootball_champions_league"))
+                    item.update(metadata)
                 else:
                     imported = parse_openfootball_payload(payload, competition["openfootball_file"], season,
                         source_id=competition.get("source_id", catalog.get("source_id", "openfootball_football_json")))
