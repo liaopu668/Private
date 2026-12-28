@@ -34,7 +34,7 @@ def test_market_alignment_uses_only_pre_kickoff_matching_bookmaker_phase():
     ]
     aligned = align_market_rows([match], snapshots, "BookA", "closing")
     assert "m1" in aligned
-    assert aligned["m1"][0] == pytest.approx(2/2.0 / (1/2.0 + 1/3.0 + 1/4.0))
+    assert aligned["m1"][0] == pytest.approx((1/2.0) / (1/2.0 + 1/3.0 + 1/4.0))
 
 
 def test_market_alignment_excludes_date_only_kickoff():
