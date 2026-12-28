@@ -97,7 +97,7 @@ def test_v82_requires_new_phase_ledger_and_current_phase_prediction():
                                 prediction, ledger, [ev()], [])
     assert report["phase_isolated"] is True
     assert report["probabilities_1x2"] == [.5,.25,.25]
-    assert report["decision_status"] == "abstain"  # no independent source/review gate
+    assert report["decision_status"] == "reviewable"  # source is present; no bet recommendation implied
 
     stale_prediction = PhasePrediction("m1", "pre_match", "2026-12-28T10:00:00Z", (.5,.25,.25))
     with pytest.raises(ValueError):
