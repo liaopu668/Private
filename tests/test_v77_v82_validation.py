@@ -28,6 +28,10 @@ def test_v77_source_registry_separates_storage_from_training_rights():
     assert out["training_eligible_count"] == 0
     denied = ingest_evidence([ev(source="unknown")], policy, "pre_match", KICKOFF)
     assert denied["quarantined_count"] == 1
+    mismatched = {"official": EvidenceSourcePolicy(
+        "different_source", "tier_1", .95, True, True)}
+    rejected = ingest_evidence([ev()], mismatched, "pre_match", KICKOFF)
+    assert rejected["quarantined_count"] == 1
 
 
 def test_v77_future_and_later_phase_evidence_quarantined():
@@ -98,6 +102,10 @@ def test_v82_requires_new_phase_ledger_and_current_phase_prediction():
     assert report["phase_isolated"] is True
     assert report["probabilities_1x2"] == [.5,.25,.25]
     assert report["decision_status"] == "reviewable"  # source is present; no bet recommendation implied
+
+    with pytest.raises(ValueError, match="duplicate evidence_id"):
+        build_phase_report("m1", KICKOFF, "pre_match", cutoff,
+                           prediction, ledger, [ev(), ev()], [])
 
     stale_prediction = PhasePrediction("m1", "pre_match", "2026-12-28T10:00:00Z", (.5,.25,.25))
     with pytest.raises(ValueError):
