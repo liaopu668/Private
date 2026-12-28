@@ -14,7 +14,7 @@ _DATE_LINE = re.compile(
 _MATCH_LINE = re.compile(
     r"^\s{4,}(?:(\d{1,2}:\d{2})\s+)?(.+?)\s+v\s+(.+?)\s*$"
 )
-_ROUND_LINE = re.compile(r"^\\s*▪\\s*(Matchday\\s+\\d+|Round\\s+\\d+)\\s*$", re.I)
+_ROUND_LINE = re.compile(r"^\s*▪\s*(Matchday\s+\d+|Round\s+\d+)\s*$", re.I)
 _SCORE_END = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\([^)]*\))?\s*$")
 _MONTHS = {name: number for number, name in enumerate(
     ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
