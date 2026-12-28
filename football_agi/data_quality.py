@@ -18,7 +18,7 @@ def _valid_nonnegative_integer(value):
 
 def audit_match_rows(rows):
     issues, seen_ids, seen_fixtures = [], set(), {}
-    allowed_statuses = {"finished", "scheduled", "postponed", "cancelled", "abandoned"}
+    allowed_statuses = {"finished", "finished_extra_time", "finished_penalties", "scheduled", "postponed", "cancelled", "abandoned"}
     for i, row in enumerate(rows):
         match_id = str(row.get("match_id", "")).strip()
         if not match_id: issues.append({"row":i,"code":"missing_match_id"})
@@ -68,7 +68,7 @@ def summarize_match_coverage(rows, catalog=None):
     summaries=[]
     for (league,season),items in sorted(groups.items()):
         dates,teams,rounds=[],set(),defaultdict(int)
-        finished=scheduled=postponed=missing_rounds=0
+        finished=extra_time=penalties=scheduled=postponed=missing_rounds=0
         unique_fixtures=set()
         for row in items:
             try: dates.append(_parse_match_date(row.get("match_date")))
@@ -77,6 +77,8 @@ def summarize_match_coverage(rows, catalog=None):
                 if row.get(key): teams.add(str(row[key]).strip())
             status=str(row.get("status","")).lower()
             if status=="finished": finished+=1
+            elif status=="finished_extra_time": extra_time+=1
+            elif status=="finished_penalties": penalties+=1
             elif status=="scheduled": scheduled+=1
             elif status=="postponed": postponed+=1
             if row.get("match_date") and row.get("home_team") and row.get("away_team"):
@@ -93,6 +95,9 @@ def summarize_match_coverage(rows, catalog=None):
                 break
         summaries.append({
             "league":league,"season":season,"rows":len(items),"finished_matches":finished,
+            "extra_time_results":extra_time,"penalty_results":penalties,
+            "completed_results":finished+extra_time+penalties,
+            "regular_time_eligible_results":finished,
             "scheduled_matches":scheduled,"postponed_matches":postponed,
             "unique_fixtures":len(unique_fixtures),
             "unique_teams":len(teams),"expected_teams":expected_teams,
@@ -101,7 +106,7 @@ def summarize_match_coverage(rows, catalog=None):
             "round_coverage_available":bool(rounds),"reported_rounds":len(rounds),
             "round_match_counts":dict(sorted(rounds.items())),
             "matches_without_round_label":missing_rounds,"expected_matches":expected_count,
-            "coverage_ratio":finished/expected_count if expected_count else None})
+            "coverage_ratio":(finished+extra_time+penalties)/expected_count if expected_count else None})
     return summaries
 
 def audit_odds_rows(rows):
