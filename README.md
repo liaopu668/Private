@@ -163,3 +163,18 @@ print(summarize_1x2(matrix), "rho=", model["rho"])
 ```
 
 Fit temperature and blend weight using only `splits["validation"]` forecasts and labels. Do not use the final test period to choose either parameter. After tuning, evaluate once on the untouched test period and report sample count alongside Log Loss, Brier, accuracy, ECE and scoreline Top-1/Top-3. The synthetic tests validate software behavior only; they are not evidence of real-world predictive skill or profitability.
+
+
+### V49.1 end-to-end chronological training command
+
+The CLI filters to one competition, splits completed fixtures by calendar date, fits Dixon-Coles only on the training period, fits scalar temperature only on validation forecasts, and evaluates once on the untouched test period:
+
+```bash
+PYTHONPATH=. python scripts/train_model.py \
+  --matches data/matches_batch.csv \
+  --league ENG1 \
+  --model-out artifacts/eng1_dc_model.json \
+  --report-out artifacts/eng1_test_report.json
+```
+
+The command requires at least 60 completed matches in the selected competition and at least 20 matches in both train and validation splits. It reports test 1X2 accuracy, Log Loss, Brier, ECE and scoreline Top-1/Top-3, with sample counts and split date boundaries. The scoreline matrix is not temperature-adjusted; temperature calibration is applied to 1X2 probabilities. This is an initial research pipeline: it does not yet include market odds, rolling-origin re-training, time-decay weighting, hierarchical league priors or a separate scoreline calibration layer.
