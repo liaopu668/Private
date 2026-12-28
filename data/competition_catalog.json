@@ -42,6 +42,8 @@
   "notes": [
     "Catalog entries are candidate paths, not proof that every season file exists.",
     "Verify HTTP availability, coverage, team naming and source licence before each import.",
-    "No historical odds are included in this catalog."
-  ]
+    "No historical odds are included in this catalog.",
+    "Batch importer constructs URLs from base_url, season and openfootball_file. Failed or missing season files are written to the import report; no coverage is assumed."
+  ],
+  "base_url": "https://raw.githubusercontent.com/openfootball/football.json/master"
 }
