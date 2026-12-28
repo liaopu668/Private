@@ -101,19 +101,24 @@ def _forecast(model, matches):
     return probabilities, score_matrices, actual, actual_scores
 
 
-def _metrics(probabilities, score_matrices, actual, actual_scores, temperature):
-    calibrated = [temperature_scale(row, temperature) for row in probabilities]
-    predicted = [max(range(3), key=row.__getitem__) for row in calibrated]
+def _probability_metrics(probabilities, actual):
+    predicted = [max(range(3), key=row.__getitem__) for row in probabilities]
     return {
         "n": len(actual),
-        "temperature": temperature,
         "accuracy_1x2": accuracy(predicted, actual),
-        "log_loss_1x2": log_loss(calibrated, actual),
-        "brier_1x2": multiclass_brier(calibrated, actual),
-        "ece_1x2": expected_calibration_error(calibrated, actual),
-        "scoreline_top1": scoreline_topk_accuracy(score_matrices, actual_scores, 1),
-        "scoreline_top3": scoreline_topk_accuracy(score_matrices, actual_scores, 3),
+        "log_loss_1x2": log_loss(probabilities, actual),
+        "brier_1x2": multiclass_brier(probabilities, actual),
+        "ece_1x2": expected_calibration_error(probabilities, actual),
     }
+
+
+def _metrics(probabilities, score_matrices, actual, actual_scores, temperature):
+    calibrated = [temperature_scale(row, temperature) for row in probabilities]
+    report = _probability_metrics(calibrated, actual)
+    report["temperature"] = temperature
+    report["scoreline_top1"] = scoreline_topk_accuracy(score_matrices, actual_scores, 1)
+    report["scoreline_top3"] = scoreline_topk_accuracy(score_matrices, actual_scores, 3)
+    return report
 
 
 def evaluate_competition(root, registry, aliases_path, competition_id,
@@ -151,6 +156,22 @@ def evaluate_competition(root, registry, aliases_path, competition_id,
         test_p, test_scores, test_y, test_actual_scores,
         calibration["temperature"]
     )
+    train_labels = [
+        0 if int(row["home_goals"]) > int(row["away_goals"]) else
+        1 if int(row["home_goals"]) == int(row["away_goals"]) else 2
+        for row in splits["train"]
+    ]
+    class_counts = [train_labels.count(i) for i in range(3)]
+    baseline_prob = tuple((count + 1) / (len(train_labels) + 3) for count in class_counts)
+    baseline_metrics = _probability_metrics([baseline_prob] * len(test_y), test_y)
+    model_vs_baseline = {
+        "accuracy_delta_model_minus_baseline":
+            test_metrics["accuracy_1x2"] - baseline_metrics["accuracy_1x2"],
+        "log_loss_improvement_baseline_minus_model":
+            baseline_metrics["log_loss_1x2"] - test_metrics["log_loss_1x2"],
+        "brier_improvement_baseline_minus_model":
+            baseline_metrics["brier_1x2"] - test_metrics["brier_1x2"],
+    }
     return {
         "competition_id": competition_id,
         "status": "success",
@@ -164,7 +185,13 @@ def evaluate_competition(root, registry, aliases_path, competition_id,
         "validation_matches": len(splits["validation"]),
         "test_matches": len(splits["test"]),
         "validation_temperature_fit": calibration,
-        "untouched_test": test_metrics,
+        "untouched_test": {
+            "dixon_coles": test_metrics,
+            "train_frequency_baseline": baseline_metrics,
+            "baseline_class_probabilities": list(baseline_prob),
+            "model_vs_baseline": model_vs_baseline,
+        },
+        "market_comparison": "not_available_no_historical_odds",
         "model": {
             "name": model["model"],
             "rho": model["rho"],
