@@ -273,4 +273,13 @@ The identity key does not infer that a postponed fixture and its later reschedul
 
 ### V53 source completeness warning for 2025 Asian seasons
 
-A direct scan of the upstream 2025 Football.TXT files found all declared fixture rows (CSL 240; J1 380), but only 79 CSL fixtures and 136 J1 fixtures currently contain full-time scores in those files; the remaining entries are largely schedule-only. These files therefore must not be treated as complete historical result seasons or used as a full-season training set. The catalog records the declared season totals so the audit can expose result coverage ratios after import. This is a source snapshot observation, not a claim that these records have been imported into this repository.
+A direct scan of the upstream 2025 Football.TXT files found all declared fixture rows (CSL 240; J1 380), but only 79 CSL fixtures and 136 J1 fixtures currently contain full-time scores in those files; the remaining entries are largely schedule-only. These files therefore must not be treated as complete historical result seasons or used as a full-season training set. The catalog records the declared season totals so the audit can expose result coverage ratios after import. This is a source snapshot observation. The two CSV files are staged under `data/staging/` with an import report; they are not approved for model training.
+
+
+### Staged 2025 Asian datasets
+
+- `data/staging/openfootball_world_csl1_2025.csv`: 240 fixtures; 79 finished, 160 scheduled, 1 postponed; 32.92% result coverage.
+- `data/staging/openfootball_world_jpn1_2025.csv`: 380 fixtures; 136 finished, 244 scheduled; 35.79% result coverage.
+- `data/staging/openfootball_world_2025_import_report.json`: source blob SHAs, row counts, date spans and staging status.
+
+Both files preserve source line numbers, matchday labels and local clock strings. UTC kickoff fields remain blank. The CI suite audits row integrity, canonical fixture uniqueness and the configured season coverage. The source registry explicitly blocks these files from model training pending file-level provenance review.
