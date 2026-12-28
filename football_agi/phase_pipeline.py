@@ -38,7 +38,13 @@ def build_phase_report(match_id, kickoff_utc, phase, cutoff, prediction,
         raise ValueError("pre-kickoff phase cutoff must be before kickoff")
     if phase == "in_play" and cutoff_dt < kickoff:
         raise ValueError("in-play cutoff cannot precede kickoff")
+    ledger_evidence_ids = {item.evidence_id for item in ledger.evidence.values()}
+    supplied_evidence_ids = {item.evidence_id for item in evidence}
+    if ledger_evidence_ids != supplied_evidence_ids:
+        raise ValueError("phase evidence must exactly match the phase ledger")
     for item in evidence:
+        if _timestamp(item.source_timestamp, "source_timestamp") > cutoff_dt:
+            raise ValueError("phase source timestamp exceeds cutoff")
         if _timestamp(item.observed_at, "observed_at") > cutoff_dt:
             raise ValueError("phase evidence observed after cutoff")
         if phase == "pre_match" and item.phase != "pre_match":
