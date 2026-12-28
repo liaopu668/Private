@@ -4,7 +4,6 @@
   "source_id": "openfootball_world",
   "training_eligible": false,
   "license_review_status": "pending_file_level_provenance_review",
-  "generated_at_utc": "2026-12-28",
   "datasets": [
     {
       "competition_id": "CSL1",
@@ -42,5 +41,6 @@
       "local_time_preserved": true,
       "kickoff_utc_fabricated": false
     }
-  ]
+  ],
+  "generated_on_utc": "2026-12-28"
 }
