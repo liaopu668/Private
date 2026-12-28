@@ -70,3 +70,21 @@ def test_excludes_market_snapshot_outside_skew_window():
                                          max_skew_seconds=300)
     assert result["features"] == []
     assert "totals" in result["exclusions"][0]["missing_markets"]
+
+
+def test_uses_latest_1x2_snapshot_as_single_anchor():
+    rows = _rows()
+    rows.extend([
+        {"match_id": "m1", "bookmaker": "bk1", "market": "1x2",
+         "phase": "observed", "captured_at_utc": "2026-12-28T08:10:00Z",
+         "selection": "H", "decimal_odds": 1.95},
+        {"match_id": "m1", "bookmaker": "bk1", "market": "1x2",
+         "phase": "observed", "captured_at_utc": "2026-12-28T08:10:00Z",
+         "selection": "D", "decimal_odds": 3.5},
+        {"match_id": "m1", "bookmaker": "bk1", "market": "1x2",
+         "phase": "observed", "captured_at_utc": "2026-12-28T08:10:00Z",
+         "selection": "A", "decimal_odds": 4.1},
+    ])
+    result = build_cross_market_features(rows, {"m1": "2026-12-28T10:00:00Z"})
+    assert len(result["features"]) == 1
+    assert result["features"][0]["anchor_at_utc"] == "2026-12-28T08:10:00Z"
