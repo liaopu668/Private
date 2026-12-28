@@ -2,10 +2,17 @@
 import argparse
 import csv
 import json
+import re
 from collections import defaultdict, Counter
 from pathlib import Path
 
 from football_agi.team_names import TeamNameResolver, normalize_team_name
+
+
+def _season_from_filename(filename):
+    """Infer a season label only from an explicit season token in the source filename."""
+    match = re.search(r"(?<!\\d)((?:19|20)\\d{2}-(?:\\d{2}|\\d{4})|(?:19|20)\\d{2})(?!\\d)", filename)
+    return match.group(1) if match else ""
 
 
 def scan_team_names(input_dir, aliases_path):
@@ -21,6 +28,7 @@ def scan_team_names(input_dir, aliases_path):
     for path in files:
         if path.name.endswith("_template.csv"):
             continue
+        filename_season = _season_from_filename(path.stem)
         with path.open(newline="", encoding="utf-8-sig") as handle:
             for row in csv.DictReader(handle):
                 total_rows += 1
@@ -33,7 +41,7 @@ def scan_team_names(input_dir, aliases_path):
                     group["normalized_key"] = key
                     group["observed_names"][name] += 1
                     group["competitions"].add(row.get("competition_id") or row.get("league_code") or "")
-                    group["seasons"].add(row.get("season") or "")
+                    group["seasons"].add(row.get("season") or filename_season)
                     group["sources"].add(row.get("source_id") or "")
     registry, unresolved = [], []
     for key, group in sorted(groups.items()):
@@ -48,6 +56,10 @@ def scan_team_names(input_dir, aliases_path):
             "competitions": sorted(x for x in group["competitions"] if x),
             "seasons": sorted(x for x in group["seasons"] if x),
             "sources": sorted(x for x in group["sources"] if x),
+            "identity_note": ("explicit alias mapping exists for every observed name" if all(
+                resolver.resolve(name) != name or normalize_team_name(name) in resolver.aliases
+                for name in names
+            ) else "one or more observed names require manual identity review"),
             "explicitly_resolved": all(resolver.resolve(name) != name or
                                        normalize_team_name(name) in resolver.aliases
                                        for name in names)
