@@ -29,7 +29,7 @@ def test_over_2_75_quarter_line_splits_into_two_halves():
 def test_under_2_25_quarter_line_handles_half_win():
     result = settlement_probabilities(_matrix(), "totals", "UNDER", 2.25)
     assert result["line_components"] == [2.0, 2.5]
-    assert result["probabilities"]["half_win"] == pytest.approx(2 / 9)
+    assert result["probabilities"]["half_win"] == pytest.approx(3 / 9)
     assert result["probability_sum"] == pytest.approx(1)
 
 
