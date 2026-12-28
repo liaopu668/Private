@@ -29,6 +29,7 @@ def test_builder_canonicalizes_aliases_and_excludes_extra_time(tmp_path):
         ("2024-01-05", "Beta FC", "Gamma FC", 1, 2, "finished"),
         ("2024-01-06", "Gamma FC", "Alpha FC", 3, 2, "finished"),
         ("2024-01-07", "Alpha FC", "Delta FC", 2, 0, "finished_extra_time"),
+        ("2024-01-08", "Alpha FC", "Gamma FC", "", "", "scheduled"),
     ]
     for i, (day, home, away, hg, ag, status) in enumerate(fixtures):
         rows.append({"match_id": f"m{i}", "source_id": "test", "competition_id": "TEST",
@@ -37,6 +38,7 @@ def test_builder_canonicalizes_aliases_and_excludes_extra_time(tmp_path):
     write_csv(data / "sample.csv", rows)
     features, report = build_dataset(data, aliases, min_prior_matches=1)
     assert report["status_counts"]["finished_extra_time"] == 1
+    assert report["status_counts"]["scheduled"] == 1
     assert all(row["target_1x2"] in (0, 1, 2) for row in features)
     assert all("Delta FC" not in (row["home_team"], row["away_team"]) for row in features)
     assert report["identity_audit"]["passed"]
