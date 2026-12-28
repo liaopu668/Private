@@ -189,6 +189,8 @@ def main():
                         default=["ENG1", "GER1", "ESP1", "ITA1", "FRA1", "UEFA_CL"])
     parser.add_argument("--decay-rate-per-day", type=float, default=0.003)
     parser.add_argument("--out", default="/tmp/football_historical_evaluation.json")
+    parser.add_argument("--minimum-successes", type=int, default=1,
+                        help="minimum number of competitions that must complete successfully")
     parser.add_argument("--allow-partial", action="store_true",
                         help="record per-competition failures without failing the process")
     args = parser.parse_args()
@@ -228,6 +230,8 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if successful < args.minimum_successes:
+        raise SystemExit(f"only {successful} competitions succeeded; require {args.minimum_successes}")
     if not args.allow_partial and successful != len(reports):
         raise SystemExit(1)
 
