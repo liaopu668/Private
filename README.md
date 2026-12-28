@@ -1,6 +1,6 @@
 # Football AGI
 
-Research-grade football forecasting scaffold. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
+Research-grade football forecasting scaffold. V53.0 adds canonical fixture identity, Unicode-safe team normalization and season coverage audits. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
 
 ## Implemented
 
