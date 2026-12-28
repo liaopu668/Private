@@ -21,15 +21,15 @@ def test_over_2_5_settlement_has_win_push_loss_mass():
 def test_over_2_75_quarter_line_splits_into_two_halves():
     result = settlement_probabilities(_matrix(), "totals", "OVER", 2.75)
     assert result["line_components"] == [2.5, 3.0]
-    assert result["probabilities"]["half_win"] == pytest.approx(1 / 9)
-    assert result["probabilities"]["full_win"] == pytest.approx(2 / 9)
+    assert result["probabilities"]["half_win"] == pytest.approx(2 / 9)
+    assert result["probabilities"]["full_win"] == pytest.approx(1 / 9)
     assert result["probabilities"]["full_loss"] == pytest.approx(6 / 9)
 
 
-def test_under_2_25_quarter_line_handles_half_loss():
+def test_under_2_25_quarter_line_handles_half_win():
     result = settlement_probabilities(_matrix(), "totals", "UNDER", 2.25)
     assert result["line_components"] == [2.0, 2.5]
-    assert result["probabilities"]["half_loss"] == pytest.approx(2 / 9)
+    assert result["probabilities"]["half_win"] == pytest.approx(2 / 9)
     assert result["probability_sum"] == pytest.approx(1)
 
 
@@ -37,7 +37,7 @@ def test_asian_handicap_home_minus_quarter_line():
     result = settlement_probabilities(_matrix(), "asian_handicap", "HOME", -0.25)
     assert result["line_components"] == [-0.5, 0.0]
     assert result["probabilities"]["half_loss"] > 0
-    assert result["probabilities"]["half_win"] > 0
+    assert result["probabilities"]["half_win"] == 0
     assert result["probability_sum"] == pytest.approx(1)
 
 
