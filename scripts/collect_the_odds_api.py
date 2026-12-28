@@ -79,7 +79,7 @@ def main():
         "issues": normalized["issues"],
         "raw_file": str(raw_path), "normalized_file": str(rows_path),
         "phase_policy": "observed only; no inferred official opening/live/closing labels",
-        "license_status": "review_required; not eligible for training until provider terms and intended use are cleared",
+        "license_status": "published_terms_reviewed_2026-12-28; storage and statistical/ML training permitted subject to no raw-data resale or redistribution",
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
