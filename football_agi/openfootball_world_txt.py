@@ -14,6 +14,7 @@ _DATE_LINE = re.compile(
 _MATCH_LINE = re.compile(
     r"^\s{4,}(?:(\d{1,2}:\d{2})\s+)?(.+?)\s+v\s+(.+?)\s*$"
 )
+_ROUND_LINE = re.compile(r"^\\s*▪\\s*(Matchday\\s+\\d+|Round\\s+\\d+)\\s*$", re.I)
 _SCORE_END = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\([^)]*\))?\s*$")
 _MONTHS = {name: number for number, name in enumerate(
     ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -30,8 +31,13 @@ def parse_football_txt(text, league_code, season, source_id="openfootball_world"
         raise ValueError("World Football.TXT seasons must start with a calendar year") from exc
 
     current_date = None
+    current_round = ""
     rows = []
     for line_number, line in enumerate(text.splitlines(), start=1):
+        round_match = _ROUND_LINE.match(line)
+        if round_match:
+            current_round = round_match.group(1)
+            continue
         date_match = _DATE_LINE.match(line)
         if date_match:
             month_name, day, year = date_match.groups()
@@ -79,7 +85,7 @@ def parse_football_txt(text, league_code, season, source_id="openfootball_world"
             "home_goals": home_goals,
             "away_goals": away_goals,
             "status": status,
-            "round": "",
+            "round": current_round,
             "local_time": local_time or "",
             "kickoff_utc": "",
             "kickoff_time_known": "false",
