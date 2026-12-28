@@ -56,7 +56,13 @@ def test_training_features_exclude_same_day_results():
         {"match_id": "same-day-2", "match_date": "2026-01-04", "home_team": "A", "away_team": "R",
          "home_goals": 0, "away_goals": 0, "status": "finished"}
     ]
-    rows = build_1x2_training_rows(matches, min_prior_matches=0)
+    matches.extend([
+        {"match_id": "q-prior", "match_date": "2026-01-01", "home_team": "Q", "away_team": "P",
+         "home_goals": 1, "away_goals": 0, "status": "finished"},
+        {"match_id": "r-prior", "match_date": "2026-01-02", "home_team": "R", "away_team": "S",
+         "home_goals": 0, "away_goals": 0, "status": "finished"},
+    ])
+    rows = build_1x2_training_rows(matches, min_prior_matches=1)
     same_day = [row for row in rows if row["match_date"] == "2026-01-04"]
     assert len(same_day) == 2
     assert all(row["home_prior_games"] == 3 for row in same_day)
