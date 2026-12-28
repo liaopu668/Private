@@ -45,10 +45,12 @@ def load_normalized_matches_csv(path):
         if missing:
             raise ValueError(f"missing normalized match columns: {sorted(missing)}")
         for row in reader:
-            match_date = row["match_date"]
-            # Validate calendar date independently; do not turn it into midnight UTC.
+            if not row or not any(str(value or "").strip() for value in row.values()):
+                continue
+            match_date = str(row["match_date"]).strip()
             datetime.fromisoformat(match_date).date()
-            finished = row["status"] == "finished"
+            status = str(row["status"]).strip().lower()
+            finished = status == "finished"
             rows.append({
                 "match_id": row["match_id"],
                 "league": row["league_code"],
@@ -58,7 +60,7 @@ def load_normalized_matches_csv(path):
                 "away_team": row["away_team"],
                 "home_goals": int(row["home_goals"]) if finished else None,
                 "away_goals": int(row["away_goals"]) if finished else None,
-                "status": row["status"],
+                "status": status,
                 "kickoff_time_known": bool(row.get("kickoff_time_known", "").lower() == "true"),
             })
     return rows
