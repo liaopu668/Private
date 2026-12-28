@@ -178,3 +178,22 @@ PYTHONPATH=. python scripts/train_model.py \
 ```
 
 The command requires at least 60 completed matches in the selected competition and at least 20 matches in both train and validation splits. It reports test 1X2 accuracy, Log Loss, Brier, ECE and scoreline Top-1/Top-3, with sample counts and split date boundaries. The scoreline matrix is not temperature-adjusted; temperature calibration is applied to 1X2 probabilities. This is an initial research pipeline: it does not yet include market odds, rolling-origin re-training, time-decay weighting, hierarchical league priors or a separate scoreline calibration layer.
+
+
+## V50.0 time-decayed Dixon-Coles and rolling-origin folds
+
+V50.0 adds exponential recency weighting to the Dixon-Coles weighted log-likelihood. The default decay rate is 0.003 per calendar day; weights are normalized to mean one so the ridge penalty remains on a comparable scale. The reference date defaults to the latest training match date, or can be set explicitly to a training cutoff. Date-only records remain calendar dates; no synthetic kickoff time is introduced. Set `decay_rate_per_day=0` for the unweighted estimator. The fitted artifact records the decay rate, reference date and effective sample size. The decay rate is a model-selection parameter: choose it using rolling validation only, never the final holdout.
+
+A rolling-origin splitter creates expanding training windows and forward test windows, strictly enforcing training dates before test start and keeping same-date fixtures together:
+
+```python
+from football_agi.temporal_split import rolling_origin_splits
+folds = rolling_origin_splits(
+    matches,
+    test_start_dates=["2025-01-01", "2025-02-01", "2025-03-01"],
+    test_window_days=28,
+    min_train_matches=20,
+)
+```
+
+These folds are a leakage-control primitive. A valid performance claim still requires real, identity-resolved historical data, pre-match timestamps for market features, and evaluation over multiple untouched forward windows. The default decay rate is a starting hyperparameter, not a claimed optimum.
