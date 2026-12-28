@@ -1,6 +1,6 @@
 # Football AGI
 
-Research-grade football forecasting scaffold. V54.0 adds verified European league and UEFA Champions League source ingestion, season staging and extra-time/penalty result separation. V53.0 adds canonical fixture identity, Unicode-safe team normalization and season coverage audits. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
+Research-grade football forecasting scaffold. V58.0 adds filename-based season fallback for registry audits and makes explicit alias resolution semantics testable. V54.0 adds verified European league and UEFA Champions League source ingestion, season staging and extra-time/penalty result separation. V53.0 adds canonical fixture identity, Unicode-safe team normalization and season coverage audits. V51.0 strengthens match integrity auditing, league-season coverage reporting and optional team-alias review. This remains an engineering baseline, not a validated betting system.
 
 ## Implemented
 
@@ -357,3 +357,17 @@ PYTHONPATH=. python scripts/audit_team_registry.py \
 ```
 
 Review `unresolved_review_queue` against source documentation before adding aliases. Then rerun the V56 dataset builder. The identity registry is an audit artifact, not an assertion that similarly named clubs are the same legal entity.
+
+
+## V58.0 team registry audit hardening
+
+V58 corrects the alias-review test semantics: a name explicitly listed in the alias registry is considered explicitly resolved, while a similar-looking name not present in that registry remains unresolved. The registry scanner now infers a missing season label only when the staged filename contains an explicit season token (for example, `eng1_2021-22.csv`); a season value in the CSV always takes precedence. No club identities are inferred from fuzzy similarity, and no source IDs or competition IDs are fabricated.
+
+Run the audit:
+
+```bash
+PYTHONPATH=. python scripts/audit_team_registry.py \\
+  --input-dir data/staging/europe \\
+  --aliases data/team_aliases.json \\
+  --out data/processed/team_identity_audit.json
+```
