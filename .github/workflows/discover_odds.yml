@@ -24,14 +24,14 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Discover provider sport keys
         env:
-          THE_ODDS_API_KEY: \${{ secrets.THE_ODDS_API_KEY }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
           if [ -z "$THE_ODDS_API_KEY" ]; then
             echo "::error::Add THE_ODDS_API_KEY under repository Settings > Secrets and variables > Actions."
             exit 1
           fi
           EXTRA_ARGS=""
-          if [ "\${{ inputs.include_inactive }}" = "true" ]; then
+          if [ "${{ inputs.include_inactive }}" = "true" ]; then
             EXTRA_ARGS="--all"
           fi
           PYTHONPATH=. python scripts/discover_the_odds_api_sports.py $EXTRA_ARGS \
