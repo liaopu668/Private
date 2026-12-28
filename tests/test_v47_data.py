@@ -55,3 +55,36 @@ def test_training_features_exclude_same_day_results():
     same_day = [row for row in rows if row["match_date"] == "2026-01-04"]
     assert len(same_day) == 2
     assert all(row["home_prior_games"] == 3 for row in same_day)
+
+
+def test_match_audit_detects_duplicate_fixture_and_bad_dates_and_status():
+    rows = [
+        {"match_id": "m1", "league_code": "ENG1", "match_date": "2026-01-01",
+         "home_team": "A", "away_team": "B", "status": "finished",
+         "home_goals": "2", "away_goals": "1", "kickoff_utc": ""},
+        {"match_id": "m2", "league_code": "ENG1", "match_date": "2026-01-01",
+         "home_team": "A", "away_team": "B", "status": "finished",
+         "home_goals": "1", "away_goals": "0", "kickoff_utc": ""},
+        {"match_id": "m3", "league_code": "ENG1", "match_date": "2026-02-30",
+         "home_team": "C", "away_team": "D", "status": "mystery",
+         "home_goals": "", "away_goals": "", "kickoff_utc": ""},
+    ]
+    result = audit_match_rows(rows)
+    codes = {issue["code"] for issue in result["issues"]}
+    assert {"duplicate_fixture", "invalid_match_date", "unknown_match_status"} <= codes
+    assert not result["passed"]
+
+
+def test_match_coverage_reports_league_season_date_span():
+    from football_agi.data_quality import summarize_match_coverage
+    rows = [
+        {"league_code": "ENG1", "season": "2025-26", "match_date": "2025-08-10",
+         "home_team": "A", "away_team": "B", "status": "finished"},
+        {"league_code": "ENG1", "season": "2025-26", "match_date": "2025-08-17",
+         "home_team": "C", "away_team": "D", "status": "scheduled"},
+    ]
+    result = summarize_match_coverage(rows)
+    assert result[0]["finished_matches"] == 1
+    assert result[0]["unique_teams"] == 4
+    assert result[0]["date_start"] == "2025-08-10"
+    assert result[0]["date_end"] == "2025-08-17"
