@@ -4,7 +4,7 @@ This V69 baseline uses regulation-time goals from completed historical matches.
 It does not label goals as xG. All observations on/after the cutoff are excluded.
 """
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from math import exp
 
 
@@ -45,7 +45,7 @@ def fit_league_baseline(matches, as_of_date=None, prior_strength=20.0,
         rows.append((day, league, home, away, hg, ag))
     if len(rows) < 10:
         raise ValueError("at least 10 eligible completed matches are required")
-    cutoff = _day(as_of_date) if as_of_date is not None else max(r[0] for r in rows)
+    cutoff = _day(as_of_date) if as_of_date is not None else max(r[0] for r in rows) + timedelta(days=1)
     weighted = []
     for day, league, home, away, hg, ag in rows:
         age = (cutoff - day).days
