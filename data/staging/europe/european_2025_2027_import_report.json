@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "release": "V54.0",
+  "generated_on_utc": "2026-12-28",
+  "notes": [
+    "Five European top-flight leagues staged from OpenFootball football.json for 2025-26 and 2026-27.",
+    "UEFA Champions League 2025-26 staged from its separate OpenFootball Champions League Football.TXT repository.",
+    "2026-27 rows are an in-progress season snapshot; only rows marked finished are completed results.",
+    "Kickoff clock strings are preserved where present; UTC timestamps are intentionally blank because source timezones were not verified.",
+    "UEFA extra-time and penalty decisions are preserved as separate statuses and are excluded from 90-minute score-target training."
+  ],
+  "datasets": [
+    {
+      "competition_id": "ENG1",
+      "season": "2025-26",
+      "path": "data/staging/europe/eng1_2025-26.csv",
+      "source_blob_sha": "41e223ee5954e6b634beb4bc70d7188b3183c665",
+      "rows": 380,
+      "finished": 380,
+      "scheduled": 0,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "ENG1",
+      "season": "2026-27",
+      "path": "data/staging/europe/eng1_2026-27.csv",
+      "source_blob_sha": "60e281f0fcc51cfca1a901353666a688cf62a8ba",
+      "rows": 380,
+      "finished": 50,
+      "scheduled": 330,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "GER1",
+      "season": "2025-26",
+      "path": "data/staging/europe/ger1_2025-26.csv",
+      "source_blob_sha": "320994ff4b376c0aa7abe7929f9b9740cfc0eff5",
+      "rows": 306,
+      "finished": 306,
+      "scheduled": 0,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 18
+    },
+    {
+      "competition_id": "GER1",
+      "season": "2026-27",
+      "path": "data/staging/europe/ger1_2026-27.csv",
+      "source_blob_sha": "c8696353819299a131f8041513f8c50ee28522a2",
+      "rows": 306,
+      "finished": 36,
+      "scheduled": 270,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 18
+    },
+    {
+      "competition_id": "ESP1",
+      "season": "2025-26",
+      "path": "data/staging/europe/esp1_2025-26.csv",
+      "source_blob_sha": "ca95ceb8861f8f1ae876eb066e71148ff773425b",
+      "rows": 380,
+      "finished": 380,
+      "scheduled": 0,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "ESP1",
+      "season": "2026-27",
+      "path": "data/staging/europe/esp1_2026-27.csv",
+      "source_blob_sha": "daf0d8a5ff04578b06ca32927bfcb6609e50797c",
+      "rows": 380,
+      "finished": 69,
+      "scheduled": 311,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "ITA1",
+      "season": "2025-26",
+      "path": "data/staging/europe/ita1_2025-26.csv",
+      "source_blob_sha": "00c57db6aa94737d6f965a67d1b89de58fcf3746",
+      "rows": 380,
+      "finished": 380,
+      "scheduled": 0,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "ITA1",
+      "season": "2026-27",
+      "path": "data/staging/europe/ita1_2026-27.csv",
+      "source_blob_sha": "6b8e10596db7df51f98cd81bb4ea03304e784a1f",
+      "rows": 380,
+      "finished": 50,
+      "scheduled": 330,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 20
+    },
+    {
+      "competition_id": "FRA1",
+      "season": "2025-26",
+      "path": "data/staging/europe/fra1_2025-26.csv",
+      "source_blob_sha": "b6eec1251b125725d32efe85c8a969b68765d26a",
+      "rows": 306,
+      "finished": 305,
+      "scheduled": 1,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 18
+    },
+    {
+      "competition_id": "FRA1",
+      "season": "2026-27",
+      "path": "data/staging/europe/fra1_2026-27.csv",
+      "source_blob_sha": "ac75f05d04f914b95d2e70d7e267fd43c32e5d4f",
+      "rows": 306,
+      "finished": 45,
+      "scheduled": 261,
+      "extra_time": 0,
+      "penalties": 0,
+      "teams": 18
+    },
+    {
+      "competition_id": "UEFA_CL",
+      "season": "2025-26",
+      "path": "data/staging/europe/uefa_cl_2025-26.csv",
+      "source_blob_sha": "0b794b1f2f396c0fff29f910904fe27ff7b98c7a",
+      "rows": 189,
+      "finished": 186,
+      "scheduled": 0,
+      "extra_time": 2,
+      "penalties": 1,
+      "teams": 36
+    }
+  ]
+}
