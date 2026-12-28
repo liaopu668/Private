@@ -10,17 +10,29 @@
       "season_format": "YYYY-YY",
       "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26",
         "2026-27"
       ],
       "source_id": "openfootball_football_json",
       "expected_matches_by_season": {
         "2025-26": 380,
-        "2026-27": 380
+        "2026-27": 380,
+        "2021-22": 380,
+        "2022-23": 380,
+        "2023-24": 380,
+        "2024-25": 380
       },
       "expected_teams_by_season": {
         "2025-26": 20,
-        "2026-27": 20
+        "2026-27": 20,
+        "2021-22": 20,
+        "2022-23": 20,
+        "2023-24": 20,
+        "2024-25": 20
       }
     },
     {
@@ -30,17 +42,29 @@
       "season_format": "YYYY-YY",
       "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/de.1.json",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26",
         "2026-27"
       ],
       "source_id": "openfootball_football_json",
       "expected_matches_by_season": {
         "2025-26": 306,
-        "2026-27": 306
+        "2026-27": 306,
+        "2021-22": 306,
+        "2022-23": 306,
+        "2023-24": 306,
+        "2024-25": 306
       },
       "expected_teams_by_season": {
         "2025-26": 18,
-        "2026-27": 18
+        "2026-27": 18,
+        "2021-22": 18,
+        "2022-23": 18,
+        "2023-24": 18,
+        "2024-25": 18
       }
     },
     {
@@ -50,17 +74,29 @@
       "season_format": "YYYY-YY",
       "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/es.1.json",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26",
         "2026-27"
       ],
       "source_id": "openfootball_football_json",
       "expected_matches_by_season": {
         "2025-26": 380,
-        "2026-27": 380
+        "2026-27": 380,
+        "2021-22": 380,
+        "2022-23": 380,
+        "2023-24": 380,
+        "2024-25": 380
       },
       "expected_teams_by_season": {
         "2025-26": 20,
-        "2026-27": 20
+        "2026-27": 20,
+        "2021-22": 20,
+        "2022-23": 20,
+        "2023-24": 20,
+        "2024-25": 20
       }
     },
     {
@@ -70,17 +106,29 @@
       "season_format": "YYYY-YY",
       "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/it.1.json",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26",
         "2026-27"
       ],
       "source_id": "openfootball_football_json",
       "expected_matches_by_season": {
         "2025-26": 380,
-        "2026-27": 380
+        "2026-27": 380,
+        "2021-22": 380,
+        "2022-23": 380,
+        "2023-24": 380,
+        "2024-25": 380
       },
       "expected_teams_by_season": {
         "2025-26": 20,
-        "2026-27": 20
+        "2026-27": 20,
+        "2021-22": 20,
+        "2022-23": 20,
+        "2023-24": 20,
+        "2024-25": 20
       }
     },
     {
@@ -90,17 +138,29 @@
       "season_format": "YYYY-YY",
       "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/fr.1.json",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26",
         "2026-27"
       ],
       "source_id": "openfootball_football_json",
       "expected_matches_by_season": {
         "2025-26": 306,
-        "2026-27": 306
+        "2026-27": 306,
+        "2021-22": 380,
+        "2022-23": 380,
+        "2023-24": 306,
+        "2024-25": 306
       },
       "expected_teams_by_season": {
         "2025-26": 18,
-        "2026-27": 18
+        "2026-27": 18,
+        "2021-22": 20,
+        "2022-23": 20,
+        "2023-24": 18,
+        "2024-25": 18
       }
     },
     {
@@ -166,13 +226,25 @@
       "path_template": "{season}/cl.txt",
       "season_format": "YYYY-YY",
       "verified_seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
         "2025-26"
       ],
       "expected_matches_by_season": {
-        "2025-26": 189
+        "2025-26": 189,
+        "2021-22": 125,
+        "2022-23": 125,
+        "2023-24": 125,
+        "2024-25": 189
       },
       "expected_teams_by_season": {
-        "2025-26": 36
+        "2025-26": 36,
+        "2021-22": 32,
+        "2022-23": 32,
+        "2023-24": 32,
+        "2024-25": 36
       },
       "verified_example_url": "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt"
     }
@@ -184,7 +256,8 @@
     "Batch importer constructs URLs from base_url, season and openfootball_file. Failed or missing season files are written to the import report; no coverage is assumed.",
     "Asian CSL/J1 entries use Football.TXT, not football.json. Listed seasons are observed repository paths; each requested file is fetched and parsed independently.",
     "For 2025 CSL1/JPN1, expected match and team totals are copied from the source file header. Coverage ratio measures finished results divided by the declared season match total; fixtures-only rows do not count as completed results.",
-    "V54 verified OpenFootball football.json files for all five European top flights in 2025-26 and 2026-27. UEFA Champions League uses the separate openfootball/champions-league Football.TXT repository; only 2025-26/cl.txt was verified. 2026-27 UCL path was not found and is intentionally not catalogued as available."
+    "V54 verified OpenFootball football.json files for all five European top flights in 2025-26 and 2026-27. UEFA Champions League uses the separate openfootball/champions-league Football.TXT repository; only 2025-26/cl.txt was verified. 2026-27 UCL path was not found and is intentionally not catalogued as available.",
+    "V55 verified and staged historical 2021-22 through 2024-25 for five European top flights and UEFA Champions League. Italian Serie A 2024-25 source contains 380 fixtures but only 370 full-time scores; the 10 unscored rows remain scheduled and are not training outcomes."
   ],
   "base_url": "https://raw.githubusercontent.com/openfootball/football.json/master"
 }
