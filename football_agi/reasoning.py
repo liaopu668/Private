@@ -74,7 +74,7 @@ class ReasoningLedger:
         self.phase = phase
         self.cutoff = _timestamp(cutoff, "cutoff")
         self.evidence: Dict[str, Evidence] = {}
-        self.hypotheses: Dict[str, Hypothesis] = []
+        self.hypotheses: Dict[str, Hypothesis] = {}
         self.inferences: List[dict] = []
 
     def add_evidence(self, evidence: Evidence):
