@@ -6,30 +6,44 @@
       "provider": "The Odds API",
       "documentation": "https://the-odds-api.com/liveapi/guides/v4/",
       "data_mode": "live_and_upcoming_snapshots",
-      "markets_supported_by_adapter": ["h2h", "spreads", "totals"],
+      "markets_supported_by_adapter": [
+        "h2h",
+        "spreads",
+        "totals"
+      ],
       "provider_sport_keys_must_be_discovered": true,
       "free_tier": {
         "advertised_credits_per_month": 500,
-        "historical_odds": false
+        "historical_odds": false,
+        "live_odds": true,
+        "quota_cost_live": "1 credit per region per market"
       },
       "historical_odds": {
         "available": true,
         "access": "paid_plan_only",
-        "snapshot_resolution": "10-minute intervals before 2022-09; 5-minute intervals from 2022-09 for featured markets"
+        "snapshot_resolution": "10-minute intervals before 2022-09; 5-minute intervals from 2022-09 for featured markets",
+        "quota_cost": "10 credits per region per market"
       },
       "phase_policy": {
         "live_endpoint": "observed",
         "official_opening_or_closing": "never inferred from a single current snapshot",
         "classification_requires": "longitudinal captures plus documented time-to-kickoff rules or provider labels"
       },
-      "license_review_status": "pending_terms_review",
-      "allowed_for_model_training": false,
+      "license_review_status": "published_terms_reviewed_2026-12-28_subject_to_no_raw_redistribution",
+      "allowed_for_model_training": true,
       "notes": [
-        "Free tier is suitable for a limited live collection pilot, not a complete historical backfill.",
-        "Historical snapshots require a paid usage plan.",
-        "Review current terms for storage, derived data, model training and commercial use before enabling ingestion into training.",
-        "API keys must be supplied through THE_ODDS_API_KEY environment variable and never committed."
-      ]
+        "Published terms updated 2026-08-31 expressly permit indefinite storage and use of data to train statistical and machine-learning models.",
+        "Commercial analytics and user-facing applications are permitted when the raw odds data are not the primary product sold or redistributed.",
+        "Standalone resale, repackaging or redistribution of raw odds data as a data feed is prohibited.",
+        "Free Starter plan advertises 500 credits per month and excludes historical odds; historical odds are paid-plan only.",
+        "Live odds quota cost is 1 credit per specified region per market; historical odds quota cost is 10 credits per region per market.",
+        "API keys must be supplied through THE_ODDS_API_KEY environment variable/secret and never committed. No key has been configured in this repository."
+      ],
+      "permitted_for_storage": true,
+      "commercial_analytics_permitted": true,
+      "raw_data_redistribution_permitted": false,
+      "terms_reviewed_at": "2026-12-28",
+      "terms_url": "https://the-odds-api.com/terms-and-conditions.html"
     },
     {
       "id": "football_data_co_uk",
@@ -44,5 +58,5 @@
       ]
     }
   ],
-  "policy": "No odds provider is training-eligible until its current terms and the user's intended use are explicitly reviewed and cleared."
+  "policy": "Review each provider's current terms and intended use. The Odds API published terms were reviewed 2026-12-28 and permit storage/model training subject to no raw-data resale or redistribution; no API key is currently configured."
 }
