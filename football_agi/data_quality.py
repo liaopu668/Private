@@ -68,20 +68,35 @@ def summarize_match_coverage(rows, catalog=None):
     summaries=[]
     for (league,season),items in sorted(groups.items()):
         dates,teams,rounds=[],set(),defaultdict(int)
-        finished=missing_rounds=0
+        finished=scheduled=postponed=missing_rounds=0
+        unique_fixtures=set()
         for row in items:
             try: dates.append(_parse_match_date(row.get("match_date")))
             except (TypeError,ValueError): pass
             for key in ("home_team","away_team"):
                 if row.get(key): teams.add(str(row[key]).strip())
-            if str(row.get("status","")).lower()=="finished": finished+=1
+            status=str(row.get("status","")).lower()
+            if status=="finished": finished+=1
+            elif status=="scheduled": scheduled+=1
+            elif status=="postponed": postponed+=1
+            if row.get("match_date") and row.get("home_team") and row.get("away_team"):
+                unique_fixtures.add((str(row["match_date"]),str(row["home_team"]),str(row["away_team"])))
             label=str(row.get("round","") or "").strip()
             if label: rounds[label]+=1
             else: missing_rounds+=1
         expected_count=expected.get((league,season))
+        expected_teams = None
+        for comp in (catalog or {}).get("competitions",[]):
+            if comp.get("competition_id")==league:
+                configured=(comp.get("expected_teams_by_season") or {}).get(season)
+                expected_teams=int(configured) if configured is not None else None
+                break
         summaries.append({
             "league":league,"season":season,"rows":len(items),"finished_matches":finished,
-            "unique_teams":len(teams),"date_start":min(dates).isoformat() if dates else None,
+            "scheduled_matches":scheduled,"postponed_matches":postponed,
+            "unique_fixtures":len(unique_fixtures),
+            "unique_teams":len(teams),"expected_teams":expected_teams,
+            "team_count_complete":(len(teams)==expected_teams if expected_teams is not None else None),"date_start":min(dates).isoformat() if dates else None,
             "date_end":max(dates).isoformat() if dates else None,"distinct_match_dates":len(set(dates)),
             "round_coverage_available":bool(rounds),"reported_rounds":len(rounds),
             "round_match_counts":dict(sorted(rounds.items())),
