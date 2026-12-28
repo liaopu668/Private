@@ -78,8 +78,8 @@ def predict_goal_rates(model, home_team, away_team):
 
 
 def _calendar_date(value):
-    from datetime import date
-    if hasattr(value, "date") and not isinstance(value, date):
+    from datetime import date, datetime
+    if isinstance(value, datetime):
         value = value.date()
     if isinstance(value, date):
         return value
