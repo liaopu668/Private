@@ -518,3 +518,26 @@ Supported market labels are `1x2`, `asian_handicap` and `totals`. The analyzer:
 The de-vig method is proportional normalization, not Shin. Asian-handicap and totals prices are only compared at the exact encoded line; quarter-line settlement decomposition, push/half-win/half-loss settlement probabilities and bookmaker-specific margin allocation are not inferred. Cross-book dispersion does not identify a sharp bookmaker, informed money, market inefficiency or causal impact. These are descriptive features, not picks or staking advice.
 
 The command reads only local files and does not make provider requests. It does not relabel observed snapshots as official opening, live or closing quotes. No live odds were fetched and no predictive performance or profitability claim is made by V64.
+
+
+## V65.0 multi-bookmaker market consensus
+
+V65 adds a multi-bookmaker 1X2 consensus path to `scripts/compare_model_market.py`. It selects the latest valid quote per bookmaker strictly before the verified kickoff, converts each book's H/D/A odds to proportional no-vig probabilities, takes the componentwise median, then renormalizes the three probabilities. The report records each contributing bookmaker, quote timestamp and quote age.
+
+Example (use only after provider rights, event mapping and normalized odds are reviewed):
+
+```bash
+PYTHONPATH=. python scripts/compare_model_market.py \\
+  --matches data/processed/europe_matches.csv \\
+  --odds data/odds_snapshots/the_odds_api/normalized.csv \\
+  --league ENG1 \\
+  --bookmaker consensus \\
+  --phase observed \\
+  --min-consensus-bookmakers 3 \\
+  --max-market-age-hours 24 \\
+  --out artifacts/eng1_market_consensus_backtest.json
+```
+
+The same multi-book consensus procedure is applied independently to validation and test fixtures. Model temperature and blend weight are fitted on the validation common cohort only; test metrics remain untouched. The comparison requires at least 30 valid validation fixtures and at least one valid test fixture with market consensus. Date-only matches without a verified kickoff are excluded. The optional quote-age bound prevents stale quotes from entering consensus; it is measured relative to kickoff.
+
+This is a descriptive market benchmark, not a prediction of profitable wagers. Median consensus does not identify a sharp bookmaker or guarantee unbiased probabilities. De-vig remains proportional, not Shin. Asian handicap and totals are not included in this 1X2 consensus backtest. No real provider data is collected by this command.
