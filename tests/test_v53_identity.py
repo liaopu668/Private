@@ -34,3 +34,9 @@ def test_enrichment_keeps_source_identifier():
     result = enrich_match_identity(fixture())
     assert result["source_match_id"] == "source-1"
     assert result["match_id"] == "source-1" and result["match_key"].startswith("fx_")
+
+def test_identity_audit_reports_invalid_rows_without_crashing():
+    report = audit_match_identities([fixture(), fixture(match_date="not-a-date")])
+    assert report["rows"] == 2
+    assert len(report["invalid_rows"]) == 1
+    assert not report["passed"]
