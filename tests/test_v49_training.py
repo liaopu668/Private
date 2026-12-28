@@ -50,6 +50,7 @@ def test_dixon_coles_fit_estimates_rho_and_rates():
         if home == away:
             away = teams[(i + 2) % len(teams)]
         rows.append({
+            "match_date": f"2025-{1 + i // 30:02d}-{1 + i % 28:02d}",
             "home_team": home, "away_team": away,
             "home_goals": (i * 7 + i // 3) % 5,
             "away_goals": (i * 3 + i // 7) % 4,
