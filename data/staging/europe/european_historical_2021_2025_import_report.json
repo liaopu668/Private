@@ -28,7 +28,8 @@
     "league_full_time_results": 7146,
     "ucl_regular_time_results": 557,
     "ucl_extra_time_decisions": 2,
-    "ucl_penalty_decisions": 5
+    "ucl_penalty_decisions": 5,
+    "regular_time_training_results": 7703
   },
   "caveats": [
     "Italian Serie A 2024-25 source contains 380 fixtures but only 370 full-time scores; ten rows remain scheduled/unscored and must not become training targets.",
