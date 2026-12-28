@@ -112,7 +112,7 @@ def settlement_probabilities(score_matrix, market, selection, line):
     }
 
 
-_LINE_RE = re.compile(r"^(HOME|AWAY|OVER|UNDER)@(-?\\d+(?:\\.\\d+)?)$")
+_LINE_RE = re.compile(r"^(HOME|AWAY|OVER|UNDER)@(-?\d+(?:\.\d+)?)$")
 
 
 def _parse_snapshot(snapshot):
