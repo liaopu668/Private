@@ -541,3 +541,33 @@ PYTHONPATH=. python scripts/compare_model_market.py \\
 The same multi-book consensus procedure is applied independently to validation and test fixtures. Model temperature and blend weight are fitted on the validation common cohort only; test metrics remain untouched. The comparison requires at least 30 valid validation fixtures and at least one valid test fixture with market consensus. Date-only matches without a verified kickoff are excluded. The optional quote-age bound prevents stale quotes from entering consensus; it is measured relative to kickoff.
 
 This is a descriptive market benchmark, not a prediction of profitable wagers. Median consensus does not identify a sharp bookmaker or guarantee unbiased probabilities. De-vig remains proportional, not Shin. Asian handicap and totals are not included in this 1X2 consensus backtest. No real provider data is collected by this command.
+
+## V66.0 settlement-aware Asian handicap and totals
+
+`football_agi.handicap_totals` separates quoted line changes from odds changes and derives full-win, half-win, push, half-loss and full-loss probabilities from a supplied normalized score matrix. Quarter lines are split into equal stakes on adjacent half-goal lines (for example, Over 2.75 = half Over 2.5 + half Over 3.0; Home -0.25 = half Home -0.5 + half Home 0.0).
+
+Example:
+
+```python
+from football_agi.poisson_dc import score_matrix
+from football_agi.handicap_totals import settlement_probabilities
+
+matrix = score_matrix(1.45, 1.05, max_goals=10, rho=-0.05)
+print(settlement_probabilities(matrix, "totals", "OVER", 2.75))
+print(settlement_probabilities(matrix, "asian_handicap", "HOME", -0.25))
+```
+
+This is settlement accounting, not a standalone probability model: outputs inherit the supplied score matrix's calibration and truncation. It does not estimate fair odds from market prices, account for bookmaker-specific rules/voids, or establish expected value. Line movement is only compared on the same match, bookmaker and market; odds changes are computed only for identical side-and-line pairs. Do not merge prices across changed lines.
+
+## V65/V66 operational readiness gate
+
+The code and automated tests are not sufficient for live betting. Before any live use:
+1. Obtain written data-provider permission for historical/live odds collection, retention, model training and intended commercial use; keep restricted sources disabled.
+2. Supply a valid API key through THE_ODDS_API_KEY, discover active soccer sport keys, and capture timestamped observations on a scheduled collector.
+3. Manually review provider-event to internal-fixture mappings; verify competition, teams, kickoff timezone and match identity.
+4. Confirm that the provider actually supplies the needed bookmaker, 1X2, Asian handicap and totals markets at useful timestamps. Current API observations are labelled observed, not invented opening/live/closing.
+5. Accumulate a sufficiently large, timestamped and settled dataset; audit missingness, bookmaker coverage, line/price continuity and result settlement.
+6. Run rolling-origin, common-cohort out-of-sample tests; reserve a final untouched period; report Log Loss, Brier, calibration, market-specific settlement metrics and uncertainty.
+7. Run shadow predictions before any stake is considered. Require stable calibration, positive net return after realistic limits/fees/odds availability across multiple future periods, and predeclared drawdown/risk limits. A backtest alone is not evidence of future profitability.
+
+No live odds credentials, approved event map, provider-rights clearance or verified rolling odds history are currently configured in this repository. Consequently this release is research infrastructure, not a live-ready betting recommendation engine.
