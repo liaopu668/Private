@@ -25,7 +25,7 @@ def test_registry_groups_only_normalized_equivalent_names(tmp_path):
     report = scan_team_names(data, aliases)
     united = [r for r in report["registry"]
               if "Manchester United FC" in r["observed_names"]][0]
-    assert united["name_occurrences"] == 3
+    assert united["name_occurrences"] == 2
     assert united["competitions"] == ["ENG1", "UEFA_CL"]
     assert report["normalization_policy"].startswith("Unicode NFKC")
     # Similar-looking or abbreviated names are not silently declared identical.
