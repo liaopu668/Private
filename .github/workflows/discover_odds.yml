@@ -1,0 +1,43 @@
+name: Discover The Odds API soccer coverage
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_inactive:
+        description: Include off-season soccer sport keys
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      - name: Discover provider sport keys
+        env:
+          THE_ODDS_API_KEY: \${{ secrets.THE_ODDS_API_KEY }}
+        run: |
+          if [ -z "$THE_ODDS_API_KEY" ]; then
+            echo "::error::Add THE_ODDS_API_KEY under repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          EXTRA_ARGS=""
+          if [ "\${{ inputs.include_inactive }}" = "true" ]; then
+            EXTRA_ARGS="--all"
+          fi
+          PYTHONPATH=. python scripts/discover_the_odds_api_sports.py $EXTRA_ARGS \
+            --out artifacts/the_odds_api_soccer_sports.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-odds-api-soccer-coverage
+          path: artifacts/the_odds_api_soccer_sports.json
+          if-no-files-found: error
