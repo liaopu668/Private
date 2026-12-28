@@ -46,7 +46,26 @@
       "terms_reviewed_at": "2026-12-28",
       "terms_url": "https://the-odds-api.com/terms-and-conditions.html",
       "coverage_reviewed_at": "2026-12-28",
-      "crown_bookmaker_listed": false
+      "crown_bookmaker_listed": false,
+      "candidate_sport_keys": {
+        "ENG1": "soccer_epl",
+        "GER1": "soccer_germany_bundesliga",
+        "ESP1": "soccer_spain_la_liga",
+        "ITA1": "soccer_italy_serie_a",
+        "FRA1": "soccer_france_ligue_one",
+        "UEFA_CL": "soccer_uefa_champs_league"
+      },
+      "candidate_regions": [
+        "eu",
+        "uk",
+        "au"
+      ],
+      "quota_examples": {
+        "six_competitions_one_region_h2h": 6,
+        "six_competitions_two_regions_h2h": 12,
+        "six_competitions_one_region_three_markets": 18,
+        "free_tier_monthly_credits": 500
+      }
     },
     {
       "id": "football_data_co_uk",
