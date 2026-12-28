@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2.1",
+  "catalog_version": "3.0",
   "source_id": "openfootball_football_json",
   "license_gate": "source_registry.json",
   "competitions": [
@@ -8,35 +8,60 @@
       "name": "English Premier League",
       "openfootball_file": "en.1",
       "season_format": "YYYY-YY",
-      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json"
+      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json",
+      "verified_seasons": [
+        "2025-26",
+        "2026-27"
+      ],
+      "source_id": "openfootball_football_json"
     },
     {
       "competition_id": "GER1",
       "name": "German Bundesliga",
       "openfootball_file": "de.1",
       "season_format": "YYYY-YY",
-      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/de.1.json"
+      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/de.1.json",
+      "verified_seasons": [
+        "2025-26",
+        "2026-27"
+      ],
+      "source_id": "openfootball_football_json"
     },
     {
       "competition_id": "ESP1",
       "name": "Spanish La Liga",
       "openfootball_file": "es.1",
       "season_format": "YYYY-YY",
-      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/es.1.json"
+      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/es.1.json",
+      "verified_seasons": [
+        "2025-26",
+        "2026-27"
+      ],
+      "source_id": "openfootball_football_json"
     },
     {
       "competition_id": "ITA1",
       "name": "Italian Serie A",
       "openfootball_file": "it.1",
       "season_format": "YYYY-YY",
-      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/it.1.json"
+      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/it.1.json",
+      "verified_seasons": [
+        "2025-26",
+        "2026-27"
+      ],
+      "source_id": "openfootball_football_json"
     },
     {
       "competition_id": "FRA1",
       "name": "French Ligue 1",
       "openfootball_file": "fr.1",
       "season_format": "YYYY-YY",
-      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/fr.1.json"
+      "example_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/fr.1.json",
+      "verified_seasons": [
+        "2025-26",
+        "2026-27"
+      ],
+      "source_id": "openfootball_football_json"
     },
     {
       "competition_id": "CSL1",
@@ -90,6 +115,26 @@
       "expected_teams_by_season": {
         "2025": 20
       }
+    },
+    {
+      "competition_id": "UEFA_CL",
+      "name": "UEFA Champions League",
+      "openfootball_file": "cl",
+      "format": "football_uefa_txt",
+      "source_id": "openfootball_champions_league",
+      "base_url": "https://raw.githubusercontent.com/openfootball/champions-league/master",
+      "path_template": "{season}/cl.txt",
+      "season_format": "YYYY-YY",
+      "verified_seasons": [
+        "2025-26"
+      ],
+      "expected_matches_by_season": {
+        "2025-26": 189
+      },
+      "expected_teams_by_season": {
+        "2025-26": 36
+      },
+      "verified_example_url": "https://raw.githubusercontent.com/openfootball/champions-league/master/2025-26/cl.txt"
     }
   ],
   "notes": [
@@ -98,7 +143,8 @@
     "No historical odds are included in this catalog.",
     "Batch importer constructs URLs from base_url, season and openfootball_file. Failed or missing season files are written to the import report; no coverage is assumed.",
     "Asian CSL/J1 entries use Football.TXT, not football.json. Listed seasons are observed repository paths; each requested file is fetched and parsed independently.",
-    "For 2025 CSL1/JPN1, expected match and team totals are copied from the source file header. Coverage ratio measures finished results divided by the declared season match total; fixtures-only rows do not count as completed results."
+    "For 2025 CSL1/JPN1, expected match and team totals are copied from the source file header. Coverage ratio measures finished results divided by the declared season match total; fixtures-only rows do not count as completed results.",
+    "V54 verified OpenFootball football.json files for all five European top flights in 2025-26 and 2026-27. UEFA Champions League uses the separate openfootball/champions-league Football.TXT repository; only 2025-26/cl.txt was verified. 2026-27 UCL path was not found and is intentionally not catalogued as available."
   ],
   "base_url": "https://raw.githubusercontent.com/openfootball/football.json/master"
 }
