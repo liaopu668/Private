@@ -85,6 +85,9 @@ def test_uses_latest_1x2_snapshot_as_single_anchor():
          "phase": "observed", "captured_at_utc": "2026-12-28T08:10:00Z",
          "selection": "A", "decimal_odds": 4.1},
     ])
-    result = build_cross_market_features(rows, {"m1": "2026-12-28T10:00:00Z"})
+    # The older AH/totals snapshots are 9 and 8 minutes from the latest anchor.
+    # Use an explicit 10-minute tolerance rather than silently widening the default.
+    result = build_cross_market_features(
+        rows, {"m1": "2026-12-28T10:00:00Z"}, max_skew_seconds=600)
     assert len(result["features"]) == 1
     assert result["features"][0]["anchor_at_utc"] == "2026-12-28T08:10:00Z"
