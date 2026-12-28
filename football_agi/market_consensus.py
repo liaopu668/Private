@@ -1,6 +1,7 @@
 """Pre-kickoff, multi-bookmaker 1X2 consensus with strict temporal controls."""
 from collections import defaultdict
 from datetime import datetime, timezone
+import math
 from statistics import median
 
 from .odds_normalizer import normalize_decimal_odds
@@ -35,6 +36,8 @@ def _hda_probabilities(snapshot):
         selected[key] = float(price)
     if set(selected) != {"H", "D", "A"}:
         raise ValueError("snapshot must contain exactly H/D/A")
+    if any(not math.isfinite(price) or price <= 1.0 for price in selected.values()):
+        raise ValueError("decimal odds must be finite and greater than 1.0")
     normalized = normalize_decimal_odds(
         (selected["H"], selected["D"], selected["A"]))
     return dict(zip(("H", "D", "A"), normalized["probabilities"]))
