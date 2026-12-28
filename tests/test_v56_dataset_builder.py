@@ -56,3 +56,55 @@ def test_builder_fails_closed_on_duplicate_fixture(tmp_path):
     import pytest
     with pytest.raises(ValueError, match="duplicate fixtures"):
         build_dataset(data, aliases, min_prior_matches=0)
+
+
+def test_builder_enforces_source_and_file_level_training_permissions(tmp_path):
+    data = tmp_path / "data" / "staging" / "europe"
+    data.mkdir(parents=True)
+    aliases = tmp_path / "data" / "team_aliases.json"
+    aliases.write_text('{"teams": {}}', encoding="utf-8")
+
+    allowed_rows = []
+    fixtures = [
+        ("2024-01-01", "A", "B", 1, 0),
+        ("2024-01-02", "B", "C", 0, 0),
+        ("2024-01-03", "C", "A", 2, 1),
+        ("2024-01-04", "A", "B", 1, 1),
+        ("2024-01-05", "B", "C", 1, 2),
+        ("2024-01-06", "C", "A", 3, 2),
+    ]
+    for i, (day, home, away, hg, ag) in enumerate(fixtures):
+        allowed_rows.append({
+            "match_id": f"allowed-{i}", "source_id": "allowed_source",
+            "competition_id": "TEST", "league_code": "TEST", "match_date": day,
+            "home_team": home, "away_team": away, "home_goals": hg,
+            "away_goals": ag, "status": "finished",
+        })
+    write_csv(data / "allowed.csv", allowed_rows)
+    write_csv(data / "research_only.csv", [{
+        **allowed_rows[0], "match_id": "research-only", "source_id": "restricted_source"
+    }])
+
+    registry = {
+        "sources": [
+            {"id": "allowed_source", "license": "CC0-1.0",
+             "allowed_for_model_training": True,
+             "staged_files": [{"path": "data/staging/europe/allowed.csv",
+                               "training_eligible": True}]},
+            {"id": "restricted_source", "license": "research only",
+             "allowed_for_model_training": False,
+             "staged_files": [{"path": "data/staging/europe/research_only.csv",
+                               "training_eligible": False}]},
+        ]
+    }
+    registry_path = tmp_path / "data" / "source_registry.json"
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+    features, report = build_dataset(
+        data, aliases, min_prior_matches=1,
+        source_registry_path=registry_path, repository_root=tmp_path
+    )
+    assert report["source_registry_enforced"] is True
+    assert [x["file"] for x in report["input_files"]] == [str(data / "allowed.csv")]
+    assert "data/staging/europe/research_only.csv" in report["registry_excluded_files"]
+    assert all(not row["match_id"].startswith("research") for row in features)
