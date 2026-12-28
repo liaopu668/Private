@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.2",
+  "registry_version": "1.3",
   "sources": [
     {
       "id": "openfootball_football_json",
@@ -49,6 +49,17 @@
       "license": "Private personal betting / academic research only; excludes commercial and AI data-training projects without permission",
       "allowed_for_model_training": false,
       "notes": "Do not ingest into this model's training pipeline unless the provider grants explicit written permission for the intended use."
+    },
+    {
+      "id": "openfootball_champions_league",
+      "purpose": [
+        "fixtures",
+        "final_results"
+      ],
+      "url": "https://github.com/openfootball/champions-league",
+      "license": "CC0-1.0 (repository LICENSE.md)",
+      "allowed_for_model_training": true,
+      "notes": "Dedicated UEFA Champions League Football.TXT source. 2025-26/cl.txt verified with 36 teams and 189 matches. Extra-time and penalty decisions are preserved but excluded from 90-minute score targets. Local kickoff clocks are retained separately; UTC is not inferred."
     }
   ],
   "policy": {
