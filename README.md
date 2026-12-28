@@ -342,3 +342,18 @@ PYTHONPATH=. python scripts/build_training_dataset.py \
 ```
 
 The report lists source-file inventory, status counts, identity audit, unresolved team names, output counts and date boundaries. Unknown team names are preserved and reported; fuzzy matching is disabled. Extend `data/team_aliases.json` only with source-verified aliases. The builder fails closed on duplicate fixtures or invalid identity rows. This release creates the reproducible pipeline, not a claim that the model has been trained or validated; actual output generation and out-of-sample evaluation must be run and reviewed separately.
+
+## V57.0 cross-season team identity registry
+
+V57 scans all staged competition CSVs and creates a reviewable team-name registry with normalized keys, observed source names, frequency, competitions, seasons and source IDs. Unicode/case/diacritic/punctuation normalization is deterministic; it does not prove legal club identity. Fuzzy matching and automatic translation/rename merging are prohibited. Names not explicitly covered by the alias file are placed in a review queue.
+
+Run:
+
+```bash
+PYTHONPATH=. python scripts/audit_team_registry.py \
+  --input-dir data/staging/europe \
+  --aliases data/team_aliases.json \
+  --out data/processed/team_identity_audit.json
+```
+
+Review `unresolved_review_queue` against source documentation before adding aliases. Then rerun the V56 dataset builder. The identity registry is an audit artifact, not an assertion that similarly named clubs are the same legal entity.
