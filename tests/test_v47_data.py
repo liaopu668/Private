@@ -13,8 +13,9 @@ def test_openfootball_import_does_not_invent_kickoff():
 
 
 def test_match_quality_audit():
-    rows = [{"match_id": "m1", "home_team": "A", "away_team": "B",
-             "status": "finished", "home_goals": 1, "away_goals": 0}]
+    rows = [{"match_id": "m1", "league_code": "ENG1", "match_date": "2026-01-01",
+             "home_team": "A", "away_team": "B", "status": "finished",
+             "home_goals": 1, "away_goals": 0, "kickoff_utc": ""}]
     assert audit_match_rows(rows)["passed"]
 
 
